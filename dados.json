@@ -1,1 +1,9 @@
-{"atualizado_em":null,"cotacoes":null,"fonte":"aguardando a primeira execução do robô do GitHub Actions"}
+{
+  "atualizado_em": "2026-12-21T01:26:12.269082+00:00",
+  "fonte": "Frankfurter (taxas de referência)",
+  "cotacoes": {
+    "usd": 5.6756,
+    "eur": 6.0752,
+    "gbp": 7.2628
+  }
+}
