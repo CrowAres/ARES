@@ -1,9 +1,260 @@
 {
-  "atualizado_em": "2026-12-21T01:26:12.269082+00:00",
-  "fonte": "Frankfurter (taxas de referência)",
+  "atualizado_em": "2026-12-21T05:08:22.550321+00:00",
+  "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1)",
   "cotacoes": {
     "usd": 5.6756,
     "eur": 6.0752,
     "gbp": 7.2628
+  },
+  "noticias": [
+    {
+      "titulo": "As empresas chinesas que estão contratando jovens africanos para jogar videogames",
+      "link": "https://www.bbc.com/portuguese/articles/cme8772re8jdo?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "A estratégia de pressão máxima de Trump contra Cuba (e por que é diferente do que fez com a Venezuela)",
+      "link": "https://www.bbc.com/portuguese/articles/ck7v22lr0zy1o?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "Lula 4: quem são os ministros confirmados para novo mandato do presidente",
+      "link": "https://www.bbc.com/portuguese/articles/cm1dvvqzze1qo?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "A morte do estudante sul-coreano, que virou referência em provas, após suspeitas de fraude com IA",
+      "link": "https://www.bbc.com/portuguese/articles/cv5yy85gw8p1o?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "Por que Jesus 'deu certo' e tantos outros aclamados messias de seu tempo ficaram pelo caminho",
+      "link": "https://www.bbc.com/portuguese/articles/ceql2w58rxlo?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "O mistério dos esqueletos de mais de 600 anos achados na Torre de Londres",
+      "link": "https://www.bbc.com/portuguese/articles/c680828eye8zo?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    }
+  ],
+  "asteroides": [
+    {
+      "nome": "2026 YF",
+      "quando": "2026-Dec-21 09:21",
+      "distancias_lua": 8.3,
+      "velocidade_km_s": 9.4
+    },
+    {
+      "nome": "2026 YV",
+      "quando": "2026-Dec-21 10:02",
+      "distancias_lua": 2.7,
+      "velocidade_km_s": 8.8
+    },
+    {
+      "nome": "2026 XB3",
+      "quando": "2026-Dec-22 14:56",
+      "distancias_lua": 18.4,
+      "velocidade_km_s": 11.2
+    },
+    {
+      "nome": "2026 XW4",
+      "quando": "2026-Dec-23 00:43",
+      "distancias_lua": 16.6,
+      "velocidade_km_s": 9.9
+    },
+    {
+      "nome": "2026 XT6",
+      "quando": "2026-Dec-23 11:21",
+      "distancias_lua": 13.3,
+      "velocidade_km_s": 7.2
+    },
+    {
+      "nome": "2026 YO1",
+      "quando": "2026-Dec-23 18:43",
+      "distancias_lua": 2.5,
+      "velocidade_km_s": 6.0
+    },
+    {
+      "nome": "2026 YG",
+      "quando": "2026-Dec-23 22:39",
+      "distancias_lua": 8.1,
+      "velocidade_km_s": 7.4
+    },
+    {
+      "nome": "2026 XJ9",
+      "quando": "2026-Dec-24 00:22",
+      "distancias_lua": 15.3,
+      "velocidade_km_s": 7.5
+    }
+  ],
+  "pessoas_espaco": {
+    "total": 12,
+    "pessoas": [
+      {
+        "nome": "Oleg Kononenko",
+        "nave": "ISS"
+      },
+      {
+        "nome": "Nikolai Chub",
+        "nave": "ISS"
+      },
+      {
+        "nome": "Tracy Caldwell Dyson",
+        "nave": "ISS"
+      },
+      {
+        "nome": "Matthew Dominick",
+        "nave": "ISS"
+      },
+      {
+        "nome": "Michael Barratt",
+        "nave": "ISS"
+      },
+      {
+        "nome": "Jeanette Epps",
+        "nave": "ISS"
+      },
+      {
+        "nome": "Alexander Grebenkin",
+        "nave": "ISS"
+      },
+      {
+        "nome": "Butch Wilmore",
+        "nave": "ISS"
+      },
+      {
+        "nome": "Sunita Williams",
+        "nave": "ISS"
+      },
+      {
+        "nome": "Li Guangsu",
+        "nave": "Tiangong"
+      },
+      {
+        "nome": "Li Cong",
+        "nave": "Tiangong"
+      },
+      {
+        "nome": "Ye Guangfu",
+        "nave": "Tiangong"
+      }
+    ]
+  },
+  "megasena": {
+    "concurso": 3099,
+    "data": "15/12/2026",
+    "dezenas": [
+      "28",
+      "30",
+      "33",
+      "43",
+      "51",
+      "57"
+    ],
+    "acumulou": false,
+    "proximo_concurso": 3100,
+    "data_proximo": "01/01/2027",
+    "premio_estimado": 1000000000.0
+  },
+  "co2": {
+    "ppm": 429.18,
+    "ano": 2026,
+    "mes": 11,
+    "ppm_10_anos_atras": 403.72
+  },
+  "musicas": [
+    {
+      "titulo": "Christmas Time Is Here",
+      "artista": "Vince Guaraldi Trio",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/5cc3c1cd98a322e406935358894a64f8/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1797830608~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=92c29c1f8efc29f8b2a2cc5460728bd72c6eec433d262ea12141c55b84d62d80",
+      "link": "https://www.deezer.com/track/104271104"
+    },
+    {
+      "titulo": "All I Want for Christmas Is You",
+      "artista": "Mariah Carey",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1797830608~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=8ef6828fff027cbb17859b6b18823921ceca9feb6d19d5ea620b77b80a444982",
+      "link": "https://www.deezer.com/track/62710442"
+    },
+    {
+      "titulo": "Please Come Home for Christmas (2013 Remaster)",
+      "artista": "Eagles",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/8865ea11feb44503b118ea4c2021b321/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/a/b/0/3ab3adf66e9a9c983bd13fc1b0f7f54d.mp3?hdnea=exp=1797830608~acl=/api/1/1/3/a/b/0/3ab3adf66e9a9c983bd13fc1b0f7f54d.mp3*~data=user_id=0,application_id=42~hmac=4ba2b8e3692149db9241e410dd3d00b0721e0e31ef8b849b1ad88a1f89bef820",
+      "link": "https://www.deezer.com/track/68099545"
+    },
+    {
+      "titulo": "Carol of the Bells (From \"Home Alone\" Soundtrack)",
+      "artista": "John Williams",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/4149242a41a6ed4390bfa9819c72949d/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3?hdnea=exp=1797830608~acl=/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3*~data=user_id=0,application_id=42~hmac=cf8e96bd3a2b26b37630e2ca4b27eec678b7696f03e11c99030c861c9271c327",
+      "link": "https://www.deezer.com/track/110148756"
+    },
+    {
+      "titulo": "Dracula (with JENNIE)",
+      "artista": "Tame Impala",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1797830608~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=b1eb7d4d48a79e641498759d8d57a815d114d0adf244dfcd6fbcf0ec77bffc36",
+      "link": "https://www.deezer.com/track/3818963601"
+    },
+    {
+      "titulo": "Little Drummer Boy",
+      "artista": "Low",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/88453519806816c324caff0b5f29f455/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3?hdnea=exp=1797830608~acl=/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3*~data=user_id=0,application_id=42~hmac=c5e708c6beaf2602bc89444f2264df2ee0194f0acbf8a3c6d7faa5d0952f42f7",
+      "link": "https://www.deezer.com/track/62319715"
+    },
+    {
+      "titulo": "Step Into Christmas (Remastered 1995)",
+      "artista": "Elton John",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/4645b72275fc902d8f2ee5d298bcfac0/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/a/c/7/0/ac74389a360e2b25f7d00e856502b4a7.mp3?hdnea=exp=1797830608~acl=/api/1/1/a/c/7/0/ac74389a360e2b25f7d00e856502b4a7.mp3*~data=user_id=0,application_id=42~hmac=a38da05ef2ad02edc1dbabd842a9cbea66ac43dec7817f498e0d2746512fc1de",
+      "link": "https://www.deezer.com/track/1124124"
+    },
+    {
+      "titulo": "Blue Christmas",
+      "artista": "Elvis Presley",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/41d697e958d3c3d13b8aff7faeddae9d/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/d/5/0/1d543e532fc77d5abb9c601cc80b9889.mp3?hdnea=exp=1797830608~acl=/api/1/1/1/d/5/0/1d543e532fc77d5abb9c601cc80b9889.mp3*~data=user_id=0,application_id=42~hmac=889c2613385dccf1a89aae954eb22b47a1cb84eca967c6040cbaac555280654b",
+      "link": "https://www.deezer.com/track/69070914"
+    }
+  ],
+  "animes": [],
+  "formula1": {
+    "proxima": null,
+    "lideres": [
+      {
+        "posicao": "1",
+        "piloto": "Andrea Kimi Antonelli",
+        "pontos": "442",
+        "vitorias": "10"
+      },
+      {
+        "posicao": "2",
+        "piloto": "Max Verstappen",
+        "pontos": "341",
+        "vitorias": "5"
+      },
+      {
+        "posicao": "3",
+        "piloto": "George Russell",
+        "pontos": "294",
+        "vitorias": "3"
+      },
+      {
+        "posicao": "4",
+        "piloto": "Lando Norris",
+        "pontos": "284",
+        "vitorias": "3"
+      },
+      {
+        "posicao": "5",
+        "piloto": "Lewis Hamilton",
+        "pontos": "283",
+        "vitorias": "1"
+      }
+    ]
   }
 }

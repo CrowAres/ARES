@@ -1,14 +1,19 @@
-# Painel do Cifra
+# Ares
 
 Um painel pessoal que se atualiza sozinho, feito com o Muse.
 
 ## O que tem aqui
 
-- `index.html` — a página do painel (hora, data, dólar, euro, libra,
-  clima da sua localização e frase do dia). As cotações são buscadas
-  ao vivo toda vez que a página abre, então estão sempre atuais.
-- `scripts/atualizar.py` — um robô que busca as cotações e grava
-  `dados.json`.
+- `index.html` — a página do Ares, organizada em categorias (Agora,
+  Dinheiro, Brasil, Céu e clima, Espaço, Cultura, Curiosidades ao vivo
+  e Utilidades). Quase tudo é buscado ao vivo quando a página abre.
+- `logo.png` — a logo do cabeçalho; `icon-192.png`/`icon-512.png` são
+  os ícones do app instalável (PWA), gerados da mesma arte.
+- `manifest.webmanifest` + `sw.js` — fazem o Ares instalável como app
+  e capaz de abrir offline com os últimos dados salvos.
+- `scripts/atualizar.py` — o robô diário: cotações, manchetes,
+  asteroides, pessoas no espaço, Mega-Sena, CO2, músicas, animes e
+  Fórmula 1. Cada fonte falha sozinha sem derrubar as outras.
 - `dados.json` — o resultado da última atualização do robô.
 
 ## Robô diário (opcional, pendente)
