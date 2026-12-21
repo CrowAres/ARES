@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://js.sentry-cdn.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org https://ares-relay.crowares.workers.dev https://api.dicionario-aberto.net https://api.mymemory.translated.net https://parallelum.com.br https://olinda.bcb.gov.br https://dadosabertos.camara.leg.br https://legis.senado.leg.br https://servicodados.ibge.gov.br https://marine-api.open-meteo.com https://flood-api.open-meteo.com https://archive-api.open-meteo.com https://api.spaceflightnewsapi.net https://gutendex.com https://openlibrary.org https://www.freetogame.com https://pokeapi.co https://lichess.org https://api.scryfall.com https://www.themealdb.com https://opentdb.com https://uselessfacts.jsph.pl https://gateway.umami.is https://o4512640332201984.ingest.us.sentry.io wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://js.sentry-cdn.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org https://ares-relay.crowares.workers.dev https://api.dicionario-aberto.net https://api.mymemory.translated.net https://parallelum.com.br https://olinda.bcb.gov.br https://dadosabertos.camara.leg.br https://legis.senado.leg.br https://servicodados.ibge.gov.br https://marine-api.open-meteo.com https://flood-api.open-meteo.com https://archive-api.open-meteo.com https://api.spaceflightnewsapi.net https://gutendex.com https://archive.org https://openlibrary.org https://www.freetogame.com https://pokeapi.co https://lichess.org https://api.scryfall.com https://www.themealdb.com https://opentdb.com https://uselessfacts.jsph.pl https://gateway.umami.is https://o4512640332201984.ingest.us.sentry.io wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Sentry: só monitoramento de erro. O loader é preguiçoso (o SDK
      completo só baixa se um erro acontecer) e assíncrono, para não travar
@@ -404,6 +404,7 @@ window.sentryOnLoad = function () {
     <button class="aba" type="button" role="tab" id="aba-ceu" data-categoria="ceu" aria-controls="painel-ceu" aria-selected="false" tabindex="-1">Céu e clima</button>
     <button class="aba" type="button" role="tab" id="aba-espaco" data-categoria="espaco" aria-controls="painel-espaco" aria-selected="false" tabindex="-1">Espaço</button>
     <button class="aba" type="button" role="tab" id="aba-cultura" data-categoria="cultura" aria-controls="painel-cultura" aria-selected="false" tabindex="-1">Cultura</button>
+    <button class="aba" type="button" role="tab" id="aba-biblioteca" data-categoria="biblioteca" aria-controls="painel-biblioteca" aria-selected="false" tabindex="-1">Biblioteca</button>
     <button class="aba" type="button" role="tab" id="aba-curiosidades" data-categoria="curiosidades" aria-controls="painel-curiosidades" aria-selected="false" tabindex="-1">Curiosidades ao vivo</button>
     <button class="aba" type="button" role="tab" id="aba-utilidades" data-categoria="utilidades" aria-controls="painel-utilidades" aria-selected="false" tabindex="-1">Utilidades</button>
   </nav>
@@ -752,6 +753,10 @@ window.sentryOnLoad = function () {
       <ul class="lista" id="hackernews"><li class="detail">buscando destaques…</li></ul>
     </section>
   </div>
+  </section>
+
+  <section class="categoria" data-categoria="biblioteca" role="tabpanel" id="painel-biblioteca" aria-labelledby="aba-biblioteca" hidden>
+  <h2>Biblioteca</h2>
   </section>
 
   <section class="categoria" data-categoria="curiosidades" role="tabpanel" id="painel-curiosidades" aria-labelledby="aba-curiosidades" hidden>
@@ -2162,6 +2167,7 @@ function ctxAba(categoria) {
  ["ceu", "aba-ceu.js", "AresAbaCeu"],
  ["espaco", "aba-espaco.js", "AresAbaEspaco"],
  ["cultura", "aba-cultura.js", "AresAbaCultura"],
+ ["biblioteca", "aba-biblioteca.js", "AresAbaBiblioteca"],
  ["curiosidades", "aba-curiosidades.js", "AresAbaCuriosidades"],
  ["utilidades", "aba-utilidades.js", "AresAbaUtilidades"]
 ].forEach(([categoria, arquivo, global]) => {

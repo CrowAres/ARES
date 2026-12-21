@@ -9,6 +9,12 @@
      Yahoo Finance (sem CORS no navegador) com reserva brapi.dev
      (sem token ela só libera PETR4/MGLU3/VALE3/ITUB4). Cotação
      atrasada, enxuta: { simbolo, nome, preco, variacao_pct, ... }.
+   - GET /livros?busca=&topico=&idiomas=pt,en&pagina=1
+     Catálogo da Biblioteca: Gutendex (Project Gutenberg) enxuto.
+     Tópico sai de lista fechada; busca validada; cache de horas.
+   - GET /livro?id=55752  (id numérico do Project Gutenberg)
+     Texto puro do livro (gutenberg.org), teto de tamanho,
+     cache longo — livro em domínio público não muda.
    (O Boletim Focus é buscado direto do navegador: o Olinda do
    Banco Central tem CORS aberto, mas recusa o fetch deste Worker.)
    Segurança: só GET, só rotas conhecidas, parâmetros validados,
@@ -67,12 +73,12 @@ function dentroDoLimite(ip) {
   return j.n <= 60;
 }
 
-async function buscarJSON(url, timeoutMs) {
+async function buscarJSON(url, timeoutMs, ua) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs || 9000);
   try {
     const r = await fetch(url, {
-      headers: { "user-agent": UA, accept: "application/json" },
+      headers: { "user-agent": ua || UA, accept: "application/json" },
       signal: ctrl.signal,
       cf: { cacheTtl: 0 },
     });
@@ -313,6 +319,160 @@ async function rotaCotacao(url, origem, ctx) {
   return responder(origem, 502, { erro: "cotação indisponível agora" }, 0);
 }
 
+/* ---------- biblioteca (Project Gutenberg via Gutendex) ---------- */
+
+/* Categorias da aba Biblioteca -> "topic" do Gutendex (busca nos
+   assuntos/estantes). Lista fechada: o app manda a chave, nunca o
+   texto livre do tópico. */
+const TOPICOS_LIVROS = {
+  ficcao: "fiction",
+  romance: "romance",
+  misterio: "detective and mystery stories",
+  "ficcao-cientifica": "science fiction",
+  fantasia: "fantasy",
+  terror: "horror",
+  aventura: "adventure",
+  historia: "history",
+  filosofia: "philosophy",
+  poesia: "poetry",
+  teatro: "drama",
+  ciencia: "science",
+  infantil: "children",
+  biografia: "biography",
+  classicos: "classic literature",
+};
+const IDIOMAS_LIVROS = ["pt", "en", "es", "fr", "de", "it"];
+
+function enxugarLivro(l) {
+  if (!l || typeof l !== "object") return null;
+  const id = numero(l.id);
+  const titulo = texto(l.title, 200);
+  if (id === null || id < 1 || !titulo) return null;
+  const autores = Array.isArray(l.authors)
+    ? l.authors.map((a) => texto(a && a.name, 80)).filter(Boolean).slice(0, 3) : [];
+  const idiomas = Array.isArray(l.languages)
+    ? l.languages.map((i) => texto(i, 5)).filter(Boolean).slice(0, 4) : [];
+  const formatos = (l.formats && typeof l.formats === "object") ? l.formats : {};
+  let capa = null;
+  const capaBruta = formatos["image/jpeg"];
+  if (typeof capaBruta === "string" &&
+      /^https:\/\/www\.gutenberg\.org\/cache\/epub\/\d+\/pg\d+\.cover\.small\.jpg$/.test(capaBruta)) {
+    capa = capaBruta;
+  }
+  const assuntos = Array.isArray(l.subjects)
+    ? l.subjects.map((s) => texto(s, 60)).filter(Boolean).slice(0, 3) : [];
+  return {
+    id: Math.round(id), titulo, autores, idiomas, capa, assuntos,
+    downloads: numero(l.download_count),
+  };
+}
+
+async function rotaLivros(url, origem, ctx) {
+  const buscaBruta = url.searchParams.get("busca") || "";
+  const busca = buscaBruta.replace(/[^\p{L}\p{N} .,'-]/gu, "").trim().slice(0, 80);
+  const topicoChave = url.searchParams.get("topico") || "";
+  if (topicoChave && !TOPICOS_LIVROS[topicoChave]) {
+    return responder(origem, 400, { erro: "topico inválido" }, 0);
+  }
+  const idiomas = (url.searchParams.get("idiomas") || "pt,en").split(",")
+    .map((i) => i.trim().toLowerCase()).filter((i) => IDIOMAS_LIVROS.includes(i));
+  const paginaBruta = numero(url.searchParams.get("pagina"));
+  const pagina = Math.min(500, Math.max(1, Math.round(paginaBruta === null ? 1 : paginaBruta)));
+
+  const chaveCache = new Request("https://ares-relay.cache/livros?busca=" +
+    encodeURIComponent(busca.toLowerCase()) + "&topico=" + topicoChave +
+    "&idiomas=" + idiomas.join(",") + "&pagina=" + pagina);
+  const cache = caches.default;
+  const guardado = await cache.match(chaveCache);
+  if (guardado) {
+    const corpo = await guardado.text();
+    const h = cabecalhos(origem);
+    h["cache-control"] = "public, max-age=3600";
+    return new Response(corpo, { status: 200, headers: h });
+  }
+
+  const params = new URLSearchParams();
+  if (busca) params.set("search", busca);
+  if (topicoChave) params.set("topic", TOPICOS_LIVROS[topicoChave]);
+  if (idiomas.length) params.set("languages", idiomas.join(","));
+  params.set("mime_type", "text/plain");
+  params.set("page", String(pagina));
+
+  let dados;
+  try {
+    /* O Gutendex segura (timeout) o UA padrão do relay; identificação
+       compatível e honesta responde na hora — verificado 21/12/2026. */
+    dados = await buscarJSON("https://gutendex.com/books/?" + params.toString(), 20000,
+      "Mozilla/5.0 (compatible; AresBiblioteca/1.0; +https://crowares.github.io/ARES/)");
+  } catch (e) {
+    return responder(origem, 502, { erro: "catálogo de livros indisponível agora" }, 0);
+  }
+  if (!dados || !Array.isArray(dados.results)) {
+    return responder(origem, 502, { erro: "catálogo de livros indisponível agora" }, 0);
+  }
+  const resultado = {
+    total: numero(dados.count),
+    pagina,
+    temMais: typeof dados.next === "string",
+    livros: dados.results.map(enxugarLivro).filter(Boolean).slice(0, 32),
+  };
+  const corpo = JSON.stringify(resultado);
+  ctx.waitUntil(cache.put(chaveCache, new Response(corpo, {
+    headers: { "content-type": "application/json", "cache-control": "public, max-age=21600" },
+  })));
+  const h = cabecalhos(origem);
+  h["cache-control"] = "public, max-age=3600";
+  return new Response(corpo, { status: 200, headers: h });
+}
+
+async function rotaLivro(url, origem, ctx) {
+  const idBruto = url.searchParams.get("id") || "";
+  if (!/^\d{1,7}$/.test(idBruto)) {
+    return responder(origem, 400, { erro: "id inválido" }, 0);
+  }
+  const id = String(parseInt(idBruto, 10));
+  const chaveCache = new Request("https://ares-relay.cache/livro?id=" + id);
+  const cache = caches.default;
+  const guardado = await cache.match(chaveCache);
+  if (guardado) {
+    const corpo = await guardado.text();
+    const h = cabecalhos(origem);
+    h["content-type"] = "text/plain; charset=utf-8";
+    h["cache-control"] = "public, max-age=604800";
+    return new Response(corpo, { status: 200, headers: h });
+  }
+  /* Destinos fechados, montados só do id numérico validado. */
+  const enderecos = [
+    "https://www.gutenberg.org/files/" + id + "/" + id + "-0.txt",
+    "https://www.gutenberg.org/cache/epub/" + id + "/pg" + id + ".txt",
+  ];
+  for (const endereco of enderecos) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 25000);
+      let r;
+      try {
+        r = await fetch(endereco, {
+          headers: { "user-agent": UA, accept: "text/plain" },
+          signal: ctrl.signal,
+        });
+      } finally { clearTimeout(timer); }
+      if (!r.ok) continue;
+      const corpo = await r.text();
+      if (!corpo || corpo.length > 6000000) continue;
+      ctx.waitUntil(cache.put(chaveCache, new Response(corpo, {
+        headers: { "content-type": "text/plain; charset=utf-8",
+                   "cache-control": "public, max-age=2592000" },
+      })));
+      const h = cabecalhos(origem);
+      h["content-type"] = "text/plain; charset=utf-8";
+      h["cache-control"] = "public, max-age=604800";
+      return new Response(corpo, { status: 200, headers: h });
+    } catch (e) { /* próximo endereço */ }
+  }
+  return responder(origem, 502, { erro: "texto do livro indisponível agora" }, 0);
+}
+
 /* ---------- entrada ---------- */
 
 export default {
@@ -342,10 +502,12 @@ export default {
     if (url.pathname === "/avioes") return rotaAvioes(url, origem, ctx);
     if (url.pathname === "/dengue") return rotaDengue(url, origem, ctx);
     if (url.pathname === "/cotacao") return rotaCotacao(url, origem, ctx);
+    if (url.pathname === "/livros") return rotaLivros(url, origem, ctx);
+    if (url.pathname === "/livro") return rotaLivro(url, origem, ctx);
     if (url.pathname === "/") {
       return responder(origem, 200, {
         servico: "ares-relay",
-        rotas: ["/avioes", "/dengue", "/cotacao"],
+        rotas: ["/avioes", "/dengue", "/cotacao", "/livros", "/livro"],
       }, 0);
     }
     return responder(origem, 404, { erro: "rota desconhecida" }, 0);

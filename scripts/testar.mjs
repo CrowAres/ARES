@@ -8,7 +8,7 @@
  *   node scripts/testar.mjs --navegador    abre a página servida localmente num
  *                                          Chromium de verdade (Playwright):
  *                                          tela de baixar (modo-site, zero
- *                                          busca de dados) e as 8 abas no
+ *                                          busca de dados) e as 9 abas no
  *                                          modo-app, sem erro de JS.
  *   node scripts/testar.mjs --servir 4173  só serve a pasta (para o Lighthouse
  *                                          do workflow apontar para cá).
@@ -33,7 +33,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const RAIZ = dirname(dirname(fileURLToPath(import.meta.url)));
 const CATEGORIAS = ["agora", "dinheiro", "brasil", "ceu", "espaco",
-                    "cultura", "curiosidades", "utilidades"];
+                    "cultura", "biblioteca", "curiosidades", "utilidades"];
 
 let falhas = 0;
 function ok(condicao, mensagem) {
@@ -223,7 +223,8 @@ async function testeNavegador() {
                             "/estrelas.js", "/espaco3d.js", "/aba-agora.js",
                             "/aba-dinheiro.js", "/aba-brasil.js", "/aba-ceu.js",
                             "/aba-espaco.js", "/aba-cultura.js",
-                            "/aba-curiosidades.js", "/aba-utilidades.js"]) {
+                            "/aba-biblioteca.js", "/aba-curiosidades.js",
+                            "/aba-utilidades.js"]) {
       ok(!buscados.includes(proibido),
          `modo-site não busca ${proibido.slice(1)}`);
     }
@@ -260,8 +261,8 @@ async function testeNavegador() {
           ? ` — ${vigiaSite.errosConsole.join(" | ")}` : ""));
     await contextoSite.close();
 
-    /* ---- 2) modo-app: app instalado, as 8 abas ---- */
-    console.log("== Navegador: app instalado (modo-app) e as 8 abas ==");
+    /* ---- 2) modo-app: app instalado, as 9 abas ---- */
+    console.log("== Navegador: app instalado (modo-app) e as 9 abas ==");
     const contextoApp = await navegador.newContext({
       viewport: { width: 390, height: 844 },
       locale: "pt-BR", timezoneId: "America/Sao_Paulo",
