@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-CABECALHO = {"User-Agent": "AresPanel/1.0 (github.com/CrowAres/primeiro-teste)"}
+CABECALHO = {"User-Agent": "AresPanel/1.0 (github.com/CrowAres/ares)"}
 
 
 TETO_RESPOSTA = 2_000_000  # 2 MB: nenhuma fonte legítima passa disso
