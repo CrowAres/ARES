@@ -227,6 +227,15 @@
   .aba:focus-visible { outline: 2px solid var(--vermelho); outline-offset: -2px; }
   .categoria[hidden] { display: none; }
   .categoria h2 { margin-top: 26px; }
+  /* subseções dentro das abas: subtítulo discreto, vermelho só no losango */
+  .sub { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 12px;
+    text-transform: uppercase; letter-spacing: .22em; color: var(--suave);
+    margin: 26px 0 12px; display: flex; align-items: center; gap: 10px; }
+  .sub::before { content: ""; width: 5px; height: 5px; flex: none;
+    background: var(--vermelho); transform: rotate(45deg); }
+  .sub::after { content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--borda), transparent); }
+  .categoria .sub:first-of-type { margin-top: 4px; }
   /* espaço 3D: card com três vistas (sistema solar, céu, lua) */
   #card-espaco3d { padding: 16px; }
   #card-espaco3d:fullscreen { background: #050505; overflow-y: auto; }
@@ -377,33 +386,46 @@
 
   <section class="categoria" data-categoria="dinheiro" role="tabpanel" id="painel-dinheiro" aria-labelledby="aba-dinheiro" hidden>
   <h2>Dinheiro</h2>
+  <h3 class="sub">Moedas do mundo</h3>
   <div class="grid">
     <section class="card"><div class="label">Dólar</div><div class="big" id="usd">—</div><div class="detail">1 USD em reais</div></section>
     <section class="card"><div class="label">Euro</div><div class="big" id="eur">—</div><div class="detail">1 EUR em reais</div></section>
     <section class="card"><div class="label">Libra</div><div class="big" id="gbp">—</div><div class="detail">1 GBP em reais</div></section>
+    <section class="card wide">
+      <div class="label">Dólar nos últimos 30 dias</div>
+      <svg class="grafico" id="grafico-dolar" viewBox="0 0 600 130" preserveAspectRatio="none" aria-label="Gráfico do dólar"></svg>
+      <div class="detail" id="grafico-detalhe">buscando histórico…</div>
+    </section>
+  </div>
+  <h3 class="sub">Criptomoedas</h3>
+  <div class="grid">
     <section class="card"><div class="label">Bitcoin</div><div class="big" id="btc" style="font-size:26px">—</div><div class="detail" id="btc-var">buscando…</div></section>
     <section class="card"><div class="label">Ethereum</div><div class="big" id="eth" style="font-size:26px">—</div><div class="detail" id="eth-var">buscando…</div></section>
-    <section class="card"><div class="label">Selic</div><div class="big" id="selic">—</div><div class="detail" id="selic-detalhe">taxa básica de juros · Banco Central</div></section>
-    <section class="card"><div class="label">IPCA</div><div class="big" id="ipca">—</div><div class="detail" id="ipca-detalhe">inflação oficial · Banco Central</div></section>
-    <section class="card"><div class="label">CDI</div><div class="big" id="cdi">—</div><div class="detail" id="cdi-detalhe">referência dos investimentos · Banco Central</div></section>
     <section class="card">
       <div class="label">Medo e Ganância · cripto</div>
       <div class="big" id="medo">—</div>
       <div class="medidor"><div class="medidor-preenchimento" id="medo-barra"></div></div>
       <div class="detail" id="medo-detalhe">humor do mercado cripto · fonte: Alternative.me</div>
     </section>
-    <section class="card"><div class="label">Ouro</div><div class="big" id="ouro" style="font-size:26px">—</div><div class="detail">preço do grama em reais</div></section>
-    <section class="card"><div class="label">Prata</div><div class="big" id="prata" style="font-size:26px">—</div><div class="detail">preço do grama em reais</div></section>
-    <section class="card wide">
-      <div class="label">Dólar nos últimos 30 dias</div>
-      <svg class="grafico" id="grafico-dolar" viewBox="0 0 600 130" preserveAspectRatio="none" aria-label="Gráfico do dólar"></svg>
-      <div class="detail" id="grafico-detalhe">buscando histórico…</div>
-    </section>
     <section class="card wide">
       <div class="label">Top 10 criptos</div>
       <ul class="lista" id="top-criptos"><li class="detail">buscando ranking…</li></ul>
       <div class="detail" id="dominancia"></div>
     </section>
+  </div>
+  <h3 class="sub">Brasil e índices</h3>
+  <div class="grid">
+    <section class="card"><div class="label">Selic</div><div class="big" id="selic">—</div><div class="detail" id="selic-detalhe">taxa básica de juros · Banco Central</div></section>
+    <section class="card"><div class="label">IPCA</div><div class="big" id="ipca">—</div><div class="detail" id="ipca-detalhe">inflação oficial · Banco Central</div></section>
+    <section class="card"><div class="label">CDI</div><div class="big" id="cdi">—</div><div class="detail" id="cdi-detalhe">referência dos investimentos · Banco Central</div></section>
+  </div>
+  <h3 class="sub">Metais</h3>
+  <div class="grid">
+    <section class="card"><div class="label">Ouro</div><div class="big" id="ouro" style="font-size:26px">—</div><div class="detail">preço do grama em reais</div></section>
+    <section class="card"><div class="label">Prata</div><div class="big" id="prata" style="font-size:26px">—</div><div class="detail">preço do grama em reais</div></section>
+  </div>
+  <h3 class="sub">Ferramentas</h3>
+  <div class="grid">
     <section class="card wide">
       <div class="label">Conversor rápido</div>
       <div class="conv">
@@ -434,6 +456,7 @@
 
   <section class="categoria" data-categoria="brasil" role="tabpanel" id="painel-brasil" aria-labelledby="aba-brasil" hidden>
   <h2>Brasil</h2>
+  <h3 class="sub">Esporte e sorte</h3>
   <div class="grid">
     <section class="card wide">
       <div class="label">Mega-Sena</div>
@@ -449,6 +472,9 @@
       <div class="big" id="f1-proxima" style="font-size:22px">—</div>
       <div class="detail" id="f1-detalhe">buscando a próxima corrida…</div>
     </section>
+  </div>
+  <h3 class="sub">Saúde e serviços</h3>
+  <div class="grid">
     <section class="card">
       <div class="label">Alerta de dengue</div>
       <div class="big" id="dengue" style="font-size:22px">—</div>
@@ -462,6 +488,9 @@
       </div>
       <div class="detail" id="cep-resultado">Descobre rua, bairro, cidade e estado de qualquer CEP do Brasil.</div>
     </section>
+  </div>
+  <h3 class="sub">Notícias</h3>
+  <div class="grid">
     <section class="card wide">
       <div class="label">Manchetes do Brasil</div>
       <ul class="lista" id="noticias"><li class="detail">buscando manchetes…</li></ul>
@@ -471,6 +500,7 @@
 
   <section class="categoria" data-categoria="ceu" role="tabpanel" id="painel-ceu" aria-labelledby="aba-ceu" hidden>
   <h2>Céu e clima</h2>
+  <h3 class="sub">Agora aí</h3>
   <div class="grid">
     <section class="card wide">
       <div class="label">Clima onde você está</div>
@@ -485,20 +515,26 @@
       <div class="detail" id="sol-detalhe">Aparece junto com o clima.</div>
     </section>
     <section class="card">
-      <div class="label">Qualidade do ar</div>
-      <div class="big" id="ar" style="font-size:24px">—</div>
-      <div class="detail" id="ar-detalhe">Aparece junto com o clima.</div>
-    </section>
-    <section class="card">
       <div class="label">Índice UV</div>
       <div class="big" id="uv" style="font-size:24px">—</div>
       <div class="detail" id="uv-detalhe">Aparece junto com o clima.</div>
     </section>
+    <section class="card">
+      <div class="label">Qualidade do ar</div>
+      <div class="big" id="ar" style="font-size:24px">—</div>
+      <div class="detail" id="ar-detalhe">Aparece junto com o clima.</div>
+    </section>
+  </div>
+  <h3 class="sub">Previsão</h3>
+  <div class="grid">
     <section class="card wide">
       <div class="label">Chuva nas próximas 12 horas</div>
       <svg class="grafico" id="grafico-chuva" viewBox="0 0 600 130" preserveAspectRatio="none" aria-label="Gráfico de chance de chuva"></svg>
       <div class="detail" id="chuva-detalhe">Aparece junto com o clima.</div>
     </section>
+  </div>
+  <h3 class="sub">Natureza e planeta</h3>
+  <div class="grid">
     <section class="card wide">
       <div class="label">Bichos e plantas perto de você</div>
       <ul class="lista com-capa" id="especies"><li class="detail">Aparece junto com o clima — espécies observadas recentemente na sua região.</li></ul>
@@ -513,6 +549,7 @@
 
   <section class="categoria" data-categoria="espaco" role="tabpanel" id="painel-espaco" aria-labelledby="aba-espaco" hidden>
   <h2>Espaço</h2>
+  <h3 class="sub">Explore em 3D</h3>
   <div class="grid">
     <section class="card wide" id="card-espaco3d">
       <div class="label">Espaço em 3D — posições reais, calculadas no aparelho</div>
@@ -564,10 +601,22 @@
       planetas exagerados — em escala verdadeira, Mercúrio colaria no Sol
       e Netuno sairia da tela. Estrelas do catálogo XHIP (via d3-celestial).</p>
     </section>
+  </div>
+  <h3 class="sub">Esta noite</h3>
+  <div class="grid">
     <section class="card wide">
       <div class="label">Planetas visíveis esta noite</div>
       <ul class="lista" id="planetas"><li class="detail">Aparece junto com o clima — calculado para a sua localização.</li></ul>
     </section>
+    <section class="card">
+      <div class="label">Tempestade solar</div>
+      <div class="big" id="kp" style="font-size:24px">—</div>
+      <div class="medidor"><div class="medidor-preenchimento" id="kp-barra"></div></div>
+      <div class="detail" id="kp-detalhe">índice Kp de atividade geomagnética · NOAA</div>
+    </section>
+  </div>
+  <h3 class="sub">Calendário do céu</h3>
+  <div class="grid">
     <section class="card">
       <div class="label">Próxima chuva de meteoros</div>
       <div class="big" id="meteoros" style="font-size:22px">—</div>
@@ -577,15 +626,13 @@
       <div class="label">Próximos eclipses</div>
       <div class="detail" id="eclipses" style="margin-top:10px">calculando…</div>
     </section>
-    <section class="card">
-      <div class="label">Tempestade solar</div>
-      <div class="big" id="kp" style="font-size:24px">—</div>
-      <div class="medidor"><div class="medidor-preenchimento" id="kp-barra"></div></div>
-      <div class="detail" id="kp-detalhe">índice Kp de atividade geomagnética · NOAA</div>
-    </section>
+  </div>
+  <h3 class="sub">Ao vivo e missões</h3>
+  <div class="grid">
     <section class="card wide">
-      <div class="label">Asteroides passando perto da Terra</div>
-      <ul class="lista" id="asteroides"><li class="detail">buscando aproximações…</li></ul>
+      <div class="label">Estação Espacial Internacional — onde ela está agora</div>
+      <div id="mapa-iss"><div id="ponto-iss"></div></div>
+      <div class="detail" id="iss-detalhe">localizando a estação…</div>
     </section>
     <section class="card">
       <div class="label">Pessoas no espaço agora</div>
@@ -593,9 +640,12 @@
       <div class="detail" id="pessoas-detalhe">buscando quem está em órbita…</div>
     </section>
     <section class="card wide">
-      <div class="label">Estação Espacial Internacional — onde ela está agora</div>
-      <div id="mapa-iss"><div id="ponto-iss"></div></div>
-      <div class="detail" id="iss-detalhe">localizando a estação…</div>
+      <div class="label">Asteroides passando perto da Terra</div>
+      <ul class="lista" id="asteroides"><li class="detail">buscando aproximações…</li></ul>
+    </section>
+    <section class="card wide">
+      <div class="label">Próximos lançamentos de foguete</div>
+      <ul class="lista" id="foguetes"><li class="detail">buscando lançamentos…</li></ul>
     </section>
     <section class="card wide">
       <div class="label">Foto do espaço do dia — NASA</div>
@@ -603,15 +653,12 @@
       <img class="foto" id="nasa-foto" alt="Foto astronômica do dia" style="display:none">
       <div class="detail" id="nasa-detalhe"></div>
     </section>
-    <section class="card wide">
-      <div class="label">Próximos lançamentos de foguete</div>
-      <ul class="lista" id="foguetes"><li class="detail">buscando lançamentos…</li></ul>
-    </section>
   </div>
   </section>
 
   <section class="categoria" data-categoria="cultura" role="tabpanel" id="painel-cultura" aria-labelledby="aba-cultura" hidden>
   <h2>Cultura</h2>
+  <h3 class="sub">Hoje</h3>
   <div class="grid">
     <section class="card wide">
       <div class="label">Neste dia na história</div>
@@ -623,6 +670,9 @@
       <img class="foto" id="obra-foto" alt="Obra de arte do dia" style="display:none">
       <div class="detail" id="obra-detalhe"></div>
     </section>
+  </div>
+  <h3 class="sub">Tela e música</h3>
+  <div class="grid">
     <section class="card wide">
       <div class="label">Animes da temporada</div>
       <ul class="lista com-capa" id="animes"><li class="detail">buscando animes em exibição…</li></ul>
@@ -636,6 +686,9 @@
       <div class="label">Top músicas do momento</div>
       <ul class="lista com-capa" id="musicas"><li class="detail">buscando o ranking…</li></ul>
     </section>
+  </div>
+  <h3 class="sub">Leitura</h3>
+  <div class="grid">
     <section class="card wide">
       <div class="label">Tecnologia · Hacker News</div>
       <ul class="lista" id="hackernews"><li class="detail">buscando destaques…</li></ul>
@@ -659,6 +712,7 @@
 
   <section class="categoria" data-categoria="utilidades" role="tabpanel" id="painel-utilidades" aria-labelledby="aba-utilidades" hidden>
   <h2>Utilidades</h2>
+  <h3 class="sub">Tempo</h3>
   <div class="grid">
     <section class="card wide">
       <div class="label">Relógio mundial</div>
@@ -673,6 +727,9 @@
       <button id="btn-contagem" type="button">Adicionar contagem</button>
       <ul class="lista" id="cont-lista"></ul>
     </section>
+  </div>
+  <h3 class="sub">Ferramentas</h3>
+  <div class="grid">
     <section class="card">
       <div class="label">Gerador de QR Code</div>
       <div class="linha-busca" style="grid-template-columns:1fr">
@@ -689,6 +746,9 @@
       <button id="btn-copiar-senha" type="button" class="secundario">Copiar</button>
       <div class="detail" id="senha-detalhe">16 caracteres, gerada no seu aparelho.</div>
     </section>
+  </div>
+  <h3 class="sub">Aplicativo</h3>
+  <div class="grid">
     <section class="card wide">
       <div class="label">Instalar o Ares como app</div>
       <div class="detail" id="instalar-detalhe">Coloque o Ares na tela inicial do celular: abre em tela cheia, com ícone próprio, e funciona até offline com os últimos dados salvos.</div>
