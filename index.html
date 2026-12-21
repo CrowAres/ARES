@@ -71,11 +71,18 @@ window.sentryOnLoad = function () {
     --apagado: #6f6f6f;
     --vermelho: #e11d2e;
     --borda: rgba(255,255,255,.13);
+    /* palavras do aplicativo: fonte do próprio aparelho (a mesma família
+       visual do app do Muse no celular). A Optimistic, fonte do Muse, é
+       proprietária da Meta e não pode ser embutida aqui. Exceções com
+       fonte própria: a logo ARES (imagem) e a tela de baixar (#porta,
+       Cinzel/Cormorant, design aprovado) — e o leitor de livros. */
+    --fonte: system-ui, -apple-system, "Segoe UI", Roboto,
+             "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--fonte);
     background:
       radial-gradient(900px 480px at 50% -8%, rgba(255,255,255,.07) 0%, transparent 60%),
       radial-gradient(700px 420px at 88% 14%, rgba(255,255,255,.035) 0%, transparent 55%),
@@ -89,7 +96,7 @@ window.sentryOnLoad = function () {
 
   header { text-align: center; margin-bottom: 10px; animation: surgir .7s ease both; }
   h1 {
-    font-family: Cinzel, Georgia, serif; font-weight: 900;
+    font-family: var(--fonte); font-weight: 900;
     font-size: clamp(52px, 13vw, 96px); line-height: 1; letter-spacing: .14em;
     padding-left: .14em;
     background: linear-gradient(180deg, #ffffff 0%, #e9e9e9 55%, #9a9a9a 100%);
@@ -102,8 +109,8 @@ window.sentryOnLoad = function () {
   }
 
   h2 {
-    font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 16px;
-    text-transform: uppercase; letter-spacing: .28em; color: var(--branco);
+    font-family: var(--fonte); font-weight: 700; font-size: 16px;
+    text-transform: uppercase; letter-spacing: .16em; color: var(--branco);
     margin: 40px 0 16px; display: flex; align-items: center; gap: 16px;
   }
   h2::before { content: ""; width: 7px; height: 7px; flex: none;
@@ -195,7 +202,7 @@ window.sentryOnLoad = function () {
     transform: translate(-50%, -50%); transition: left 1s linear, top 1s linear; display: none;
   }
   svg.grafico { width: 100%; height: 130px; margin-top: 12px; display: block; }
-  #frase { font-family: Cinzel, Georgia, serif; font-weight: 500; letter-spacing: .02em; }
+  #frase { font-family: var(--fonte); font-weight: 500; letter-spacing: .02em; }
   footer { color: var(--apagado); font-size: 13px; margin-top: 34px; line-height: 1.6; text-align: center; }
 
   @keyframes surgir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -260,8 +267,8 @@ window.sentryOnLoad = function () {
   .categoria[hidden] { display: none; }
   .categoria h2 { margin-top: 26px; }
   /* subseções dentro das abas: subtítulo discreto, vermelho só no losango */
-  .sub { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 12px;
-    text-transform: uppercase; letter-spacing: .22em; color: var(--suave);
+  .sub { font-family: var(--fonte); font-weight: 700; font-size: 12px;
+    text-transform: uppercase; letter-spacing: .14em; color: var(--suave);
     margin: 26px 0 12px; display: flex; align-items: center; gap: 10px; }
   .sub::before { content: ""; width: 5px; height: 5px; flex: none;
     background: var(--vermelho); transform: rotate(45deg); }
@@ -279,8 +286,8 @@ window.sentryOnLoad = function () {
   .e3d-aba { margin: 0; padding: 9px 10px; background: transparent;
     box-shadow: none; border: 0; border-bottom: 2px solid transparent;
     border-radius: 0; color: var(--suave);
-    font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 11px;
-    letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+    font-family: var(--fonte); font-weight: 700; font-size: 11px;
+    letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
   .e3d-aba:hover { color: var(--branco); filter: none; box-shadow: none; }
   .e3d-aba.ativa { color: var(--branco); border-bottom-color: var(--vermelho); }
   .e3d-aba:focus-visible { outline: 2px solid var(--vermelho);
@@ -332,8 +339,8 @@ window.sentryOnLoad = function () {
     box-shadow: 0 16px 40px rgba(0,0,0,.6); }
   .hub-botao { margin: 0; padding: 10px 14px; background: transparent;
     box-shadow: none; border: 1px solid transparent; border-radius: 999px;
-    color: var(--suave); font-family: Cinzel, Georgia, serif; font-weight: 700;
-    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--suave); font-family: var(--fonte); font-weight: 700;
+    font-size: 12px; letter-spacing: .07em; text-transform: uppercase;
     display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
   .hub-botao:hover { color: var(--branco); filter: none; box-shadow: none; }
   .hub-botao:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
@@ -344,8 +351,8 @@ window.sentryOnLoad = function () {
     border-color: rgba(255,255,255,.22); }
   #hub-abrir svg { width: 15px; height: 15px; flex: none; }
   .hub-atual { text-align: center; min-width: 0; padding: 0 4px;
-    font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 11px;
-    letter-spacing: .18em; text-transform: uppercase; color: var(--suave);
+    font-family: var(--fonte); font-weight: 700; font-size: 11px;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--suave);
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hub-atual::before { content: ""; display: inline-block; width: 5px; height: 5px;
     margin-right: 8px; vertical-align: 2px; background: var(--vermelho);
@@ -386,8 +393,8 @@ window.sentryOnLoad = function () {
   .abas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .aba { margin: 0; padding: 16px 8px 13px; background: rgba(255,255,255,.035);
     box-shadow: none; border: 1px solid var(--borda); border-radius: 16px;
-    color: var(--suave); font-family: Cinzel, Georgia, serif; font-weight: 700;
-    font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--suave); font-family: var(--fonte); font-weight: 700;
+    font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase;
     display: flex; flex-direction: column; align-items: center; gap: 9px;
     text-align: center; line-height: 1.35; min-height: 92px;
     justify-content: center; }
@@ -400,7 +407,7 @@ window.sentryOnLoad = function () {
   .aba[aria-selected="true"] svg { color: var(--vermelho); }
   .aba:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
   .aba-principal { grid-column: 1 / -1; min-height: 0; padding: 15px 8px;
-    flex-direction: row; gap: 12px; font-size: 14px; letter-spacing: .22em; }
+    flex-direction: row; gap: 12px; font-size: 14px; letter-spacing: .12em; }
   .aba-principal .simbolo { color: var(--vermelho); font-size: 22px; line-height: 1; }
   @media (max-width: 380px) {
     .abas { gap: 8px; }
@@ -410,28 +417,41 @@ window.sentryOnLoad = function () {
   /* aba principal Olympus: espaço reservado, honesto */
   .olympus-hero { text-align: center; padding: 26px 10px 8px; }
   .olympus-simbolo { color: var(--vermelho); font-size: 44px; line-height: 1; }
-  .olympus-nome { font-family: Cinzel, Georgia, serif; font-weight: 900;
-    font-size: clamp(34px, 9vw, 54px); letter-spacing: .22em; padding-left: .22em;
+  .olympus-nome { font-family: var(--fonte); font-weight: 900;
+    font-size: clamp(34px, 9vw, 54px); letter-spacing: .14em; padding-left: .14em;
     margin-top: 12px; color: var(--branco); }
   .olympus-frase { color: var(--suave); font-size: 15px; line-height: 1.6;
     max-width: 430px; margin: 14px auto 0; }
-  .olympus-frase em { font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 19px; color: #d8d8d8; }
-  .hub-blocos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 14px; margin-top: 30px; }
-  .hub-bloco { border: 1px dashed rgba(255,255,255,.22); border-radius: 18px;
-    padding: 20px; background: rgba(255,255,255,.02); min-height: 128px; }
-  .hub-bloco h3 { font-family: Cinzel, Georgia, serif; font-weight: 700;
-    font-size: 13px; letter-spacing: .24em; text-transform: uppercase;
-    color: var(--branco); display: flex; align-items: center; gap: 10px; }
-  .hub-bloco h3::before { content: ""; width: 6px; height: 6px; flex: none;
+  .olympus-frase em { font-style: italic; color: #d8d8d8; }
+  /* porta da área admin: aqui só existe a porta. Conversa, conexões,
+     memórias e configurações vivem fora do Ares público, atrás do login
+     do administrador no Worker privado — nada pessoal neste código,
+     nenhum dado buscado daqui (é um link simples, sem fetch). */
+  .admin-porta { max-width: 560px; margin: 30px auto 0; text-align: center;
+    border: 1px solid var(--borda); border-radius: 18px; padding: 26px 22px;
+    background: linear-gradient(160deg, rgba(255,255,255,.05),
+                rgba(255,255,255,.015) 55%, rgba(0,0,0,.25)); }
+  .admin-porta h3 { font-family: var(--fonte); font-weight: 700;
+    font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--branco); display: flex; align-items: center;
+    justify-content: center; gap: 10px; }
+  .admin-porta h3::before { content: ""; width: 6px; height: 6px; flex: none;
     background: var(--vermelho); transform: rotate(45deg); }
-  .hub-bloco p { color: var(--suave); font-size: 14px; line-height: 1.55;
-    margin-top: 10px; }
-  .hub-em-breve { display: inline-block; margin-top: 14px; padding: 4px 11px;
-    border: 1px solid rgba(255,255,255,.25); border-radius: 999px;
-    color: var(--apagado); font-size: 11px; font-weight: 700;
-    letter-spacing: .16em; text-transform: uppercase; }
+  .admin-porta p { color: var(--suave); font-size: 14px; line-height: 1.6;
+    margin-top: 12px; }
+  .admin-porta p b { color: #d8d8d8; font-weight: 600; }
+  .admin-entrar { display: inline-flex; align-items: center;
+    justify-content: center; gap: 9px; min-height: 50px; margin-top: 18px;
+    padding: 13px 28px; border-radius: 999px; background: #c1121f;
+    color: #fff; text-decoration: none;
+    font-family: var(--fonte); font-weight: 700; font-size: 13px;
+    letter-spacing: .07em; text-transform: uppercase; }
+  .admin-entrar:hover { background: #a50e1a; }
+  .admin-entrar:active { transform: scale(.97); }
+  .admin-entrar:focus-visible { outline: 2px solid var(--branco);
+    outline-offset: 3px; }
+  .admin-entrar svg { width: 15px; height: 15px; flex: none; }
+  .admin-nota { color: var(--apagado); font-size: 12.5px; }
 
   /* porta de entrada: no navegador só baixar; conteúdo só no app instalado */
   html.modo-site .wrap { display: none; }
@@ -532,32 +552,25 @@ window.sentryOnLoad = function () {
       <div class="olympus-simbolo" aria-hidden="true">⛧</div>
       <div class="olympus-nome">OLYMPUS</div>
       <p class="olympus-frase"><em>O hub do Ares.</em><br>
-      Em construção — você decide o que vive aqui. As abas do painel
-      ficam no botão <b>Abas</b>, aqui embaixo.</p>
+      As abas do painel ficam no botão <b>Abas</b>, aqui embaixo.</p>
     </div>
-    <!-- espaços reservados do hub: preencher um a um, sem dados falsos -->
-    <div class="hub-blocos">
-      <section class="hub-bloco" id="hub-conversa">
-        <h3>Conversa</h3>
-        <p>Espaço reservado para conversar com o Olympus por aqui.</p>
-        <span class="hub-em-breve">Em breve</span>
-      </section>
-      <section class="hub-bloco" id="hub-conexoes">
-        <h3>Conexões</h3>
-        <p>Espaço reservado para as contas e serviços conectados.</p>
-        <span class="hub-em-breve">Em breve</span>
-      </section>
-      <section class="hub-bloco" id="hub-memorias">
-        <h3>Memórias</h3>
-        <p>Espaço reservado para o que o Olympus guarda de você.</p>
-        <span class="hub-em-breve">Em breve</span>
-      </section>
-      <section class="hub-bloco" id="hub-configuracoes">
-        <h3>Configurações</h3>
-        <p>Espaço reservado para os ajustes do aplicativo.</p>
-        <span class="hub-em-breve">Em breve</span>
-      </section>
-    </div>
+    <!-- porta da área privada: só o link. O conteúdo (conversa, conexões,
+         memórias, configurações) não mora no Ares público — fica atrás
+         do login do administrador, no endereço abaixo.
+         target="_blank" de propósito: no app instalado, sair na mesma
+         janela trocaria o Ares pela área admin sem volta fácil; numa aba
+         nova do navegador, o Ares continua aberto atrás. -->
+    <section class="admin-porta" id="hub-admin" aria-labelledby="hub-admin-titulo">
+      <h3 id="hub-admin-titulo">Área do Olympus</h3>
+      <p><b>Acesso do administrador.</b> A conversa, as conexões, as
+      memórias e as configurações do Olympus vivem numa área privada,
+      fora do Ares público — a entrada é só com o login do
+      administrador, e nada pessoal é mostrado aqui.</p>
+      <a class="admin-entrar" href="https://olympus-admin.crowares.workers.dev/"
+         target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Entrar na área do administrador</a>
+      <p class="admin-nota">Abre fora do aplicativo, numa aba do
+      navegador — o Ares fica aberto atrás.</p>
+    </section>
   </section>
 
   <section class="categoria" data-categoria="agora" role="tabpanel" id="painel-agora" aria-labelledby="aba-agora" hidden>

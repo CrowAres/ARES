@@ -90,6 +90,28 @@ function testeSintaxe() {
   ok(html.includes('id="porta"') && html.includes('id="btn-baixar"'),
      "tela de baixar existe (#porta e #btn-baixar)");
 
+  /* porta da área admin: só o link para o Worker privado, em aba nova
+     (no app instalado a mesma janela trocaria o Ares pelo admin).
+     Nada é buscado daqui: o domínio NÃO entra na CSP/connect-src. */
+  ok(html.includes('id="hub-admin"') &&
+     html.includes('href="https://olympus-admin.crowares.workers.dev/"') &&
+     html.includes('target="_blank" rel="noopener noreferrer"'),
+     "porta do admin: link para o Worker privado, aba nova, noopener");
+  ok(!/connect-src[^"]*olympus-admin/.test(html),
+     "porta do admin não busca nada: domínio fora do connect-src da CSP");
+  ok(!html.includes('id="hub-conversa"') && !html.includes("Em breve"),
+     "placeholders antigos do hub saíram (sem promessa vazia)");
+
+  /* fonte das palavras do aplicativo: pilha do sistema (--fonte).
+     Cinzel/Cormorant só na tela de baixar (#porta, design aprovado) —
+     a logo ARES é imagem; o leitor de livros mora em aba-biblioteca.js. */
+  ok(html.includes("--fonte: system-ui, -apple-system") &&
+     html.includes("font-family: var(--fonte);"),
+     "aplicativo usa a fonte do sistema (--fonte)");
+  const cssAplicativo = html.split("/* porta de entrada")[0];
+  ok(!/font-family:\s*(Cinzel|"Cormorant|Inter)/.test(cssAplicativo),
+     "hub/abas/cards sem Cinzel, Cormorant ou Inter (só --fonte)");
+
   const dados = JSON.parse(readFileSync(join(RAIZ, "dados.json"), "utf8"));
   for (const chave of ["atualizado_em", "cotacoes", "noticias", "asteroides",
                        "pessoas_espaco", "megasena", "co2", "musicas",
@@ -318,6 +340,22 @@ async function testeNavegador() {
     ok(modulosNaAbertura.length === 0 && !pedidos.includes("/dados.json"),
        "abrir no hub não baixa módulo de aba nem dados.json" +
        (modulosNaAbertura.length ? ` — baixou: ${modulosNaAbertura.join(", ")}` : ""));
+
+    /* porta da área admin: link visível para o Worker privado, em aba
+       nova, e abrir o hub NÃO fala com esse domínio (só o clique leva) */
+    const portaAdmin = paginaApp.locator("#hub-admin .admin-entrar");
+    ok(await portaAdmin.isVisible() &&
+       (await portaAdmin.getAttribute("href")) ===
+         "https://olympus-admin.crowares.workers.dev/" &&
+       (await portaAdmin.getAttribute("target")) === "_blank" &&
+       ((await portaAdmin.getAttribute("rel")) || "").includes("noopener"),
+       "porta do admin visível no hub: Worker privado, aba nova, noopener");
+    ok(!vigiaApp.pedidos.some(u => u.includes("olympus-admin")),
+       "abrir o hub não busca nada no domínio do admin");
+    const fonteHub = await paginaApp.evaluate(() =>
+      getComputedStyle(document.querySelector(".olympus-nome")).fontFamily);
+    ok(fonteHub.includes("system-ui") && !/Cinzel|Inter/.test(fonteHub),
+       `hub na fonte do sistema (${fonteHub.split(",")[0]})`);
 
     for (const categoria of CATEGORIAS) {
       if (categoria !== "olympus") {
