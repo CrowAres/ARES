@@ -1,0 +1,111 @@
+# Testes automáticos do Ares.
+#
+# COMO ATIVAR (uma vez só, manual): no GitHub, crie o arquivo
+#   .github/workflows/testes.yml
+# e cole o conteúdo deste arquivo nele. Os scripts de teste
+# (scripts/testar.mjs e scripts/testar.py) já vão no repositório
+# junto com o resto do painel; este arquivo aqui na raiz é só a
+# cópia para colar, porque workflow só roda de dentro de
+# .github/workflows/.
+#
+# O que roda, a cada push, pull request e quando chamado na mão:
+#   1. sintaxe de todos os JavaScripts (arquivos .js e scripts inline
+#      do index.html) + sanidade de dados.json/manifest;
+#   2. testes do robô Python sem rede (validações anti dado envenenado);
+#   3. a página servida localmente num Chromium de verdade: tela de
+#      baixar sem buscar dados e as 8 abas sem erro de JavaScript;
+#   4. Lighthouse na tela de baixar, com orçamento de notas que avisa
+#      em vez de quebrar por métrica instável (ver scripts/testar.mjs).
+#
+# Todas as Actions são fixadas pelo SHA completo do commit (tag pode
+# ser movida; SHA, não), com a versão no comentário ao lado.
+
+name: Testes
+
+on:
+  push:
+    branches: ["**"]
+    paths-ignore:
+      - "**.md"
+      - "previa-*.png"
+  pull_request:
+    paths-ignore:
+      - "**.md"
+      - "previa-*.png"
+  workflow_dispatch:
+
+# O teste só lê o repositório; nada de escrita, nada de segredo.
+permissions:
+  contents: read
+
+# Push novo cancela o teste do push anterior na mesma branch/PR.
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: Sintaxe, robô, navegador e Lighthouse
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      # Ferramentas de teste moram fora do repositório: o painel em si
+      # continua sem nenhuma dependência.
+      ARES_FERRAMENTAS: /tmp/ares-ferramentas
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Preparar o Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Preparar o Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Sintaxe dos JavaScripts e sanidade dos JSON
+        run: node scripts/testar.mjs --sintaxe
+
+      - name: Testes do robô Python (sem rede)
+        run: python3 scripts/testar.py
+
+      - name: Instalar Playwright, Chromium e Lighthouse (fora do repositório)
+        run: |
+          npm install --prefix "$ARES_FERRAMENTAS" --no-save --no-audit --no-fund \
+            playwright@1.66.1 lighthouse@13.8.0
+          "$ARES_FERRAMENTAS/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Página no navegador (tela de baixar e as 8 abas)
+        run: node scripts/testar.mjs --navegador
+
+      # Falha suave de propósito: se a ferramenta tropeçar (rede, runner
+      # lento), o passo seguinte avisa e não derruba o teste. Quem pode
+      # derrubar é o orçamento de notas, e só em regressão de verdade.
+      - name: Lighthouse na tela de baixar
+        continue-on-error: true
+        run: |
+          node scripts/testar.mjs --servir 4173 &
+          SERVIDOR=$!
+          trap 'kill "$SERVIDOR" 2>/dev/null || true' EXIT
+          for _ in $(seq 1 30); do
+            curl -sf http://127.0.0.1:4173/ > /dev/null && break
+            sleep 1
+          done
+          export CHROME_PATH="$(node -e "console.log(require('$ARES_FERRAMENTAS/node_modules/playwright').chromium.executablePath())")"
+          "$ARES_FERRAMENTAS/node_modules/.bin/lighthouse" http://127.0.0.1:4173/ \
+            --output=json \
+            --output-path=/tmp/lighthouse.json \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --chrome-flags="--headless --no-sandbox --disable-gpu --disable-dev-shm-usage" \
+            --quiet
+
+      - name: Orçamento de notas do Lighthouse
+        run: node scripts/testar.mjs --lighthouse /tmp/lighthouse.json
