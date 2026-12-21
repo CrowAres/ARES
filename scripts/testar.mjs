@@ -225,10 +225,21 @@ async function testeNavegador() {
       .map(u => new URL(u))
       .filter(u => u.hostname !== "127.0.0.1")
       .map(u => u.hostname);
+    /* Externos permitidos na porta, lista fechada e consciente:
+       Google Fonts (tipografia), Umami (contagem de visitas sem
+       cookies, decisão do dono) e Sentry (só erro; o bundle e o
+       envio só acontecem se um erro ocorrer). Qualquer outro host
+       aqui é regressão: a tela de baixar não busca dados do painel. */
+    const externosPermitidos = new Set([
+      "fonts.googleapis.com", "fonts.gstatic.com",
+      "cloud.umami.is", "gateway.umami.is",
+      "js.sentry-cdn.com", "browser.sentry-cdn.com",
+      "o4512640332201984.ingest.us.sentry.io",
+    ]);
     const externosInesperados = [...new Set(externos)].filter(
-      h => h !== "fonts.googleapis.com" && h !== "fonts.gstatic.com");
+      h => !externosPermitidos.has(h));
     ok(externosInesperados.length === 0,
-       "modo-site só fala com o Google Fonts lá fora" +
+       "modo-site só fala com fontes, Umami e Sentry lá fora" +
        (externosInesperados.length
           ? ` — inesperado: ${externosInesperados.join(", ")}` : ""));
 
