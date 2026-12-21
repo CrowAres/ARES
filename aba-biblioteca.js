@@ -1,14 +1,17 @@
 /* ================================================================
    Ares — aba Biblioteca: clássicos gratuitos em domínio público
-   (Project Gutenberg), para ler dentro do próprio app.
+   de vários acervos (Project Gutenberg, livros antigos
+   digitalizados do Internet Archive e Wikisource), para ler
+   dentro do próprio app.
 
    Leve por desenho:
    - este módulo só baixa ao abrir a aba Biblioteca;
    - a entrada mostra categorias + busca, sem baixar catálogo;
-   - catálogo paginado (32 por página) via Gutendex direto do
-     navegador (CORS aberto), com o relay do Ares de reserva;
-   - o texto do livro só baixa ao tocar em "Ler", via relay
-     (gutenberg.org não tem CORS), e fica em cache no aparelho
+   - catálogo paginado via relay do Ares, que consulta as fontes
+     em paralelo e guarda cache de borda (busca repetida volta
+     na hora); últimas consultas também ficam no aparelho;
+   - o texto do livro só baixa ao tocar em "Ler", via relay, e
+     fica em cache no aparelho
      (máx. 5 livros) para reler offline;
    - progresso e favoritos só no aparelho (localStorage).
 
@@ -53,7 +56,7 @@
     ["pt,en", "Português + Inglês"],
     ["pt", "Só português"],
     ["en", "Só inglês"],
-    ["pt,en,es,fr,de,it", "Todos"]
+    ["todos", "Todos os idiomas"]
   ];
   var NOME_IDIOMA = { pt: "Português", en: "Inglês", es: "Espanhol",
                       fr: "Francês", de: "Alemão", it: "Italiano" };
@@ -82,6 +85,8 @@
         ".bib-titulo{font-weight:700;font-size:14px;line-height:1.4;color:#fff;overflow-wrap:anywhere}",
         ".bib-autor{color:var(--suave);font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}",
         ".bib-meta{color:var(--apagado);font-size:11.5px;line-height:1.4}",
+        ".bib-fonte{color:var(--vermelho);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}",
+        ".bib-esqueleto{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;min-height:210px;background:rgba(255,255,255,.03)}",
         ".bib-acoes{display:flex;gap:8px;margin-top:auto;padding-top:6px}",
         ".bib-acoes button{margin:0;padding:8px 14px;font-size:13px}",
         ".bib-fav{background:transparent;border:1px solid rgba(255,255,255,.3);box-shadow:none;color:var(--suave)}",
@@ -91,6 +96,9 @@
         ".bib-barra select{width:auto;flex:1;min-width:150px;padding:9px 10px;font-size:14px}",
         ".bib-progresso{height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:14px}",
         ".bib-progresso>div{height:100%;background:var(--vermelho);width:0}",
+        /* leitor: o texto do LIVRO mantém serifa de leitura (Cormorant
+           21px/1.65) de propósito — é conteúdo de livro, não interface;
+           o resto do aplicativo usa a fonte do sistema (--fonte) */
         ".bib-texto{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;line-height:1.65;color:#f2ede4;margin-top:18px;overflow-wrap:break-word}",
         ".bib-texto p{margin:0 0 1em;text-align:justify;hyphens:auto}",
         ".bib-texto .bib-cap{font-family:Cinzel,Georgia,serif;font-size:17px;letter-spacing:.12em;text-transform:uppercase;text-align:center;color:#fff;margin:1.6em 0 1.1em}",
@@ -106,7 +114,8 @@
     var estado = {
       busca: "", topico: null, topicoChave: null, assunto: null, idiomas: "pt,en",
       pagina: 0, temMais: false, total: null, carregando: false,
-      livros: {}, /* id -> metadados (para ler/favoritar) */
+      livros: {}, /* id (texto) -> metadados (para ler/favoritar) */
+      consulta: 0, /* só a consulta mais nova desenha */
       leitor: null /* { meta, paginas, capitulos, paginaAtual, fonte } */
     };
 
@@ -131,12 +140,15 @@
       '<div id="bib-lista">' +
         '<div class="card wide">' +
           '<div class="label">Biblioteca do Ares</div>' +
-          '<div class="detail" style="font-size:15px">Clássicos gratuitos em ' +
-          'domínio público — dezenas de milhares de livros do ' +
+          '<div class="detail" style="font-size:15px">Livros gratuitos em ' +
+          'domínio público, de vários acervos numa busca só: ' +
           '<a href="https://www.gutenberg.org" target="_blank" rel="noopener" ' +
-          'style="color:#fff">Project Gutenberg</a>, em todos os gêneros, ' +
-          'para ler aqui dentro. São obras clássicas, não lançamentos: ' +
-          'Machado de Assis, Austen, Poe, Verne e companhia.</div>' +
+          'style="color:#fff">Project Gutenberg</a>, livros antigos ' +
+          'digitalizados do Internet Archive e o Wikisource — milhões ' +
+          'de obras em todos os gêneros e idiomas, para ler aqui ' +
+          'dentro. São obras clássicas, não lançamentos: Machado de ' +
+          'Assis, Austen, Poe, Verne e companhia. Cada livro mostra ' +
+          'de qual acervo veio.</div>' +
           '<div class="linha-busca">' +
             '<input id="bib-busca" type="search" placeholder="Buscar por título ou autor… ' +
             '(ex.: Dom Casmurro, Machado, Frankenstein)" aria-label="Buscar livro">' +
@@ -156,8 +168,8 @@
             }).join("") +
           '</div>' +
           '<div class="detail" id="bib-aviso" style="margin-top:12px">' +
-            'Escolha uma categoria ou busque um livro. Nada é baixado ' +
-            'antes disso — e o texto só baixa quando você tocar em Ler.</div>' +
+            'Escolha uma categoria ou busque um livro. O texto só ' +
+            'baixa quando você tocar em Ler.</div>' +
         '</div>' +
         '<div id="bib-continuar"></div>' +
         '<div id="bib-favoritos"></div>' +
@@ -171,54 +183,50 @@
     var elResultado = $("bib-resultado"), elAviso = $("bib-aviso");
 
     /* ---------- catálogo ---------- */
+    /* Metadados vindos do relay já vêm enxutos e com a fonte;
+       o formato do Internet Archive só aparece na reserva direta. */
     function normalizar(bruto) {
       if (!bruto || typeof bruto !== "object") return null;
-      /* formato do Gutendex direto (o IA também tem title, mas
-         vem com identifier — tratado abaixo) */
-      if (bruto.title !== undefined && bruto.identifier === undefined) {
-        var formatos = bruto.formats || {};
-        var capa = formatos["image/jpeg"] || null;
-        if (capa && !/^https:\/\/www\.gutenberg\.org\//.test(capa)) capa = null;
-        return {
-          id: Number(bruto.id), titulo: String(bruto.title || "").slice(0, 200),
-          autores: (bruto.authors || []).map(function (a) { return a && a.name; })
-            .filter(Boolean).slice(0, 3),
-          idiomas: (bruto.languages || []).slice(0, 4),
-          capa: capa, downloads: Number(bruto.download_count) || null
-        };
-      }
-      /* formato do Internet Archive (coleção Gutenberg): o id
-         numérico do livro sai do identificador "...55752gut" */
       if (bruto.identifier !== undefined) {
         var m = /([0-9]+)gut$/.exec(String(bruto.identifier));
         if (!m) return null;
         var idIA = Number(m[1]);
-        var criadores = [].concat(bruto.creator || []).map(function (a) {
-          return String(a).replace(/,\s*\d{3,4}.*$/, "").trim();
-        }).filter(Boolean).slice(0, 3);
-        var langs = [].concat(bruto.language || []).map(function (l) {
-          return { por: "pt", eng: "en", spa: "es", fre: "fr",
-                   ger: "de", ita: "it" }[l] || l;
-        }).slice(0, 4);
         return {
-          id: idIA, titulo: String(bruto.title || "").slice(0, 200),
-          autores: criadores, idiomas: langs,
+          id: String(idIA), fonte: "gutenberg",
+          fonteNome: "Project Gutenberg",
+          titulo: String(bruto.title || "").slice(0, 200),
+          autores: [].concat(bruto.creator || []).map(function (a) {
+            return String(a).replace(/,\s*\d{3,4}.*$/, "").trim();
+          }).filter(Boolean).slice(0, 3),
+          idiomas: [].concat(bruto.language || []).map(function (l) {
+            return { por: "pt", eng: "en", spa: "es", fre: "fr",
+                     ger: "de", ita: "it" }[l] || l;
+          }).slice(0, 4),
           capa: "https://www.gutenberg.org/cache/epub/" + idIA +
                 "/pg" + idIA + ".cover.small.jpg",
           downloads: Number(bruto.downloads) || null
         };
       }
-      /* formato enxuto do relay */
+      if (bruto.id === undefined || !bruto.titulo) return null;
       return {
-        id: Number(bruto.id), titulo: String(bruto.titulo || "").slice(0, 200),
-        autores: bruto.autores || [], idiomas: bruto.idiomas || [],
-        capa: bruto.capa || null, downloads: bruto.downloads || null
+        id: String(bruto.id),
+        fonte: bruto.fonte || "gutenberg",
+        fonteNome: bruto.fonteNome || "Project Gutenberg",
+        titulo: String(bruto.titulo).slice(0, 200),
+        autores: (bruto.autores || []).slice(0, 3),
+        idiomas: (bruto.idiomas || []).slice(0, 4),
+        capa: bruto.capa || null,
+        downloads: Number(bruto.downloads) || null
       };
     }
 
-    function buscarComPrazo(url, ms) {
+    function buscarComPrazo(url, ms, sinalExterno) {
       var ctrl = new AbortController();
       var t = setTimeout(function () { ctrl.abort(); }, ms);
+      if (sinalExterno) {
+        if (sinalExterno.aborted) ctrl.abort();
+        else sinalExterno.addEventListener("abort", function () { ctrl.abort(); });
+      }
       return fetch(url, { signal: ctrl.signal })
         .then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
@@ -227,26 +235,74 @@
         .finally(function () { clearTimeout(t); });
     }
 
-    function consultarCatalogo(pagina) {
+    /* Últimas consultas guardadas no aparelho: repetir uma busca
+       ou categoria mostra na hora, sem rede. */
+    function chaveConsulta(pagina) {
+      return [estado.busca.toLowerCase(), estado.topicoChave || "",
+              estado.idiomas, pagina].join("|");
+    }
+    function cacheCatalogo() { return lerJSON("ares-bib-catalogo", {}); }
+    function guardarCatalogo(chave, resultado) {
+      var cache = cacheCatalogo();
+      cache[chave] = { quando: Date.now(), resultado: resultado };
+      var chaves = Object.keys(cache).sort(function (a, b) {
+        return cache[b].quando - cache[a].quando;
+      });
+      chaves.slice(24).forEach(function (c) { delete cache[c]; });
+      gravarJSON("ares-bib-catalogo", cache);
+    }
+
+    function consultarCatalogo(pagina, sinal) {
+      var chave = chaveConsulta(pagina);
+      var guardado = cacheCatalogo()[chave];
+      if (guardado && Date.now() - guardado.quando < 86400000) {
+        return Promise.resolve(guardado.resultado);
+      }
+      /* Principal: relay consulta Gutenberg + antigos do IA +
+         Wikisource em paralelo, com cache de borda. */
+      var params = new URLSearchParams();
+      if (estado.busca) params.set("busca", estado.busca);
+      if (estado.topicoChave) params.set("categoria", estado.topicoChave);
+      params.set("idiomas", estado.idiomas);
+      params.set("pagina", String(pagina));
+      return buscarComPrazo(RELAY + "/catalogo?" + params.toString(), 20000, sinal)
+        .then(function (d) {
+          var resultado = {
+            total: d.total, temMais: !!d.temMais,
+            livros: (d.livros || []).map(normalizar).filter(Boolean)
+          };
+          guardarCatalogo(chave, resultado);
+          return resultado;
+        })
+        .catch(function (e) {
+          if (e && e.name === "AbortError") throw e;
+          /* Reserva rápida: só Gutenberg direto do IA (sem a antiga
+             espera em série pelo Gutendex, que travava a busca). */
+          return catalogoReservaIA(pagina, sinal).then(function (resultado) {
+            guardarCatalogo(chave, resultado);
+            return resultado;
+          });
+        });
+    }
+
+    function catalogoReservaIA(pagina, sinal) {
       var porPagina = 32;
-      /* --- principal: coleção Gutenberg no Internet Archive --- */
       var partes = ["collection:gutenberg"];
-      /* a coleção mistura códigos curtos (pt) e longos (por) */
       var mapaIdioma = { pt: ["pt", "por"], en: ["en", "eng"],
                          es: ["es", "spa"], fr: ["fr", "fre"],
                          de: ["de", "ger"], it: ["it", "ita"] };
-      var langsIA = [];
-      estado.idiomas.split(",").forEach(function (i) {
-        (mapaIdioma[i] || []).forEach(function (l) { langsIA.push(l); });
-      });
-      if (langsIA.length) {
-        partes.push("(" + langsIA.map(function (l) {
-          return "language:" + l;
-        }).join(" OR ") + ")");
+      if (estado.idiomas !== "todos") {
+        var langsIA = [];
+        estado.idiomas.split(",").forEach(function (i) {
+          (mapaIdioma[i] || []).forEach(function (l) { langsIA.push(l); });
+        });
+        if (langsIA.length) {
+          partes.push("(" + langsIA.map(function (l) {
+            return "language:" + l;
+          }).join(" OR ") + ")");
+        }
       }
-      if (estado.assunto) {
-        partes.push("subject:(" + estado.assunto + ")");
-      }
+      if (estado.assunto) partes.push("subject:(" + estado.assunto + ")");
       if (estado.busca) {
         var termo = estado.busca.replace(/["()]/g, " ").trim();
         partes.push('(title:("' + termo + '") OR creator:("' + termo +
@@ -260,45 +316,15 @@
       paramsIA.set("start", String((pagina - 1) * porPagina));
       paramsIA.append("sort[]", "downloads desc");
       paramsIA.set("output", "json");
-      var viaIA = "https://archive.org/advancedsearch.php?" + paramsIA.toString();
-
-      /* --- reservas: Gutendex direto e relay --- */
-      var params = new URLSearchParams();
-      if (estado.busca) params.set("search", estado.busca);
-      if (estado.topico) params.set("topic", estado.topico);
-      if (estado.idiomas) params.set("languages", estado.idiomas);
-      params.set("mime_type", "text/plain");
-      params.set("page", String(pagina));
-      var direta = "https://gutendex.com/books/?" + params.toString();
-
-      var paramsRelay = new URLSearchParams();
-      if (estado.busca) paramsRelay.set("busca", estado.busca);
-      if (estado.topicoChave && estado.topicoChave !== "classicos-pt") {
-        paramsRelay.set("topico", estado.topicoChave);
-      }
-      paramsRelay.set("idiomas", estado.idiomas);
-      paramsRelay.set("pagina", String(pagina));
-      var viaRelay = RELAY + "/livros?" + paramsRelay.toString();
-
-      return buscarComPrazo(viaIA, 20000).then(function (d) {
-        var resp = d && d.response;
-        if (!resp || !Array.isArray(resp.docs)) throw new Error("formato");
-        var livros = resp.docs.map(normalizar).filter(Boolean);
-        if (!livros.length && pagina === 1) throw new Error("vazio");
-        return { total: resp.numFound,
-                 temMais: pagina * porPagina < resp.numFound,
-                 livros: livros };
-      }).catch(function () {
-        return buscarComPrazo(direta, 20000).then(function (d) {
-          return { total: d.count, temMais: !!d.next,
-                   livros: (d.results || []).map(normalizar).filter(Boolean) };
+      return buscarComPrazo(
+        "https://archive.org/advancedsearch.php?" + paramsIA.toString(),
+        20000, sinal).then(function (d) {
+          var resp = d && d.response;
+          if (!resp || !Array.isArray(resp.docs)) throw new Error("formato");
+          return { total: resp.numFound,
+                   temMais: pagina * porPagina < resp.numFound,
+                   livros: resp.docs.map(normalizar).filter(Boolean) };
         });
-      }).catch(function () {
-        return buscarComPrazo(viaRelay, 25000).then(function (d) {
-          return { total: d.total, temMais: !!d.temMais,
-                   livros: (d.livros || []).map(normalizar).filter(Boolean) };
-        });
-      });
     }
 
     function cartaoLivro(livro, extra) {
@@ -312,17 +338,18 @@
         extra || null].filter(Boolean).join(" · ");
       return '<div class="bib-livro">' +
         (livro.capa
-          ? '<img class="bib-capa" loading="lazy" alt="" src="' +
-            esc(ctx.urlSegura(livro.capa)) + '">'
+          ? '<img class="bib-capa" loading="lazy" decoding="async" alt="" src="' +
+            esc(ctx.urlSegura(livro.capa)) + '" onerror="this.outerHTML=\'<div class=&quot;bib-semcapa&quot;></div>\'">'
           : '<div class="bib-semcapa">' + esc(livro.titulo) + "</div>") +
+        '<div class="bib-fonte">' + esc(livro.fonteNome || "Project Gutenberg") + "</div>" +
         '<div class="bib-titulo">' + esc(livro.titulo) + "</div>" +
         (livro.autores.length
           ? '<div class="bib-autor">' + esc(livro.autores.join(", ")) + "</div>" : "") +
         (meta ? '<div class="bib-meta">' + esc(meta) + "</div>" : "") +
         '<div class="bib-acoes">' +
-          '<button type="button" data-ler="' + livro.id + '">Ler</button>' +
+          '<button type="button" data-ler="' + esc(livro.id) + '">Ler</button>' +
           '<button type="button" class="bib-fav' + (fav ? " marcado" : "") +
-            '" data-fav="' + livro.id + '" aria-label="Favoritar" title="Favoritar">' +
+            '" data-fav="' + esc(livro.id) + '" aria-label="Favoritar" title="Favoritar">' +
             (fav ? "♥" : "♡") + "</button>" +
         "</div></div>";
     }
@@ -347,20 +374,27 @@
         : "";
     }
 
+    var controleConsulta = null;
     function carregarPagina(pagina, anexar) {
-      if (estado.carregando) return;
+      var minhaConsulta = ++estado.consulta;
+      if (controleConsulta) controleConsulta.abort();
+      controleConsulta = new AbortController();
       estado.carregando = true;
       if (!anexar) {
-        elResultado.innerHTML = '<div class="detail" style="margin-top:16px">' +
-          "Consultando o acervo…</div>";
+        var esqueletos = "";
+        for (var i = 0; i < 8; i++) esqueletos += '<div class="bib-esqueleto"></div>';
+        elResultado.innerHTML =
+          '<div class="detail" style="margin-top:16px">Consultando os acervos…</div>' +
+          '<div class="bib-grade">' + esqueletos + "</div>";
       }
-      consultarCatalogo(pagina).then(function (r) {
+      consultarCatalogo(pagina, controleConsulta.signal).then(function (r) {
+        if (minhaConsulta !== estado.consulta) return; /* busca velha */
         estado.carregando = false;
         estado.pagina = pagina;
         estado.temMais = r.temMais;
         estado.total = r.total;
         var titulo = estado.busca
-          ? "Resultados para “" + estado.busca + "”"
+          ? "Resultados para \u201c" + estado.busca + "\u201d"
           : (CATEGORIAS.filter(function (c) {
               return c[0] === estado.topicoChave;
             })[0] || [null, "Acervo"])[1];
@@ -371,7 +405,7 @@
         if (!anexar && !r.livros.length) {
           elResultado.innerHTML = cabeca +
             '<div class="detail">Nenhum livro encontrado com esses filtros. ' +
-            "Tente outro termo ou inclua o inglês.</div>";
+            "Tente outro termo ou todos os idiomas.</div>";
           return;
         }
         var grade = r.livros.map(function (l) { return cartaoLivro(l); }).join("");
@@ -392,13 +426,16 @@
             carregarPagina(estado.pagina + 1, true);
           });
         }
-        elAviso.textContent = "Acervo do Project Gutenberg (catálogo do Internet Archive). " +
+        elAviso.textContent = "Busca nos acervos do Project Gutenberg, " +
+          "Internet Archive (livros antigos digitalizados) e Wikisource. " +
           "Toque em Ler para abrir o livro aqui dentro.";
-      }).catch(function () {
+      }).catch(function (e) {
+        if (minhaConsulta !== estado.consulta) return;
+        if (e && e.name === "AbortError") return;
         estado.carregando = false;
         elResultado.innerHTML =
-          '<div class="detail" style="margin-top:16px">O catálogo não ' +
-          "respondeu agora. " +
+          '<div class="detail" style="margin-top:16px">Os catálogos não ' +
+          "responderam agora. " +
           '<button type="button" class="secundario" id="bib-repetir">Tentar de novo</button></div>';
         var b = $("bib-repetir");
         if (b) b.addEventListener("click", function () { carregarPagina(pagina, anexar); });
@@ -419,6 +456,14 @@
     });
     $("bib-busca").addEventListener("keydown", function (e) {
       if (e.key === "Enter") $("bib-btn-buscar").click();
+    });
+    var temporizadorBusca = null;
+    $("bib-busca").addEventListener("input", function () {
+      clearTimeout(temporizadorBusca);
+      var valor = this.value;
+      temporizadorBusca = setTimeout(function () {
+        if (valor.trim().length >= 3) $("bib-btn-buscar").click();
+      }, 600);
     });
     function marcarCategoria(chave) {
       raiz.querySelectorAll("#bib-cats .bib-cat").forEach(function (b) {
@@ -456,9 +501,9 @@
     });
     raiz.addEventListener("click", function (e) {
       var ler = e.target.closest("[data-ler]");
-      if (ler) { abrirLivro(Number(ler.dataset.ler)); return; }
+      if (ler) { abrirLivro(ler.dataset.ler); return; }
       var fav = e.target.closest("[data-fav]");
-      if (fav) alternarFavorito(Number(fav.dataset.fav));
+      if (fav) alternarFavorito(fav.dataset.fav);
     });
 
     function alternarFavorito(id) {
@@ -476,13 +521,25 @@
     }
 
     /* ---------- texto do livro ---------- */
-    function chaveCacheLivro(id) {
-      return new Request(RELAY + "/livro?id=" + id);
+    function enderecoTexto(meta) {
+      var id = String(meta.id);
+      if (meta.fonte === "ia" || id.indexOf("ia:") === 0) {
+        return RELAY + "/texto-ia?id=" + encodeURIComponent(id.slice(3));
+      }
+      if (meta.fonte === "wikisource" || id.indexOf("ws:") === 0) {
+        var partes = id.split(":");
+        return RELAY + "/texto-wiki?idioma=" + encodeURIComponent(partes[1]) +
+          "&titulo=" + encodeURIComponent(partes.slice(2).join(":"));
+      }
+      return RELAY + "/livro?id=" + encodeURIComponent(id);
     }
-    function guardarNoCache(id, textoLivro) {
+    function chaveCacheLivro(meta) {
+      return new Request(enderecoTexto(meta));
+    }
+    function guardarNoCache(meta, textoLivro) {
       if (!("caches" in window)) return Promise.resolve();
       return caches.open(CACHE_LIVROS).then(function (cache) {
-        return cache.put(chaveCacheLivro(id), new Response(textoLivro, {
+        return cache.put(chaveCacheLivro(meta), new Response(textoLivro, {
           headers: { "content-type": "text/plain; charset=utf-8" }
         })).then(function () { return cache.keys(); })
           .then(function (chaves) {
@@ -494,26 +551,47 @@
           });
       }).catch(function () {});
     }
-    function lerDoCache(id) {
+    function lerDoCache(meta) {
       if (!("caches" in window)) return Promise.resolve(null);
       return caches.open(CACHE_LIVROS)
-        .then(function (cache) { return cache.match(chaveCacheLivro(id)); })
+        .then(function (cache) { return cache.match(chaveCacheLivro(meta)); })
         .then(function (r) { return r ? r.text() : null; })
         .catch(function () { return null; });
     }
-    function buscarTexto(id) {
-      return lerDoCache(id).then(function (guardado) {
+    function buscarTexto(meta) {
+      return lerDoCache(meta).then(function (guardado) {
         if (guardado) return { texto: guardado, doCache: true };
-        var ctrl = new AbortController();
-        var t = setTimeout(function () { ctrl.abort(); }, 40000);
-        return fetch(RELAY + "/livro?id=" + id, { signal: ctrl.signal })
-          .then(function (r) {
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.text();
-          })
-          .finally(function () { clearTimeout(t); })
+        var buscarParte = function (endereco) {
+          var ctrl = new AbortController();
+          var t = setTimeout(function () { ctrl.abort(); }, 60000);
+          return fetch(endereco, { signal: ctrl.signal })
+            .then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.text();
+            })
+            .finally(function () { clearTimeout(t); });
+        };
+        var baixar = function () {
+          if (meta.fonte !== "wikisource" &&
+              String(meta.id).indexOf("ws:") !== 0) {
+            return buscarParte(enderecoTexto(meta));
+          }
+          /* obra do Wikisource vem em partes de capítulos */
+          var partes = [];
+          var passo = function (parte) {
+            if (parte > 20) return Promise.resolve(partes.join("\n\n"));
+            return buscarParte(enderecoTexto(meta) + "&parte=" + parte)
+              .then(function (textoParte) {
+                if (!textoParte) return partes.join("\n\n");
+                partes.push(textoParte);
+                return passo(parte + 1);
+              });
+          };
+          return passo(0);
+        };
+        return baixar()
           .then(function (textoLivro) {
-            guardarNoCache(id, textoLivro);
+            guardarNoCache(meta, textoLivro);
             return { texto: textoLivro, doCache: false };
           });
       });
@@ -586,7 +664,7 @@
         '<div class="detail" style="margin-top:10px">Baixando “' +
         esc(meta.titulo) + "”…</div></div>";
       window.scrollTo({ top: 0 });
-      buscarTexto(id).then(function (r) {
+      buscarTexto(meta).then(function (r) {
         var preparado = prepararLivro(r.texto);
         var salvo = progresso()[id];
         var pagina = salvo && salvo.totalPaginas === preparado.paginas.length
@@ -667,10 +745,11 @@
             '<button type="button" id="bib-proxima"' +
               (l.paginaAtual >= total - 1 ? " disabled" : "") + ">Próxima →</button>" +
           "</div>" +
-          '<div class="detail" style="margin-top:16px">Texto do ' +
-            '<a href="https://www.gutenberg.org/ebooks/' + l.meta.id +
-            '" target="_blank" rel="noopener" style="color:#fff">Project Gutenberg</a>' +
+          '<div class="detail" style="margin-top:16px">Texto de ' +
+            esc(l.meta.fonteNome || "Project Gutenberg") +
             " (domínio público)" +
+            (l.meta.fonte === "ia"
+              ? " — digitalização antiga, o texto pode ter erros de leitura da página" : "") +
             (l.doCache ? " · lendo da cópia guardada neste aparelho" : "") +
             '. <button type="button" class="apagar" id="bib-remover-cache">' +
             "remover cópia offline</button></div>" +
@@ -693,7 +772,7 @@
       $("bib-remover-cache").addEventListener("click", function () {
         if ("caches" in window) {
           caches.open(CACHE_LIVROS).then(function (cache) {
-            return cache.delete(chaveCacheLivro(l.meta.id));
+            return cache.delete(chaveCacheLivro(l.meta));
           }).catch(function () {});
         }
         this.textContent = "cópia removida";
@@ -727,6 +806,29 @@
     }
 
     desenharPrateleiras();
+
+    /* Pré-busca leve em segundo plano (só catálogo, ~poucos KB,
+       guardado no aparelho): as categorias mais prováveis já
+       abrem na hora. O texto de livro nunca é pré-baixado. */
+    setTimeout(function () {
+      ["classicos-pt", "ficcao"].forEach(function (chave, i) {
+        setTimeout(function () {
+          if (estado.consulta > 0) return; /* ele já está usando */
+          var salvo = { busca: estado.busca, topicoChave: estado.topicoChave,
+                        assunto: estado.assunto, idiomas: estado.idiomas };
+          var cat = CATEGORIAS.filter(function (c) { return c[0] === chave; })[0];
+          estado.busca = ""; estado.topicoChave = chave;
+          estado.assunto = cat ? cat[4] : null;
+          if (chave === "classicos-pt") estado.idiomas = "pt";
+          consultarCatalogo(1, null).catch(function () {}).finally(function () {
+            if (estado.consulta === 0) {
+              estado.busca = salvo.busca; estado.topicoChave = salvo.topicoChave;
+              estado.assunto = salvo.assunto; estado.idiomas = salvo.idiomas;
+            }
+          });
+        }, i * 1200);
+      });
+    }, 1800);
   }
 
   window.AresAbaBiblioteca = { iniciar: iniciar };
