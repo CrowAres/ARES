@@ -1,17 +1,33 @@
 name: Atualizar painel
+
+# Roda sozinho todo dia às 12:00 UTC (09:00 em Brasília)
+# e também pode ser disparado manualmente na aba Actions.
 on:
   schedule:
     - cron: "0 12 * * *"
   workflow_dispatch:
+
+# Só a permissão necessária: gravar o dados.json de volta.
 permissions:
   contents: write
+
+# Nunca duas atualizações ao mesmo tempo.
+concurrency:
+  group: atualizar-painel
+  cancel-in-progress: false
+
 jobs:
   atualizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      # Fixado pelo SHA completo do commit da v4 (segurança: a tag
+      # "v4" poderia mudar; o SHA, não). Conferido em 21/12/2026.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
       - name: Buscar cotações e gravar dados.json
         run: python3 scripts/atualizar.py
+
       - name: Salvar no repositório se algo mudou
         run: |
           git config user.name "github-actions[bot]"
