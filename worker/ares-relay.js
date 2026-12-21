@@ -5,6 +5,12 @@
      Devolve { ac: [...] } no formato que o mapa.js já entende.
    - GET /dengue?geocode=XXXXXXX  (código IBGE de 7 dígitos)
      InfoDengue (Fiocruz), devolve a lista semanal enxuta.
+   - GET /cotacao?simbolo=PETR4  (ticker B3: 4 letras + 1–2 dígitos)
+     Yahoo Finance (sem CORS no navegador) com reserva brapi.dev
+     (sem token ela só libera PETR4/MGLU3/VALE3/ITUB4). Cotação
+     atrasada, enxuta: { simbolo, nome, preco, variacao_pct, ... }.
+   (O Boletim Focus é buscado direto do navegador: o Olinda do
+   Banco Central tem CORS aberto, mas recusa o fetch deste Worker.)
    Segurança: só GET, só rotas conhecidas, parâmetros validados,
    destinos em lista fechada (nunca proxy aberto), CORS só para a
    origem do Ares, cache curto para não martelar as fontes. */
@@ -70,7 +76,11 @@ async function buscarJSON(url, timeoutMs) {
       signal: ctrl.signal,
       cf: { cacheTtl: 0 },
     });
-    if (!r.ok) throw new Error("HTTP " + r.status);
+    if (!r.ok) {
+      const erro = new Error("HTTP " + r.status);
+      erro.status = r.status;
+      throw erro;
+    }
     const textoCorpo = await r.text();
     if (textoCorpo.length > 2000000) throw new Error("resposta grande demais");
     return JSON.parse(textoCorpo);
@@ -218,6 +228,91 @@ async function rotaDengue(url, origem, ctx) {
   return new Response(corpo, { status: 200, headers: h });
 }
 
+/* ---------- cotação de ação (B3) ---------- */
+
+async function cotacaoYahoo(simbolo) {
+  const d = await buscarJSON(
+    "https://query1.finance.yahoo.com/v8/finance/chart/" + simbolo +
+    ".SA?interval=1d&range=5d", 10000);
+  const r = d && d.chart && Array.isArray(d.chart.result) && d.chart.result[0];
+  const m = r && r.meta;
+  const preco = numero(m && m.regularMarketPrice);
+  if (!m || preco === null || preco <= 0) throw new Error("formato inesperado");
+  let variacao = numero(m.regularMarketChangePercent);
+  if (variacao === null) {
+    /* reserva: último fechamento contra o fechamento anterior */
+    const fechamentos = (((r.indicators || {}).quote || [])[0] || {}).close;
+    if (Array.isArray(fechamentos)) {
+      const validos = fechamentos.filter((v) => numero(v) !== null && numero(v) > 0);
+      if (validos.length >= 2) {
+        variacao = (validos[validos.length - 1] / validos[validos.length - 2] - 1) * 100;
+      }
+    }
+  }
+  const horario = numero(m.regularMarketTime);
+  return {
+    simbolo,
+    nome: texto(m.longName, 80) || texto(m.shortName, 80) || simbolo,
+    preco,
+    variacao_pct: variacao,
+    moeda: "BRL",
+    horario: horario === null ? null : new Date(horario * 1000).toISOString(),
+    fonte: "Yahoo Finance",
+  };
+}
+
+async function cotacaoBrapi(simbolo) {
+  const d = await buscarJSON("https://brapi.dev/api/quote/" + simbolo, 10000);
+  const r = d && Array.isArray(d.results) && d.results[0];
+  const preco = numero(r && r.regularMarketPrice);
+  if (!r || preco === null || preco <= 0) throw new Error("formato inesperado");
+  return {
+    simbolo,
+    nome: texto(r.longName, 80) || simbolo,
+    preco,
+    variacao_pct: numero(r.regularMarketChangePercent),
+    moeda: "BRL",
+    horario: texto(r.regularMarketTime, 40) || null,
+    fonte: "brapi.dev",
+  };
+}
+
+async function rotaCotacao(url, origem, ctx) {
+  const simbolo = (url.searchParams.get("simbolo") || "").toUpperCase();
+  if (!/^[A-Z]{4}[0-9]{1,2}$/.test(simbolo)) {
+    return responder(origem, 400, { erro: "simbolo inválido (ex.: PETR4)" }, 0);
+  }
+  const chaveCache = new Request("https://ares-relay.cache/cotacao?simbolo=" + simbolo);
+  const cache = caches.default;
+  const guardado = await cache.match(chaveCache);
+  if (guardado) {
+    const corpo = await guardado.text();
+    const h = cabecalhos(origem);
+    h["cache-control"] = "public, max-age=60";
+    return new Response(corpo, { status: 200, headers: h });
+  }
+  let naoEncontrado = false;
+  for (const tentar of [cotacaoYahoo, cotacaoBrapi]) {
+    try {
+      const resultado = await tentar(simbolo);
+      const corpo = JSON.stringify(resultado);
+      ctx.waitUntil(cache.put(chaveCache, new Response(corpo, {
+        headers: { "content-type": "application/json", "cache-control": "public, max-age=120" },
+      })));
+      const h = cabecalhos(origem);
+      h["cache-control"] = "public, max-age=60";
+      return new Response(corpo, { status: 200, headers: h });
+    } catch (e) {
+      if (e && e.status === 404) naoEncontrado = true;
+      /* próxima fonte */
+    }
+  }
+  if (naoEncontrado) {
+    return responder(origem, 404, { erro: "ticker não encontrado na B3" }, 0);
+  }
+  return responder(origem, 502, { erro: "cotação indisponível agora" }, 0);
+}
+
 /* ---------- entrada ---------- */
 
 export default {
@@ -246,8 +341,12 @@ export default {
     }
     if (url.pathname === "/avioes") return rotaAvioes(url, origem, ctx);
     if (url.pathname === "/dengue") return rotaDengue(url, origem, ctx);
+    if (url.pathname === "/cotacao") return rotaCotacao(url, origem, ctx);
     if (url.pathname === "/") {
-      return responder(origem, 200, { servico: "ares-relay", rotas: ["/avioes", "/dengue"] }, 0);
+      return responder(origem, 200, {
+        servico: "ares-relay",
+        rotas: ["/avioes", "/dengue", "/cotacao"],
+      }, 0);
     }
     return responder(origem, 404, { erro: "rota desconhecida" }, 0);
   },

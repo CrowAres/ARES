@@ -1,11 +1,11 @@
 /* Ares — service worker: abre offline com os últimos dados salvos.
    Segurança: só guarda respostas OK; nada de terceiros em
    "cache primeiro" eterno (fontes são rede primeiro). */
-const CACHE = "ares-v6";
+const CACHE = "ares-v7";
 const ESSENCIAIS = ["./", "index.html", "dados.json", "manifest.webmanifest",
   "astronomy.browser.min.js", "qrcode.min.js"];
 /* three.min.js, estrelas.js, espaco3d.js, mapa.js, maplibre-gl.js/.css,
-   cripto-vivo.js e epic.js NÃO são essenciais: só são baixados ao abrir
+   cripto-vivo.js, epic.js e aba-*.js NÃO são essenciais: só são baixados ao abrir
    a aba de cada um (carregamento preguiçoso) e aí o guardarSeOk abaixo
    os guarda para uso offline nas próximas vezes. */
 

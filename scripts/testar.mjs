@@ -92,7 +92,10 @@ function testeSintaxe() {
   const dados = JSON.parse(readFileSync(join(RAIZ, "dados.json"), "utf8"));
   for (const chave of ["atualizado_em", "cotacoes", "noticias", "asteroides",
                        "pessoas_espaco", "megasena", "co2", "musicas",
-                       "animes", "formula1"]) {
+                       "animes", "formula1", "palavra_dia", "bolsas", "combustiveis",
+                       "loterias", "alertas_inmet", "queimadas", "satelites",
+                       "exoplaneta", "cometas", "vulcoes", "populacao",
+                       "jogos_gratis"]) {
     ok(chave in dados, `dados.json tem a chave "${chave}"`);
   }
   const manifesto = JSON.parse(
@@ -217,7 +220,10 @@ async function testeNavegador() {
     console.log(`  pedidos ao servidor local: ${buscados.join(", ")}`);
     for (const proibido of ["/dados.json", "/astronomy.browser.min.js",
                             "/qrcode.min.js", "/three.min.js",
-                            "/estrelas.js", "/espaco3d.js"]) {
+                            "/estrelas.js", "/espaco3d.js", "/aba-agora.js",
+                            "/aba-dinheiro.js", "/aba-brasil.js", "/aba-ceu.js",
+                            "/aba-espaco.js", "/aba-cultura.js",
+                            "/aba-curiosidades.js", "/aba-utilidades.js"]) {
       ok(!buscados.includes(proibido),
          `modo-site não busca ${proibido.slice(1)}`);
     }

@@ -1,15 +1,20 @@
 {
-  "atualizado_em": "2026-12-21T12:46:38.719250+00:00",
-  "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1)",
+  "atualizado_em": "2026-12-21T16:08:34.733114+00:00",
+  "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1) + Dicionário Aberto (palavra do dia) + Yahoo Finance (bolsas) + ANP (combustíveis) + loterias (API pública) + INMET (alertas) + INPE (queimadas) + CelesTrak/AMSAT (satélites) + NASA Exoplanet Archive (exoplaneta) + NASA/JPL SBDB (cometas) + Smithsonian GVP (vulcões) + ONU WPP 2024 (população, estimativa) + FreeToGame (jogos grátis)",
   "cotacoes": {
-    "usd": 5.6756,
-    "eur": 6.0752,
-    "gbp": 7.2628
+    "usd": 5.6755,
+    "eur": 6.0767,
+    "gbp": 7.2565
   },
   "noticias": [
     {
       "titulo": "Como uma pequena cidade rica em terras raras no interior de Goiás virou peça-chave da disputa global entre EUA e China",
       "link": "https://www.bbc.com/portuguese/articles/cr742el3xw87o?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "O que a reforma em casas de Kim Jong-un revela sobre a Coreia do Norte",
+      "link": "https://www.bbc.com/portuguese/articles/ckq66rq6zzv2o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
@@ -23,18 +28,13 @@
       "fonte": "BBC Brasil"
     },
     {
+      "titulo": "Quem foi Lance Henriksen, ator de 'Aliens' e 'O Exterminador do Futuro', que morreu aos 86 anos",
+      "link": "https://www.bbc.com/portuguese/articles/cmvggd7qzkvjo?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
       "titulo": "Comer e beber demais nas festas de fim de ano faz tão mal quanto parece?",
       "link": "https://www.bbc.com/portuguese/articles/c9333njmp2xmo?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "Por que Jesus 'deu certo' e tantos outros aclamados messias de seu tempo ficaram pelo caminho",
-      "link": "https://www.bbc.com/portuguese/articles/ceql2w58rxlo?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "As empresas chinesas que estão contratando jovens africanos para jogar videogames",
-      "link": "https://www.bbc.com/portuguese/articles/cme8772re8jdo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     }
   ],
@@ -71,7 +71,7 @@
     },
     {
       "nome": "2026 YO1",
-      "quando": "2026-Dec-23 18:43",
+      "quando": "2026-Dec-23 18:44",
       "distancias_lua": 2.5,
       "velocidade_km_s": 6.0
     },
@@ -168,56 +168,56 @@
       "titulo": "Christmas Time Is Here",
       "artista": "Vince Guaraldi Trio",
       "capa": "https://cdn-images.dzcdn.net/images/cover/5cc3c1cd98a322e406935358894a64f8/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1797858110~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=7a2d303f97303bbcaee8d289aa581ae9a8bd6625121a181ab973f9f2143a228c",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1797870238~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=70178eed201602c948beb859d92bc11914e3394667cd2520e5f1b2f3a122b842",
       "link": "https://www.deezer.com/track/104271104"
     },
     {
       "titulo": "All I Want for Christmas Is You",
       "artista": "Mariah Carey",
       "capa": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1797858110~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=11f68792ae30e24c8b1a3f30dc8ff74beed90b7cfdd3ee7dfb0dce061ee7a586",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1797870238~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=52bbec03b888f1a656d561a29a315bac355f3a7b5e16205aea6a23e597db2bee",
       "link": "https://www.deezer.com/track/62710442"
     },
     {
       "titulo": "Dracula (with JENNIE)",
       "artista": "Tame Impala",
       "capa": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1797858110~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=a918a74828068027090a8280854d954a22195a10f9f6f943809d9201c9d60031",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1797870238~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=2b5420590c67e97a95a005f95e671bace6e7525e8a57ab20c775452bd925ff7c",
       "link": "https://www.deezer.com/track/3818963601"
     },
     {
       "titulo": "Rockin' Around The Christmas Tree",
       "artista": "Brenda Lee",
       "capa": "https://cdn-images.dzcdn.net/images/cover/521a754b5db13dc14c0e28dc3734b3a9/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/b/0/33be6ae82196c3004474e5d76e4179d5.mp3?hdnea=exp=1797858110~acl=/api/1/1/3/3/b/0/33be6ae82196c3004474e5d76e4179d5.mp3*~data=user_id=0,application_id=42~hmac=06c6ee0557c34b2ea7c683b4588ac3163d946cc54044e08a13d1848bf91b81f9",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/b/0/33be6ae82196c3004474e5d76e4179d5.mp3?hdnea=exp=1797870238~acl=/api/1/1/3/3/b/0/33be6ae82196c3004474e5d76e4179d5.mp3*~data=user_id=0,application_id=42~hmac=38bca5cad596b504c55c2917969d4e0e1e5ed1fb35d4dbb2c7885198d4fe2a30",
       "link": "https://www.deezer.com/track/593706102"
     },
     {
       "titulo": "Underneath the Tree",
       "artista": "Kelly Clarkson",
       "capa": "https://cdn-images.dzcdn.net/images/cover/221bebf384710c85bfc2eb6b6255f241/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3?hdnea=exp=1797858110~acl=/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3*~data=user_id=0,application_id=42~hmac=9fdc306d48a0d4456bfd05413313d328eb290f887da3d8a0fe7af65efdf921f3",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3?hdnea=exp=1797870238~acl=/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3*~data=user_id=0,application_id=42~hmac=55f66f09d42fb6227b9bd44a1b76e380381cd07f364a56fd26c47a9e6cd2e244",
       "link": "https://www.deezer.com/track/1119181232"
     },
     {
       "titulo": "Carol of the Bells (From \"Home Alone\" Soundtrack)",
       "artista": "John Williams",
       "capa": "https://cdn-images.dzcdn.net/images/cover/4149242a41a6ed4390bfa9819c72949d/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3?hdnea=exp=1797858110~acl=/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3*~data=user_id=0,application_id=42~hmac=0b4b7820c0e99f5381fbff6cb0ef8a7ec1875fe567c1908fdee40740177f6589",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3?hdnea=exp=1797870238~acl=/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3*~data=user_id=0,application_id=42~hmac=922f2a7cb0d22314c8bb387fbee0531f6765f07a7a671bc4fa0ff239bce9ba6b",
       "link": "https://www.deezer.com/track/110148756"
     },
     {
       "titulo": "take me home (4 christmas)",
       "artista": "Olivia Rodrigo",
       "capa": "https://cdn-images.dzcdn.net/images/cover/3b4f7d0741014db241921ca018093b30/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/5/a/0/0/5a051a3097dd5973abb0202d1e060a33.mp3?hdnea=exp=1797858110~acl=/api/1/1/5/a/0/0/5a051a3097dd5973abb0202d1e060a33.mp3*~data=user_id=0,application_id=42~hmac=78bcac4fa65d6d5b907d1ec8a067b13577799e6859c63a63fb8b38ea624c305e",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/5/a/0/0/5a051a3097dd5973abb0202d1e060a33.mp3?hdnea=exp=1797870238~acl=/api/1/1/5/a/0/0/5a051a3097dd5973abb0202d1e060a33.mp3*~data=user_id=0,application_id=42~hmac=d7be5a4dfc266b418ab5ae81e1e7b273f516bbdea22b10bd7513f0c7a86ee98a",
       "link": "https://www.deezer.com/track/4389891511"
     },
     {
       "titulo": "Mele Kalikimaka (Merry Christmas)",
       "artista": "The Andrews Sisters",
       "capa": "https://cdn-images.dzcdn.net/images/cover/b5f3dbb02bc908eadd430249e59c5c2b/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/c/b/0/4cb329d53af29daa8c85804a2c417a94.mp3?hdnea=exp=1797858110~acl=/api/1/1/4/c/b/0/4cb329d53af29daa8c85804a2c417a94.mp3*~data=user_id=0,application_id=42~hmac=d417704a833d223f9a56547bf119d4b810f98c24c148ed6d367c720d6e629b8a",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/c/b/0/4cb329d53af29daa8c85804a2c417a94.mp3?hdnea=exp=1797870238~acl=/api/1/1/4/c/b/0/4cb329d53af29daa8c85804a2c417a94.mp3*~data=user_id=0,application_id=42~hmac=896ae7f551e6ba6ddd4d7b57d65b3fc7c80703795a739b73f690ef8113aed8f9",
       "link": "https://www.deezer.com/track/15171018"
     }
   ],
@@ -256,5 +256,517 @@
         "vitorias": 1
       }
     ]
-  }
+  },
+  "palavra_dia": {
+    "palavra": "petulantemente",
+    "definicao": "De modo petulante.",
+    "fonte": "Dicionário Aberto"
+  },
+  "bolsas": [
+    {
+      "nome": "Ibovespa",
+      "simbolo": "^BVSP",
+      "valor": 166494.27,
+      "variacao_pct": 0.87,
+      "data": "2026-12-21"
+    },
+    {
+      "nome": "S&P 500",
+      "simbolo": "^GSPC",
+      "valor": 7354.95,
+      "variacao_pct": 0.73,
+      "data": "2026-12-21"
+    },
+    {
+      "nome": "Nasdaq",
+      "simbolo": "^IXIC",
+      "valor": 25022.81,
+      "variacao_pct": 0.54,
+      "data": "2026-12-21"
+    },
+    {
+      "nome": "Dow Jones",
+      "simbolo": "^DJI",
+      "valor": 49856.2,
+      "variacao_pct": 0.57,
+      "data": "2026-12-21"
+    },
+    {
+      "nome": "Euro Stoxx 50",
+      "simbolo": "^STOXX50E",
+      "valor": 6159.56,
+      "variacao_pct": 0.64,
+      "data": "2026-12-21"
+    }
+  ],
+  "combustiveis": {
+    "gasolina": {
+      "preco": 6.478
+    },
+    "etanol": {
+      "preco": 4.558
+    },
+    "diesel": {
+      "preco": 7.09
+    },
+    "data": "14/12/2026 a 18/12/2026",
+    "fonte": "ANP — Levantamento de Preços de Combustíveis (média nacional da semana; diesel S10)"
+  },
+  "loterias": {
+    "lotofacil": {
+      "concurso": 3859,
+      "data": "19/12/2026",
+      "dezenas": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25
+      ],
+      "premio_proximo": 6000000.0
+    },
+    "quina": {
+      "concurso": 7191,
+      "data": "19/12/2026",
+      "dezenas": [
+        4,
+        24,
+        45,
+        54,
+        66
+      ],
+      "premio_proximo": 2200000.0
+    },
+    "timemania": {
+      "concurso": 2483,
+      "data": "19/12/2026",
+      "dezenas": [
+        31,
+        38,
+        43,
+        47,
+        48,
+        60,
+        61
+      ],
+      "premio_proximo": 600000.0,
+      "time": "VOLTA REDONDA /RJ"
+    }
+  },
+  "alertas_inmet": [
+    {
+      "titulo": "Baixa Umidade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-18 09:28",
+      "fim": "2026-12-21 22:00",
+      "regioes": "Ceará,Bahia,Rio Grande do Norte,Piauí,Pernambuco,Alagoas,Paraíba,Maranhão,Minas Gerais,Sergipe"
+    },
+    {
+      "titulo": "Chuvas Intensas",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-21 09:03",
+      "fim": "2026-12-21 23:59",
+      "regioes": "Amapá,Pará"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-21 10:03",
+      "fim": "2026-12-21 23:59",
+      "regioes": "Goiás,Minas Gerais,Tocantins,Mato Grosso,Acre,São Paulo,Mato Grosso do Sul,Espírito Santo,Rondônia,Pará,Amazonas,Rio de Janeiro,Bahia,Distrito Federal"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-21 18:00",
+      "fim": "2026-12-21 23:59",
+      "regioes": "Rio Grande do Sul"
+    },
+    {
+      "titulo": "Chuvas Intensas",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-22 00:00",
+      "fim": "2026-12-22 23:59",
+      "regioes": "Amapá"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-22 00:00",
+      "fim": "2026-12-22 23:59",
+      "regioes": "Goiás,Minas Gerais,Paraná,Santa Catarina,Rio Grande do Sul,Mato Grosso,Acre,São Paulo,Mato Grosso do Sul,Tocantins,Rondônia,Pará,Amazonas,Rio de Janeiro,Espírito Santo"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-23 00:00",
+      "fim": "2026-12-23 23:59",
+      "regioes": "Paraná,Santa Catarina,Tocantins,Rio Grande do Sul,Mato Grosso,Acre,Goiás,São Paulo,Mato Grosso do Sul,Minas Gerais,Rondônia,Pará,Amazonas,Rio de Janeiro"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo",
+      "inicio": "2026-12-21 12:00",
+      "fim": "2026-12-21 23:59",
+      "regioes": "Minas Gerais,São Paulo,Rio de Janeiro"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo",
+      "inicio": "2026-12-22 00:00",
+      "fim": "2026-12-22 23:59",
+      "regioes": "Santa Catarina,Rio Grande do Sul,Paraná,Mato Grosso do Sul"
+    }
+  ],
+  "queimadas": {
+    "focos": 5268,
+    "data": "2026-12-20",
+    "por_estado": [
+      {
+        "uf": "PA",
+        "focos": 2108
+      },
+      {
+        "uf": "BA",
+        "focos": 468
+      },
+      {
+        "uf": "RR",
+        "focos": 451
+      },
+      {
+        "uf": "CE",
+        "focos": 369
+      },
+      {
+        "uf": "AP",
+        "focos": 360
+      },
+      {
+        "uf": "MA",
+        "focos": 312
+      },
+      {
+        "uf": "PI",
+        "focos": 237
+      },
+      {
+        "uf": "MG",
+        "focos": 235
+      },
+      {
+        "uf": "MT",
+        "focos": 232
+      },
+      {
+        "uf": "PE",
+        "focos": 65
+      },
+      {
+        "uf": "RO",
+        "focos": 60
+      },
+      {
+        "uf": "TO",
+        "focos": 56
+      },
+      {
+        "uf": "PB",
+        "focos": 56
+      },
+      {
+        "uf": "AM",
+        "focos": 53
+      },
+      {
+        "uf": "AL",
+        "focos": 42
+      },
+      {
+        "uf": "SE",
+        "focos": 41
+      },
+      {
+        "uf": "ES",
+        "focos": 37
+      },
+      {
+        "uf": "GO",
+        "focos": 35
+      },
+      {
+        "uf": "RN",
+        "focos": 32
+      },
+      {
+        "uf": "AC",
+        "focos": 7
+      },
+      {
+        "uf": "SP",
+        "focos": 4
+      },
+      {
+        "uf": "SC",
+        "focos": 2
+      },
+      {
+        "uf": "RS",
+        "focos": 2
+      },
+      {
+        "uf": "MS",
+        "focos": 2
+      },
+      {
+        "uf": "PR",
+        "focos": 1
+      },
+      {
+        "uf": "RJ",
+        "focos": 1
+      }
+    ]
+  },
+  "satelites": {
+    "tle": [
+      {
+        "nome": "ISS (ZARYA)",
+        "linha1": "1 25544U 98067A   26354.80248596  .00003030  00000+0  61201-4 0  9991",
+        "linha2": "2 25544  51.6321  96.4588 0006895 150.0174 210.1211 15.49933219600680"
+      },
+      {
+        "nome": "POISK",
+        "linha1": "1 36086U 09060A   26354.80248597  .00003030  00000+0  61201-4 0  9990",
+        "linha2": "2 36086  51.6321  96.4588 0006895 150.0174 210.1211 15.49933219587317"
+      },
+      {
+        "nome": "CSS (TIANHE)",
+        "linha1": "1 48274U 21035A   26355.18317363  .00008484  00000+0  10848-3 0  9996",
+        "linha2": "2 48274  41.4699 265.5680 0005310  92.5325 267.6121 15.59363876322372"
+      },
+      {
+        "nome": "ISS (NAUKA)",
+        "linha1": "1 49044U 21066A   26354.80248596  .00003030  00000+0  61201-4 0  9997",
+        "linha2": "2 49044  51.6321  96.4588 0006895 150.0174 210.1211 15.49933219587517"
+      },
+      {
+        "nome": "CSS (WENTIAN)",
+        "linha1": "1 53239U 22085A   26355.18317363  .00008484  00000+0  10848-3 0  9999",
+        "linha2": "2 53239  41.4699 265.5680 0005310  92.5325 267.6121 15.59363876288235"
+      },
+      {
+        "nome": "CSS (MENGTIAN)",
+        "linha1": "1 54216U 22143A   26355.18317363  .00008484  00000+0  10848-3 0  9990",
+        "linha2": "2 54216  41.4699 265.5680 0005310  92.5325 267.6121 15.59363876309189"
+      },
+      {
+        "nome": "SZ-21 MODULE",
+        "linha1": "1 66515U 25246C   26354.88464955  .00310043  56874-4  23331-3 0  9991",
+        "linha2": "2 66515  41.4605 203.6537 0013698 294.8010  65.1422 16.14173636 63436"
+      },
+      {
+        "nome": "DUPLEX",
+        "linha1": "1 66906U 98067XT  26354.22691317  .00065464  00000+0  28605-3 0  9996",
+        "linha2": "2 66906  51.6210  57.8885 0001933 336.2411  23.8503 15.84068919 59906"
+      },
+      {
+        "nome": "ATLAS CENTAUR 2",
+        "linha1": "1 00694U 63047A   26355.18246868  .00000448  00000+0  43645-4 0  9994",
+        "linha2": "2 00694  30.3539  33.2692 0543933  87.2459 279.0243 14.13000837172162"
+      },
+      {
+        "nome": "THOR AGENA D R/B",
+        "linha1": "1 00733U 64002A   26355.07001855  .00000058  00000+0  37907-4 0  9994",
+        "linha2": "2 00733  99.1018  23.7655 0033427 143.1944 217.1543 14.34126125279343"
+      },
+      {
+        "nome": "SL-3 R/B",
+        "linha1": "1 00877U 64053B   26355.00582254 -.00000026  00000+0  19326-4 0  9990",
+        "linha2": "2 00877  65.0751 211.7175 0067792 199.6534 160.1953 14.61507432308638"
+      },
+      {
+        "nome": "SL-8 R/B",
+        "linha1": "1 02802U 67045B   26354.91978011  .00000125  00000+0  42141-4 0  9993",
+        "linha2": "2 02802  74.0091 173.4638 0063099 112.2256 248.5612 14.45755887130380"
+      }
+    ],
+    "atualizado": "2026-12-21T16:09:43.264648+00:00",
+    "fonte": "CelesTrak"
+  },
+  "exoplaneta": {
+    "nome": "TOI-6034 b",
+    "estrela": "TOI-6034",
+    "distancia_anos_luz": 384.8,
+    "ano_descoberta": 2024,
+    "metodo": "Trânsito",
+    "massa": "254 massas da Terra",
+    "raio": "11,92 raios da Terra"
+  },
+  "cometas": [
+    {
+      "nome": "C/2026 A2 (Bok)",
+      "perihelio": "2026-12-22",
+      "distancia_au": 1.938
+    },
+    {
+      "nome": "C/2026 X1 (ATLAS)",
+      "perihelio": "2027-01-04",
+      "distancia_au": 2.182
+    },
+    {
+      "nome": "C/2026 X2 (Liao-Gao)",
+      "perihelio": "2027-01-15",
+      "distancia_au": 0.674
+    },
+    {
+      "nome": "C/2026 X2-B (Liao-Gao)",
+      "perihelio": "2027-01-16",
+      "distancia_au": 0.653
+    },
+    {
+      "nome": "450P/LONEOS",
+      "perihelio": "2027-01-21",
+      "distancia_au": 5.467
+    },
+    {
+      "nome": "C/2026 M3 (MASTER)",
+      "perihelio": "2027-02-15",
+      "distancia_au": 12.053
+    },
+    {
+      "nome": "C/2025 A1 (Lemmon)",
+      "perihelio": "2027-03-12",
+      "distancia_au": 5.344
+    },
+    {
+      "nome": "C/2025 V2 (Rankin)",
+      "perihelio": "2027-03-22",
+      "distancia_au": 1.952
+    }
+  ],
+  "vulcoes": [
+    {
+      "nome": "Pelorus Reef",
+      "pais": "Tonga",
+      "data": "2026-11-13",
+      "nivel": null
+    },
+    {
+      "nome": "Kikai",
+      "pais": "Japan",
+      "data": "2026-10-28",
+      "nivel": null
+    },
+    {
+      "nome": "Gareloi",
+      "pais": "United States",
+      "data": "2026-10-01",
+      "nivel": null
+    },
+    {
+      "nome": "Chikurachki",
+      "pais": "Russia",
+      "data": "2026-09-20",
+      "nivel": null
+    },
+    {
+      "nome": "Ambrym",
+      "pais": "Vanuatu",
+      "data": "2026-09-19",
+      "nivel": null
+    },
+    {
+      "nome": "Sinabung",
+      "pais": "Indonesia",
+      "data": "2026-08-31",
+      "nivel": null
+    },
+    {
+      "nome": "Klyuchevskoy",
+      "pais": "Russia",
+      "data": "2026-08-15",
+      "nivel": null
+    },
+    {
+      "nome": "Ulawun",
+      "pais": "Papua New Guinea",
+      "data": "2026-07-23",
+      "nivel": null
+    }
+  ],
+  "populacao": {
+    "base": 8300678396,
+    "data_base": "2026-07-01",
+    "crescimento_por_segundo": 2.19,
+    "fonte": "estimativa ONU (World Population Prospects 2024)"
+  },
+  "jogos_gratis": [
+    {
+      "titulo": "Silver Palace",
+      "plataforma": "PC (Windows)",
+      "capa": "https://www.freetogame.com/g/658/thumbnail.jpg",
+      "link": "https://www.freetogame.com/open/silver-palace",
+      "descricao": "A free-to-play open-world detective RPG."
+    },
+    {
+      "titulo": "Path of Exile 2",
+      "plataforma": "PC (Windows)",
+      "capa": "https://www.freetogame.com/g/600/thumbnail.jpg",
+      "link": "https://www.freetogame.com/open/path-of-exile-2",
+      "descricao": "A free-to-play, next generation sequel to Grinding Gear Games popular action RPG."
+    },
+    {
+      "titulo": "Petit Planet",
+      "plataforma": "PC (Windows)",
+      "capa": "https://www.freetogame.com/g/657/thumbnail.jpg",
+      "link": "https://www.freetogame.com/open/petit-planet",
+      "descricao": "An adorable free-to-play life sim."
+    },
+    {
+      "titulo": "Steel Aces",
+      "plataforma": "PC (Windows)",
+      "capa": "https://www.freetogame.com/g/655/thumbnail.jpg",
+      "link": "https://www.freetogame.com/open/steel-aces",
+      "descricao": "A free-to-play tank MMO from developer and publisher Armative Studios."
+    },
+    {
+      "titulo": "Vampir",
+      "plataforma": "PC (Windows)",
+      "capa": "https://www.freetogame.com/g/654/thumbnail.jpg",
+      "link": "https://www.freetogame.com/open/vampir",
+      "descricao": "A mature vampire-themed MMORPG."
+    },
+    {
+      "titulo": "SPAM",
+      "plataforma": "PC (Windows)",
+      "capa": "https://www.freetogame.com/g/653/thumbnail.jpg",
+      "link": "https://www.freetogame.com/open/spam",
+      "descricao": "A free-to-play turn-based competitive card game."
+    },
+    {
+      "titulo": "Aion 2",
+      "plataforma": "PC (Windows)",
+      "capa": "https://www.freetogame.com/g/652/thumbnail.jpg",
+      "link": "https://www.freetogame.com/open/aion-2",
+      "descricao": "The sequel to NC's original Aion featuring vertical exploration and combat."
+    },
+    {
+      "titulo": "Aniimo",
+      "plataforma": "PC (Windows)",
+      "capa": "https://www.freetogame.com/g/651/thumbnail.jpg",
+      "link": "https://www.freetogame.com/open/aniimo",
+      "descricao": "A free-to-play open-world creature taming game."
+    }
+  ]
 }

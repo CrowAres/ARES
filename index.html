@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://js.sentry-cdn.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org https://ares-relay.crowares.workers.dev https://gateway.umami.is https://o4512640332201984.ingest.us.sentry.io wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://js.sentry-cdn.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org https://ares-relay.crowares.workers.dev https://api.dicionario-aberto.net https://api.mymemory.translated.net https://parallelum.com.br https://olinda.bcb.gov.br https://dadosabertos.camara.leg.br https://legis.senado.leg.br https://servicodados.ibge.gov.br https://marine-api.open-meteo.com https://flood-api.open-meteo.com https://archive-api.open-meteo.com https://api.spaceflightnewsapi.net https://gutendex.com https://openlibrary.org https://www.freetogame.com https://pokeapi.co https://lichess.org https://api.scryfall.com https://www.themealdb.com https://opentdb.com https://uselessfacts.jsph.pl https://gateway.umami.is https://o4512640332201984.ingest.us.sentry.io wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Sentry: só monitoramento de erro. O loader é preguiçoso (o SDK
      completo só baixa se um erro acontecer) e assíncrono, para não travar
@@ -2043,8 +2043,10 @@ async function carregarDengue(lat, lon) {
 
 /* dispara os cards de localização junto do botão do clima e lembra
    a posição (só neste aparelho) para já carregar na próxima visita */
+const ouvintesLocalizacao = [];
 function dispararCardsLocalizacao(latitude, longitude) {
   posicaoAtual = { latitude, longitude };
+  ouvintesLocalizacao.forEach(cb => { try { cb({ latitude, longitude }); } catch (e) {} });
   /* só as abas já abertas carregam agora; as outras usam a posição
      guardada quando forem abertas pela primeira vez */
   ["ceu", "espaco", "brasil", "curiosidades"].forEach(categoria => {
@@ -2139,6 +2141,35 @@ registrar("espaco", async () => {
   } else {
     $("terra-epic").innerHTML = '<div class="detail">Foto da Terra indisponível agora.</div>';
   }
+});
+
+
+/* ---------- expansão das 50 ideias (módulos por aba) ----------
+   Cada aba-*.js só baixa ao abrir a aba dele e anexa seus cards
+   na seção; abrir o app carrega só o módulo da aba Agora. */
+function ctxAba(categoria) {
+  return {
+    esc, urlSegura, brl, buscarJSON, buscarRobo, carregarBiblioteca,
+    getPosicao: () => posicaoAtual,
+    pedirLocalizacao: pedirLocalizacaoAres,
+    aoLocalizar: cb => { ouvintesLocalizacao.push(cb); },
+    secao: document.querySelector('.categoria[data-categoria="' + categoria + '"]')
+  };
+}
+[["agora", "aba-agora.js", "AresAbaAgora"],
+ ["dinheiro", "aba-dinheiro.js", "AresAbaDinheiro"],
+ ["brasil", "aba-brasil.js", "AresAbaBrasil"],
+ ["ceu", "aba-ceu.js", "AresAbaCeu"],
+ ["espaco", "aba-espaco.js", "AresAbaEspaco"],
+ ["cultura", "aba-cultura.js", "AresAbaCultura"],
+ ["curiosidades", "aba-curiosidades.js", "AresAbaCuriosidades"],
+ ["utilidades", "aba-utilidades.js", "AresAbaUtilidades"]
+].forEach(([categoria, arquivo, global]) => {
+  registrar(categoria, async () => {
+    if (await carregarBiblioteca(arquivo) && window[global]) {
+      window[global].iniciar(ctxAba(categoria));
+    }
+  });
 });
 
 /* abre sempre na aba Agora; as outras só carregam quando abertas */
