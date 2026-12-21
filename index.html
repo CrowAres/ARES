@@ -611,6 +611,116 @@ window.sentryOnLoad = function () {
     [data-tema="contraste"]) :is(.hero-frase em, .admin-porta p b) {
     color: var(--texto); }
 
+
+  /* ===== design dos itens (21/12/2026): sistema visual dos 54 cards.
+     Hierarquia: icone + rotulo pequeno, dado principal grande, contexto
+     curto. Vermelho so cereja; sem glow/halo em nada do aplicativo. */
+  html.modo-app { --detalhe:#c9c9c9; --chip:rgba(255,255,255,.055);
+    --cartao:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 48%,rgba(0,0,0,.28)); }
+  html.modo-app[data-tema="claro"] { --detalhe:#3d3d3d; --chip:rgba(0,0,0,.05); }
+  html.modo-app[data-tema="sepia"] { --detalhe:#4c3d2c; --chip:rgba(90,70,40,.09); }
+  html.modo-app[data-tema="contraste"] { --detalhe:#fff; --chip:rgba(255,255,255,.12); }
+  .wrap header::after, .wrap h2::before, .medidor-preenchimento.alerta { box-shadow:none; }
+  #ponto-iss { box-shadow:0 0 0 6px rgba(225,29,46,.22); }
+  .grid { gap:12px; }
+  .card { background:var(--cartao); border-radius:20px; padding:17px 18px 16px;
+    box-shadow:0 10px 26px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08); }
+  .card::before { height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent); }
+  .card:hover { transform:none; border-color:rgba(255,255,255,.3);
+    box-shadow:0 12px 30px rgba(0,0,0,.46), inset 0 1px 0 rgba(255,255,255,.09); }
+  .card.expandido { border-color:rgba(225,29,46,.45); }
+  .card.expandido .so-expandido { animation:surgir .3s ease both; }
+  .card-topo { align-items:center; gap:10px; }
+  .card-icone { flex:none; width:36px; height:36px; display:grid; place-items:center;
+    border:1px solid var(--borda); border-radius:11px; background:var(--chip); color:var(--branco); }
+  .card-icone svg { width:20px; height:20px; }
+  .card-icone .ic-vermelho { color:var(--vermelho); }
+  .card-topo .label { padding-top:0; font-size:calc(11px*var(--escala,1)); line-height:1.45; }
+  .card-estrela, .card-alternar { border-color:transparent; background:var(--chip);
+    min-width:34px; min-height:34px; padding:5px 10px; }
+  .card-estrela.marcada { border-color:rgba(225,29,46,.55); }
+  .big { margin-top:13px; line-height:1.12; }
+  .detail { color:var(--detalhe); margin-top:8px; }
+  .card:not(.expandido) .previa-resumo { color:var(--suave); }
+  ul.lista { gap:0; margin-top:10px; }
+  ul.lista li { padding:10px 2px; border-bottom:1px solid var(--borda); border-radius:0; }
+  ul.lista li:last-child { border-bottom:0; }
+  ul.lista li:hover { background:transparent; }
+  .variacao { display:inline-block; padding:2px 9px; border-radius:999px;
+    border:1px solid var(--borda); font-weight:800; font-size:12.5px;
+    font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .variacao.sobe { color:var(--branco); border-color:rgba(255,255,255,.4); }
+  .variacao.desce { color:var(--vermelho); border-color:rgba(225,29,46,.55); }
+  .linha-dado { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .linha-dado .valor { margin-left:auto; font-weight:800; color:var(--branco);
+    font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .barra-dado { height:5px; border-radius:999px; background:var(--chip);
+    margin-top:8px; position:relative; overflow:hidden; }
+  .barra-dado i { position:absolute; top:0; height:100%; border-radius:999px;
+    background:var(--branco); }
+  .barra-dado i.neg { background:var(--vermelho); }
+  .barra-dado .meio { position:absolute; left:50%; top:0; width:1px; height:100%;
+    background:var(--borda); }
+  .medidor { height:9px; background:var(--chip); }
+  .dezena { width:48px; height:48px; box-shadow:inset 0 0 0 3px rgba(255,255,255,.07); }
+  .dia { background:var(--chip); border-color:var(--borda); text-align:left; }
+  .faixa-temp { height:5px; border-radius:999px; background:var(--borda);
+    position:relative; margin-top:9px; }
+  .faixa-temp i { position:absolute; top:0; height:100%; border-radius:999px;
+    background:linear-gradient(90deg,var(--branco),var(--vermelho)); }
+  .lua-flex, .clima-topo { display:flex; align-items:center; gap:16px; margin-top:12px; }
+  .lua-flex .big, .clima-topo .big { margin-top:0; }
+  .clima-icone { flex:none; width:58px; height:58px; display:grid; place-items:center;
+    border:1px solid var(--borda); border-radius:16px; background:var(--chip); color:var(--branco); }
+  .clima-icone svg { width:34px; height:34px; }
+  .numero-destaque { display:inline-flex; align-items:baseline; gap:7px; margin-top:12px;
+    padding:7px 14px; border:1px solid rgba(225,29,46,.55); border-radius:999px;
+    color:var(--branco); font-weight:800; font-variant-numeric:tabular-nums; }
+  .numero-destaque { white-space:nowrap; } .numero-destaque b { color:var(--vermelho); font-size:20px; line-height:1; }
+  .dias-pill { display:inline-block; padding:2px 10px; border-radius:999px;
+    border:1px solid rgba(225,29,46,.5); color:var(--branco); font-weight:800;
+    font-size:12.5px; white-space:nowrap; }
+  .hero { padding:20px 10px 4px; }
+  .hero::after { content:""; display:block; width:7px; height:7px; margin:20px auto 0;
+    background:var(--vermelho); transform:rotate(45deg); }
+  .hub-acao { display:inline-flex; align-items:center; gap:9px; }
+  .hub-acao svg { width:16px; height:16px; }
+  .fav-lista { grid-template-columns:repeat(2,1fr); gap:10px; }
+  .fav-item { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .fav-ir { grid-column:1/-1; min-height:96px; display:flex; flex-direction:column;
+    align-items:flex-start; gap:8px; border-radius:16px; padding:14px; line-height:1.35; }
+  .fav-ir .card-icone { width:32px; height:32px; border-radius:10px; }
+  .fav-ir .card-icone svg { width:18px; height:18px; }
+  .fav-mini { min-height:34px; }
+  .busca-item { display:flex; align-items:center; gap:12px; border-radius:14px; }
+  .busca-item .card-icone { width:32px; height:32px; border-radius:10px; }
+  .busca-item .card-icone svg { width:18px; height:18px; }
+  .aba svg, .aba .simbolo { box-sizing:content-box; padding:9px;
+    border:1px solid var(--borda); border-radius:14px; background:var(--chip); }
+  .aba .simbolo { width:24px; height:24px; display:grid; place-items:center; }
+  .aba[aria-selected="true"] svg, .aba[aria-selected="true"] .simbolo {
+    border-color:rgba(225,29,46,.6); }
+  .hub-barra { box-shadow:0 14px 36px rgba(0,0,0,.55); }
+  #hub-inicio.ativo { background:var(--chip); }
+  .olympus-simbolo { width:88px; height:88px; margin:6px auto 0; display:grid;
+    place-items:center; border:1px solid var(--borda); border-radius:50%;
+    background:var(--chip); font-size:40px;
+    box-shadow:0 -52px 0 -40px var(--vermelho), 49px -16px 0 -40px var(--vermelho),
+      31px 43px 0 -40px var(--vermelho), -31px 43px 0 -40px var(--vermelho),
+      -49px -16px 0 -40px var(--vermelho); }
+  button { box-shadow:0 6px 16px rgba(225,29,46,.28); }
+  button:hover { box-shadow:0 8px 20px rgba(225,29,46,.36), inset 0 1px 0 rgba(255,255,255,.3); }
+  :focus-visible { outline:2px solid var(--vermelho); outline-offset:2px; }
+  .card:not(.expandido) ul.lista.previa-lista { max-height:78px; }
+  @media (max-width:560px) {
+    .card { padding:15px 15px 14px; } .dezena { width:44px; height:44px; }
+    /* estrela no canto, Ver/Abrir como rodape: rotulo nunca sobrepoe */
+    .card-topo { padding-right:42px; }
+    .card-estrela { position:absolute; top:12px; right:12px; }
+    .card.recolhivel { padding-bottom:54px; }
+    .card-alternar { position:absolute; right:12px; bottom:12px; }
+  }
+
   /* porta de entrada: no navegador só baixar; conteúdo só no app instalado */
   html.modo-site .wrap { display: none; }
   html.modo-app #porta { display: none; }
@@ -687,7 +797,8 @@ window.sentryOnLoad = function () {
   </div>
 </main>
 <div class="wrap">
-  <header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol><symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol><symbol id="i-livro" viewBox="0 0 24 24"><path d="M12 6c-1.8-1.6-4.2-2-8-2v14c3.8 0 6.2.4 8 2 1.8-1.6 4.2-2 8-2V4c-3.8 0-6.2.4-8 2Z"/><path d="M12 6v14"/></symbol><symbol id="i-bolo" viewBox="0 0 24 24"><path d="M4 21h16M5 21v-6.5A2.5 2.5 0 0 1 7.5 12h9A2.5 2.5 0 0 1 19 14.5V21"/><path d="M12 12V9M12 5.5a1.6 1.6 0 1 0 .01 0Z"/></symbol><symbol id="i-moeda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.5v11M15 8.6c-.6-.8-1.7-1.2-3-1.2-1.9 0-3.2 1-3.2 2.4 0 3.2 6.4 1.7 6.4 4.3 0 1.4-1.4 2.4-3.2 2.4-1.3 0-2.5-.5-3.1-1.3"/></symbol><symbol id="i-bitcoin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 7.5h3.6a2.3 2.3 0 0 1 0 4.6H9.5Zm0 4.6h4.2a2.4 2.4 0 0 1 0 4.8H9.5ZM9.5 7.5v9.4M11.5 5.8v1.7M11.5 16.9v1.7"/></symbol><symbol id="i-pulso" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol><symbol id="i-porcento" viewBox="0 0 24 24"><path d="M18 5 6 19"/><circle cx="7.5" cy="7.5" r="2.6"/><circle cx="16.5" cy="16.5" r="2.6"/></symbol><symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7 15 4-5 3.5 3L19 7"/></symbol><symbol id="i-setas" viewBox="0 0 24 24"><path d="M7 4v13M4 14l3 3 3-3M17 20V7M14 10l3-3 3 3"/></symbol><symbol id="i-barras" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 20v-6M12 20V6M17 20v-9"/></symbol><symbol id="i-bomba" viewBox="0 0 24 24"><path d="M6 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15M4 21h14"/><path d="M8.5 8h5v4h-5zM16 9l3 3v5a2 2 0 0 0 4 0v-6l-3-3"/></symbol><symbol id="i-bolinhas" viewBox="0 0 24 24"><circle cx="7.5" cy="8" r="3.4"/><circle cx="16.5" cy="8" r="3.4"/><circle cx="12" cy="16.5" r="3.4"/></symbol><symbol id="i-futebol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m12 8 3 2.2-1.2 3.6h-3.6L9 10.2Z"/><path d="M12 3.5V8M20 9l-5 1.2M17.5 18.5 13.8 13.8M6.5 18.5l3.7-4.7M4 9l5 1.2"/></symbol><symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3.5 19 6v6c0 4.5-3 7.4-7 8.5C8 19.4 5 16.5 5 12V6Z"/><path d="M12 8.5v6M9 11.5h6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.4"/></symbol><symbol id="i-jornal" viewBox="0 0 24 24"><path d="M4 5a1 1 0 0 1 1-1h13v15a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2Z"/><path d="M18 8h2v10a2 2 0 0 1-2 2M7.5 8h7M7.5 12h7M7.5 16h4.5"/></symbol><symbol id="i-predio" viewBox="0 0 24 24"><path d="M5 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M3 21h18"/><path d="M15 9h3a1 1 0 0 1 1 1v11M8.5 8h3M8.5 12h3M8.5 16h3"/></symbol><symbol id="i-nuvem" viewBox="0 0 24 24"><path d="M6.5 18.5h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 6.7 12 3.6 3.6 0 0 0 6.5 18.5Z"/></symbol><symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></symbol><symbol id="i-vento" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M2.5 12.5h14a3 3 0 1 1-3 3M4 17h6"/></symbol><symbol id="i-chuva" viewBox="0 0 24 24"><path d="M6.5 15h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 6.7 8.5 3.6 3.6 0 0 0 6.5 15Z"/><path d="m8 18-1 2.5M12.5 18l-1 2.5M17 18l-1 2.5"/></symbol><symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 12 18.5 5.5M7 5.5A8.5 8.5 0 1 0 18.5 17"/><path d="M8.8 8.8a4.6 4.6 0 1 0 6.4 6.4"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 21 20H3Z"/><path d="M12 10v4.5M12 17.2v.01"/></symbol><symbol id="i-planeta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-18 12 12)"/></symbol><symbol id="i-eclipse" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><circle cx="15.5" cy="9" r="4"/><path d="M4 20h16"/></symbol><symbol id="i-satelite" viewBox="0 0 24 24"><rect x="10" y="10" width="4.5" height="4.5" rx="1" transform="rotate(45 12 12)"/><path d="m9 9-5-2 2 5M15 15l5 2-2-5M14.5 6.5a4 4 0 0 1 3 3M16.5 4a7 7 0 0 1 3.5 3.5"/></symbol><symbol id="i-asteroide" viewBox="0 0 24 24"><circle cx="15" cy="15" r="4.5"/><path d="m11.5 11.5-7-7M8 4.5h.01M4.5 8h.01M12 7.5l-4.5-3"/></symbol><symbol id="i-foguete" viewBox="0 0 24 24"><path d="M12 3c3 2.2 4.5 5.8 4.5 10l-4.5 3-4.5-3C7.5 8.8 9 5.2 12 3Z"/><circle cx="12" cy="9" r="1.8"/><path d="M7.5 13 5 18l3-1M16.5 13 19 18l-3-1M10.5 18.5c.5 1.2 2.5 1.2 3 0"/></symbol><symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5s1.2-6.2 3.6-8.5Z"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.4"/></symbol><symbol id="i-historia" viewBox="0 0 24 24"><path d="M4.5 9a8.5 8.5 0 1 1-1 6"/><path d="M3.5 4v5h5M12 8v4.5l3 2"/></symbol><symbol id="i-tv" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="12" rx="2"/><path d="m9.5 3.5 2.5 3 2.5-3M10.5 10.5l4.5 2.5-4.5 2.5Z"/></symbol><symbol id="i-musica" viewBox="0 0 24 24"><path d="M9 18.5V6l10-2v11.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></symbol><symbol id="i-controle" viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 5 5c0 2.4-1.9 4-4 3.4L15.6 15H8.4L6 16.4C3.9 17 2 15.4 2 13a5 5 0 0 1 5-5Z"/><path d="M7.5 11v4M5.5 13h4M16.5 11h.01M18.5 13.5h.01"/></symbol><symbol id="i-talheres" viewBox="0 0 24 24"><path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 10v11M17.5 3c-1.7 1.8-2.5 4.2-2.5 6.5 0 1.7 1 2.5 2.5 2.5v9M17.5 3v18"/></symbol><symbol id="i-aviao" viewBox="0 0 24 24"><path d="M3 12 21 4l-6.5 17-3-7.5Z"/><path d="M11.5 13.5 21 4"/></symbol><symbol id="i-atividade" viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2.5-7H21"/></symbol><symbol id="i-aspas" viewBox="0 0 24 24"><path d="M5 17c0-4 1.8-7 5-9M13.5 17c0-4 1.8-7 5-9"/><path d="M4 21v-4h5v4ZM12.5 21v-4h5v4Z"/></symbol><symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.4c1.7.8 2.8 2.4 3.2 4.6"/></symbol><symbol id="i-ampulheta" viewBox="0 0 24 24"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5c0 5 8 5 8 8.5s-8 3.5-8 8.5M16 3.5c0 5-8 5-8 8.5s8 3.5 8 8.5"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M17.5 17.5H20V20"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2.5"/></symbol><symbol id="i-regua" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6.5" rx="1"/><path d="M7 9v3M11 9v3M15 9v3M19 9v3"/></symbol><symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol><symbol id="i-ajustes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol></defs></svg>
+    <header>
     <h1 class="sr-only">Ares</h1>
     <span class="logo-viva"><img class="logo" src="data:image/png;base64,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" alt="Ares" width="700" height="360"><span class="pontos atras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="pontos frente" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
   </header>
@@ -739,8 +850,8 @@ window.sentryOnLoad = function () {
       <b>Abas</b>, aqui embaixo — e o Olympus, no canto inferior esquerdo.</p>
     </div>
     <div class="hub-acoes">
-      <button class="hub-acao" type="button" id="hub-busca-abrir">Buscar no Ares</button>
-      <button class="hub-acao" type="button" id="hub-ajustes-ir">Ajustes e acessibilidade</button>
+      <button class="hub-acao" type="button" id="hub-busca-abrir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#i-busca"/></svg>Buscar no Ares</button>
+      <button class="hub-acao" type="button" id="hub-ajustes-ir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><use href="#i-ajustes"/></svg>Ajustes e acessibilidade</button>
     </div>
     <section class="hub-secao" id="hub-favoritos" aria-labelledby="hub-favoritos-titulo">
       <h3 id="hub-favoritos-titulo">Meus cards</h3>
@@ -814,11 +925,15 @@ window.sentryOnLoad = function () {
     <section class="card">
       <div class="label">Próximo feriado</div>
       <div class="big" id="feriado" style="font-size:24px">—</div>
+      <div class="numero-destaque" id="feriado-dias" data-previa="visivel" hidden></div>
       <div class="detail" id="feriado-detalhe">buscando…</div>
     </section>
     <section class="card">
       <div class="label">Lua hoje</div>
-      <div class="big" id="lua" style="font-size:24px">—</div>
+      <div class="lua-flex" data-previa="visivel">
+        <svg id="lua-desenho" width="52" height="52" style="flex:none" viewBox="0 0 62 62" aria-hidden="true"></svg>
+        <div class="big" id="lua" style="font-size:20px">—</div>
+      </div>
       <div class="detail" id="lua-detalhe"></div>
     </section>
   </div>
@@ -830,44 +945,20 @@ window.sentryOnLoad = function () {
   <div class="grid">
     <section class="card"><div class="label">Dólar</div><div class="big" id="usd">—</div><div class="detail">1 USD em reais</div></section>
     <section class="card"><div class="label">Euro</div><div class="big" id="eur">—</div><div class="detail">1 EUR em reais</div></section>
-    <section class="card"><div class="label">Libra</div><div class="big" id="gbp">—</div><div class="detail">1 GBP em reais</div></section>
-    <section class="card wide">
-      <div class="label">Dólar nos últimos 30 dias</div>
-      <svg class="grafico" id="grafico-dolar" viewBox="0 0 600 130" preserveAspectRatio="none" aria-label="Gráfico do dólar"></svg>
-      <div class="detail" id="grafico-detalhe">buscando histórico…</div>
-    </section>
-  </div>
+          </div>
   <h3 class="sub">Criptomoedas</h3>
   <div class="grid">
     <section class="card"><div class="label">Bitcoin</div><div class="big" id="btc" style="font-size:26px">—</div><div class="detail" id="btc-var">buscando…</div></section>
-    <section class="card"><div class="label">Ethereum</div><div class="big" id="eth" style="font-size:26px">—</div><div class="detail" id="eth-var">buscando…</div></section>
-    <section class="card">
-      <div class="label">Medo e Ganância · cripto</div>
-      <div class="big" id="medo">—</div>
-      <div class="medidor"><div class="medidor-preenchimento" id="medo-barra"></div></div>
-      <div class="detail" id="medo-detalhe">humor do mercado cripto · fonte: Alternative.me</div>
-    </section>
-    <section class="card wide">
+            <section class="card wide">
       <div class="label">Cripto ao vivo — segundo a segundo</div>
       <div id="cripto-vivo"><div class="detail">conectando ao fluxo ao vivo…</div></div>
     </section>
-    <section class="card wide">
-      <div class="label">Top 10 criptos</div>
-      <ul class="lista" id="top-criptos"><li class="detail">buscando ranking…</li></ul>
-      <div class="detail" id="dominancia"></div>
-    </section>
-  </div>
+      </div>
   <h3 class="sub">Brasil e índices</h3>
   <div class="grid">
     <section class="card"><div class="label">Selic</div><div class="big" id="selic">—</div><div class="detail" id="selic-detalhe">taxa básica de juros · Banco Central</div></section>
     <section class="card"><div class="label">IPCA</div><div class="big" id="ipca">—</div><div class="detail" id="ipca-detalhe">inflação oficial · Banco Central</div></section>
-    <section class="card"><div class="label">CDI</div><div class="big" id="cdi">—</div><div class="detail" id="cdi-detalhe">referência dos investimentos · Banco Central</div></section>
-  </div>
-  <h3 class="sub">Metais</h3>
-  <div class="grid">
-    <section class="card"><div class="label">Ouro</div><div class="big" id="ouro" style="font-size:26px">—</div><div class="detail">preço do grama em reais</div></section>
-    <section class="card"><div class="label">Prata</div><div class="big" id="prata" style="font-size:26px">—</div><div class="detail">preço do grama em reais</div></section>
-  </div>
+      </div>
   <h3 class="sub">Ferramentas</h3>
   <div class="grid">
     <section class="card wide">
@@ -885,17 +976,7 @@ window.sentryOnLoad = function () {
       </div>
       <div class="big" id="conv-resultado" style="font-size:26px">—</div>
     </section>
-    <section class="card wide">
-      <div class="label">Simulador de juros compostos</div>
-      <div class="campos">
-        <label>Guardar por mês (R$)<input id="sim-mensal" type="number" inputmode="decimal" value="500" min="0"></label>
-        <label>Rendimento ao ano (%)<input id="sim-taxa" type="number" inputmode="decimal" value="13.75" min="0" step="0.1"></label>
-        <label>Por quantos anos<input id="sim-anos" type="number" inputmode="numeric" value="10" min="1" max="60"></label>
       </div>
-      <div class="big" id="sim-resultado" style="font-size:26px">—</div>
-      <div class="detail" id="sim-detalhe"></div>
-    </section>
-  </div>
   </section>
 
   <section class="categoria" data-categoria="brasil" role="tabpanel" id="painel-brasil" aria-labelledby="aba-brasil" hidden>
@@ -911,12 +992,7 @@ window.sentryOnLoad = function () {
       <div class="label">Futebol de hoje</div>
       <ul class="lista" id="futebol"><li class="detail">buscando jogos…</li></ul>
     </section>
-    <section class="card">
-      <div class="label">Fórmula 1</div>
-      <div class="big" id="f1-proxima" style="font-size:22px">—</div>
-      <div class="detail" id="f1-detalhe">buscando a próxima corrida…</div>
-    </section>
-  </div>
+      </div>
   <h3 class="sub">Saúde e serviços</h3>
   <div class="grid">
     <section class="card">
@@ -948,24 +1024,29 @@ window.sentryOnLoad = function () {
   <div class="grid">
     <section class="card wide">
       <div class="label">Clima onde você está</div>
-      <div class="big" id="clima">—</div>
+      <div class="clima-topo" data-previa="visivel">
+        <span class="clima-icone" id="clima-icone" aria-hidden="true"></span>
+        <div class="big" id="clima">—</div>
+      </div>
       <div class="detail" id="clima-detalhe">Toque no botão e permita a localização uma vez. Ela fica só no seu aparelho.</div>
       <button id="btn-clima" type="button">Ver meu clima</button>
       <div class="dias" id="previsao"></div>
     </section>
     <section class="card">
       <div class="label">Sol hoje</div>
-      <div class="big" id="sol" style="font-size:24px">—</div>
+      <div class="big" id="sol" style="font-size:21px;white-space:nowrap">—</div>
       <div class="detail" id="sol-detalhe">Aparece junto com o clima.</div>
     </section>
     <section class="card">
       <div class="label">Índice UV</div>
       <div class="big" id="uv" style="font-size:24px">—</div>
+      <div class="medidor" aria-hidden="true"><div class="medidor-preenchimento" id="uv-barra"></div></div>
       <div class="detail" id="uv-detalhe">Aparece junto com o clima.</div>
     </section>
     <section class="card">
       <div class="label">Qualidade do ar</div>
-      <div class="big" id="ar" style="font-size:24px">—</div>
+      <div class="big" id="ar" style="font-size:22px">—</div>
+      <div class="medidor" aria-hidden="true"><div class="medidor-preenchimento" id="ar-barra"></div></div>
       <div class="detail" id="ar-detalhe">Aparece junto com o clima.</div>
     </section>
   </div>
@@ -984,11 +1065,7 @@ window.sentryOnLoad = function () {
   </div>
   <h3 class="sub">Natureza e planeta</h3>
   <div class="grid">
-    <section class="card wide">
-      <div class="label">Bichos e plantas perto de você</div>
-      <ul class="lista com-capa" id="especies"><li class="detail">Aparece junto com o clima — espécies observadas recentemente na sua região.</li></ul>
-    </section>
-    <section class="card">
+        <section class="card">
       <div class="label">CO₂ do planeta</div>
       <div class="big" id="co2" style="font-size:26px">—</div>
       <div class="detail" id="co2-detalhe">concentração na atmosfera · NOAA</div>
@@ -1057,21 +1134,10 @@ window.sentryOnLoad = function () {
       <div class="label">Planetas visíveis esta noite</div>
       <ul class="lista" id="planetas"><li class="detail">Aparece junto com o clima — calculado para a sua localização.</li></ul>
     </section>
-    <section class="card">
-      <div class="label">Tempestade solar</div>
-      <div class="big" id="kp" style="font-size:24px">—</div>
-      <div class="medidor"><div class="medidor-preenchimento" id="kp-barra"></div></div>
-      <div class="detail" id="kp-detalhe">índice Kp de atividade geomagnética · NOAA</div>
-    </section>
-  </div>
+      </div>
   <h3 class="sub">Calendário do céu</h3>
   <div class="grid">
-    <section class="card">
-      <div class="label">Próxima chuva de meteoros</div>
-      <div class="big" id="meteoros" style="font-size:22px">—</div>
-      <div class="detail" id="meteoros-detalhe"></div>
-    </section>
-    <section class="card">
+        <section class="card">
       <div class="label">Próximos eclipses</div>
       <div class="detail" id="eclipses" style="margin-top:10px">calculando…</div>
     </section>
@@ -1117,13 +1183,7 @@ window.sentryOnLoad = function () {
       <div class="label">Neste dia na história</div>
       <ul class="lista" id="historia"><li class="detail">buscando fatos de hoje…</li></ul>
     </section>
-    <section class="card wide">
-      <div class="label">Obra de arte do dia</div>
-      <div class="detail" id="obra-titulo">buscando a obra de hoje…</div>
-      <img class="foto" id="obra-foto" alt="Obra de arte do dia" style="display:none">
-      <div class="detail" id="obra-detalhe"></div>
-    </section>
-  </div>
+      </div>
   <h3 class="sub">Tela e música</h3>
   <div class="grid">
     <section class="card wide">
@@ -1142,11 +1202,7 @@ window.sentryOnLoad = function () {
   </div>
   <h3 class="sub">Leitura</h3>
   <div class="grid">
-    <section class="card wide">
-      <div class="label">Tecnologia · Hacker News</div>
-      <ul class="lista" id="hackernews"><li class="detail">buscando destaques…</li></ul>
-    </section>
-  </div>
+      </div>
   </section>
 
   <section class="categoria" data-categoria="curiosidades" role="tabpanel" id="painel-curiosidades" aria-labelledby="aba-curiosidades" hidden>
@@ -1212,12 +1268,7 @@ window.sentryOnLoad = function () {
   </div>
   <h3 class="sub">Aplicativo</h3>
   <div class="grid">
-    <section class="card wide">
-      <div class="label">Instalar o Ares como app</div>
-      <div class="detail" id="instalar-detalhe">Coloque o Ares na tela inicial do celular: abre em tela cheia, com ícone próprio, e funciona até offline com os últimos dados salvos.</div>
-      <button id="btn-instalar" type="button" style="display:none">Instalar o Ares</button>
-    </section>
-  </div>
+      </div>
   </section>
 
   <footer id="rodape">Cotações buscadas ao vivo toda vez que você abre o painel.</footer>
@@ -1284,7 +1335,7 @@ function aplicarLocalizacao(categoria) {
   const { latitude, longitude } = posicaoAtual;
   if (categoria === "ceu") {
     carregarUvChuva(latitude, longitude);
-    carregarEspecies(latitude, longitude);
+    
   } else if (categoria === "espaco") {
     carregarBiblioteca("astronomy.browser.min.js")
       .then(() => carregarPlanetas(latitude, longitude));
@@ -1477,14 +1528,29 @@ registrar("agora", function lua() {
   const referencia = Date.UTC(2000, 0, 6, 18, 14) / 864e5; // lua nova conhecida
   const idade = ((Date.now() / 864e5 - referencia) % sinodico + sinodico) % sinodico;
   const fases = [
-    [1.85, "🌑 Lua nova"], [5.54, "🌒 Lua crescente"], [9.23, "🌓 Quarto crescente"],
-    [12.92, "🌔 Gibosa crescente"], [16.61, "🌕 Lua cheia"], [20.30, "🌖 Gibosa minguante"],
-    [23.99, "🌗 Quarto minguante"], [27.68, "🌘 Lua minguante"], [29.54, "🌑 Lua nova"]
+    [1.85, "Lua nova"], [5.54, "Lua crescente"], [9.23, "Quarto crescente"],
+    [12.92, "Gibosa crescente"], [16.61, "Lua cheia"], [20.30, "Gibosa minguante"],
+    [23.99, "Quarto minguante"], [27.68, "Lua minguante"], [29.54, "Lua nova"]
   ];
   const fase = fases.find(f => idade < f[0])[1];
   const iluminacao = Math.round((1 - Math.cos(2 * Math.PI * idade / sinodico)) / 2 * 100);
   const diasCheia = Math.round((14.77 - idade + sinodico) % sinodico);
   $("lua").textContent = fase;
+  /* fase desenhada: disco claro + sombra eliptica conforme a idade
+     (hemisferio sul: crescente ilumina a esquerda) */
+  const fracao = idade / sinodico, r = 26, cx = 31;
+  const rx = Math.abs(Math.cos(2 * Math.PI * fracao)) * r;
+  const crescente = fracao < 0.5;
+  const sombraLado = crescente ? 1 : -1;
+  const elipseCheia = (crescente && fracao > 0.25) || (!crescente && fracao < 0.75);
+  $("lua-desenho").innerHTML =
+    '<circle cx="31" cy="31" r="' + r + '" fill="rgba(255,255,255,.14)"/>' +
+    '<path d="M31 ' + (31 - r) + ' A' + r + ' ' + r + ' 0 0 ' +
+      (crescente ? 0 : 1) + ' 31 ' + (31 + r) + ' Z" fill="#f4f4f4"/>' +
+    '<ellipse cx="31" cy="31" rx="' + rx.toFixed(1) + '" ry="' + r +
+      '" fill="' + (elipseCheia ? "#f4f4f4" : "rgba(20,20,20,.92)") + '"/>' +
+    '<circle cx="31" cy="31" r="' + r + '" fill="none" ' +
+      'stroke="rgba(255,255,255,.35)"/>';
   $("lua-detalhe").textContent = iluminacao + "% iluminada · próxima lua cheia em " +
     (diasCheia === 0 ? "hoje" : diasCheia + (diasCheia === 1 ? " dia" : " dias"));
 });
@@ -1503,9 +1569,13 @@ registrar("agora", async () => {
     const alvo = new Date(proximo.d); alvo.setHours(0, 0, 0, 0);
     const dias = Math.round((alvo - hoje) / 864e5);
     $("feriado").textContent = proximo.name;
+    const destaque = $("feriado-dias");
+    destaque.hidden = false;
+    destaque.innerHTML = dias === 0 ? "<b>Hoje</b>"
+      : dias === 1 ? "<b>Amanhã</b>"
+      : "<b>" + dias + "</b> dias restantes";
     $("feriado-detalhe").textContent =
-      proximo.d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }) +
-      " · " + (dias === 0 ? "é hoje!" : dias === 1 ? "é amanhã!" : "faltam " + dias + " dias");
+      proximo.d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
   } catch (e) { $("feriado-detalhe").textContent = "Não consegui buscar os feriados agora."; }
 });
 
@@ -1514,7 +1584,6 @@ function mostrarCotacoes(c) {
   taxas.USD = c.usd; taxas.EUR = c.eur; taxas.GBP = c.gbp;
   $("usd").textContent = brl(c.usd);
   $("eur").textContent = brl(c.eur);
-  $("gbp").textContent = brl(c.gbp);
   converter();
 }
 function converter() {
@@ -1559,31 +1628,10 @@ registrar("dinheiro", async () => {
   } catch (e) { /* mantém os dados do robô */ }
 });
 
-registrar("dinheiro", async () => {
-  try {
-    const fim = new Date(), inicio = new Date(Date.now() - 30 * 864e5);
-    const fmt = d => d.toISOString().slice(0, 10);
-    const d = await (await fetch("https://api.frankfurter.dev/v1/" + fmt(inicio) + ".." + fmt(fim) +
-      "?base=USD&symbols=BRL")).json();
-    const pontos = Object.entries(d.rates).sort().map(([data, r]) => ({ data, v: r.BRL }));
-    const valores = pontos.map(p => p.v);
-    const min = Math.min(...valores), max = Math.max(...valores);
-    const xy = pontos.map((p, i) =>
-      (i / (pontos.length - 1) * 600).toFixed(1) + "," +
-      (118 - (p.v - min) / (max - min || 1) * 106).toFixed(1)).join(" ");
-    $("grafico-dolar").innerHTML =
-      '<polyline points="' + xy + '" fill="none" stroke="#e11d2e" stroke-width="3" stroke-linejoin="round"/>';
-    const variacao = (valores[valores.length - 1] / valores[0] - 1) * 100;
-    $("grafico-detalhe").innerHTML = "De " + brl(valores[0]) + " para " + brl(valores[valores.length - 1]) +
-      ' · <span class="' + (variacao >= 0 ? "up" : "down") + '">' +
-      (variacao >= 0 ? "▲ " : "▼ ") + Math.abs(variacao).toFixed(2).replace(".", ",") + "%</span> no período";
-  } catch (e) { $("grafico-detalhe").textContent = "Não consegui buscar o histórico agora."; }
-});
-
 /* ---------- cripto ---------- */
 registrar("dinheiro", async () => {
   try {
-    const d = await (await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum" +
+    const d = await (await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin" +
       "&vs_currencies=brl&include_24hr_change=true")).json();
     const mostrar = (id, varId, moeda) => {
       $(id).textContent = brl(moeda.brl);
@@ -1592,10 +1640,8 @@ registrar("dinheiro", async () => {
         (v >= 0 ? "▲ " : "▼ ") + Math.abs(v).toFixed(2).replace(".", ",") + "%</span> nas últimas 24h";
     };
     mostrar("btc", "btc-var", d.bitcoin);
-    mostrar("eth", "eth-var", d.ethereum);
   } catch (e) {
     $("btc-var").textContent = "cotação indisponível agora";
-    $("eth-var").textContent = "cotação indisponível agora";
   }
 });
 
@@ -1621,18 +1667,33 @@ async function carregarClima(latitude, longitude) {
       const d = await (await fetch(url)).json();
       const a = d.current;
       $("clima").textContent = Math.round(a.temperature_2m) + "°C";
+      const iconeClima = a.weather_code >= 95 ? "alerta"
+        : a.weather_code >= 51 ? "chuva"
+        : a.weather_code === 0 ? "sol" : "nuvem";
+      $("clima-icone").innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+        'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+        '<use href="#i-' + iconeClima + '"/></svg>';
       detalhe.textContent = (descricoesClima[a.weather_code] || "tempo variável") +
         " · umidade " + Math.round(a.relative_humidity_2m) + "% · vento " + Math.round(a.wind_speed_10m) + " km/h";
+      const minSemana = Math.min(...d.daily.temperature_2m_min);
+      const maxSemana = Math.max(...d.daily.temperature_2m_max);
+      const amplitude = Math.max(1, maxSemana - minSemana);
       $("previsao").innerHTML = d.daily.time.map((data, i) => {
         const dia = new Date(data + "T12:00:00");
         const nome = i === 0 ? "Hoje" : dia.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
+        const tmin = d.daily.temperature_2m_min[i], tmax = d.daily.temperature_2m_max[i];
+        const esquerda = ((tmin - minSemana) / amplitude * 100).toFixed(1);
+        const largura = Math.max(8, (tmax - tmin) / amplitude * 100).toFixed(1);
         return '<div class="dia"><div class="nome">' + nome + '</div><div class="temp">' +
-          Math.round(d.daily.temperature_2m_min[i]) + "° / " + Math.round(d.daily.temperature_2m_max[i]) +
-          '°</div><div class="cond">' + (descricoesClima[d.daily.weather_code[i]] || "") + "</div></div>";
+          Math.round(tmin) + "° / " + Math.round(tmax) +
+          '°</div><div class="faixa-temp" aria-hidden="true"><i style="left:' +
+          esquerda + "%;width:" + largura + '%"></i></div>' +
+          '<div class="cond">' + (descricoesClima[d.daily.weather_code[i]] || "") + "</div></div>";
       }).join("");
       const nascer = new Date(d.daily.sunrise[0]), por = new Date(d.daily.sunset[0]);
       const horaFmt = x => x.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-      $("sol").textContent = "🌅 " + horaFmt(nascer) + " · 🌇 " + horaFmt(por);
+      $("sol").textContent = horaFmt(nascer) + " → " + horaFmt(por);
       const agora = new Date();
       if (agora < por) {
         const min = Math.round((por - agora) / 6e4);
@@ -1647,9 +1708,12 @@ async function carregarClima(latitude, longitude) {
       const ar = await (await fetch("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" +
         latitude + "&longitude=" + longitude + "&current=us_aqi,pm2_5")).json();
       const aqi = Math.round(ar.current.us_aqi);
-      const nivel = aqi <= 50 ? "bom 😌" : aqi <= 100 ? "moderado 🙂" : aqi <= 150 ? "ruim para sensíveis 😷" :
-        aqi <= 200 ? "ruim 😷" : "muito ruim 🚨";
+      const nivel = aqi <= 50 ? "bom" : aqi <= 100 ? "moderado" : aqi <= 150 ? "ruim para sensíveis" :
+        aqi <= 200 ? "ruim" : "muito ruim";
       $("ar").textContent = aqi + " · " + nivel;
+      const barraAr = $("ar-barra");
+      barraAr.style.width = Math.min(100, aqi / 3) + "%";
+      barraAr.classList.toggle("alerta", aqi > 100);
       $("ar-detalhe").textContent = "Índice de qualidade do ar (AQI) · partículas finas PM2.5: " +
         Math.round(ar.current.pm2_5) + " µg/m³";
     } catch (e) { $("ar-detalhe").textContent = "Não consegui medir o ar agora."; }
@@ -1802,107 +1866,22 @@ async function buscarJSON(url, ms = 12000) {
 }
 const falhou = (id, msg) => { const el = $(id); if (el) el.textContent = msg; };
 
-/* ---------- 7 · Selic, IPCA e CDI (Banco Central) ---------- */
+/* ---------- Selic e IPCA (Banco Central) ---------- */
 let selicAtual = null;
 registrar("dinheiro", async () => {
   const serie = n => buscarJSON(
     "https://api.bcb.gov.br/dados/serie/bcdata.sgs." + n + "/dados/ultimos/13?formato=json");
   try {
-    const [selic, ipca, cdi] = await Promise.all([serie(432), serie(433), serie(12)]);
+    const [selic, ipca] = await Promise.all([serie(432), serie(433)]);
     selicAtual = parseFloat(selic[selic.length - 1].valor);
     $("selic").textContent = pct(selicAtual) + " a.a.";
-    $("sim-taxa").value = selicAtual;
-    simular();
     const ultimos12 = ipca.slice(-12).reduce((acc, m) => acc * (1 + parseFloat(m.valor) / 100), 1);
     $("ipca").textContent = pct((ultimos12 - 1) * 100);
     $("ipca-detalhe").textContent = "inflação acumulada em 12 meses · último mês: " +
       pct(parseFloat(ipca[ipca.length - 1].valor)) + " · Banco Central";
-    const cdiDia = parseFloat(cdi[cdi.length - 1].valor);
-    $("cdi").textContent = pct((Math.pow(1 + cdiDia / 100, 252) - 1) * 100) + " a.a.";
-    $("cdi-detalhe").textContent = "anualizado a partir da taxa diária de " +
-      cdi[cdi.length - 1].data + " · Banco Central";
   } catch (e) {
-    ["selic", "ipca", "cdi"].forEach(id => { $(id).textContent = "—"; });
+    ["selic", "ipca"].forEach(id => { $(id).textContent = "—"; });
     falhou("selic-detalhe", "Banco Central indisponível agora.");
-  }
-});
-
-/* ---------- 10 · simulador de juros compostos ---------- */
-function simular() {
-  const mensal = parseFloat($("sim-mensal").value) || 0;
-  const taxaAno = (parseFloat($("sim-taxa").value) || 0) / 100;
-  const anos = Math.min(60, Math.max(1, parseFloat($("sim-anos").value) || 1));
-  const taxaMes = Math.pow(1 + taxaAno, 1 / 12) - 1;
-  const meses = Math.round(anos * 12);
-  const total = taxaMes > 0
-    ? mensal * ((Math.pow(1 + taxaMes, meses) - 1) / taxaMes) * (1 + taxaMes)
-    : mensal * meses;
-  const guardado = mensal * meses;
-  $("sim-resultado").textContent = brl(total);
-  $("sim-detalhe").textContent = "Você guardaria " + brl(guardado) +
-    " do bolso e os juros colocariam " + brl(total - guardado) +
-    " por cima, em " + anos + (anos === 1 ? " ano" : " anos") +
-    (selicAtual ? " (taxa pré-preenchida com a Selic atual)" : "") + ".";
-}
-registrar("dinheiro", () => {
-  ["sim-mensal", "sim-taxa", "sim-anos"].forEach(id => $(id).addEventListener("input", simular));
-  simular();
-});
-
-/* ---------- 8 · Medo e Ganância cripto ---------- */
-registrar("dinheiro", async () => {
-  try {
-    const d = await buscarJSON("https://api.alternative.me/fng/?limit=1");
-    const valor = parseInt(d.data[0].value, 10);
-    const rotulos = { "Extreme Fear": "medo extremo", "Fear": "medo",
-      "Neutral": "neutro", "Greed": "ganância", "Extreme Greed": "ganância extrema" };
-    $("medo").textContent = valor + " / 100";
-    $("medo-barra").style.width = valor + "%";
-    if (valor <= 25 || valor >= 75) $("medo-barra").classList.add("alerta");
-    $("medo-detalhe").textContent = "O mercado cripto está em " +
-      (rotulos[d.data[0].value_classification] || d.data[0].value_classification) +
-      " · fonte: Alternative.me";
-  } catch (e) { falhou("medo-detalhe", "Termômetro indisponível agora · fonte: Alternative.me"); }
-});
-
-/* ---------- 9 · ouro e prata em R$/grama ---------- */
-registrar("dinheiro", async () => {
-  try {
-    const [ouro, prata] = await Promise.all([
-      buscarJSON("https://api.gold-api.com/price/XAU"),
-      buscarJSON("https://api.gold-api.com/price/XAG")
-    ]);
-    const esperarDolar = () => new Promise(ok => {
-      const t = setInterval(() => { if (taxas.USD) { clearInterval(t); ok(); } }, 300);
-      setTimeout(() => { clearInterval(t); ok(); }, 6000);
-    });
-    await esperarDolar();
-    if (!taxas.USD) throw new Error("sem dólar");
-    const grama = precoOnca => precoOnca * taxas.USD / 31.1035;
-    $("ouro").textContent = brl(grama(ouro.price)) + "/g";
-    $("prata").textContent = brl(grama(prata.price)) + "/g";
-  } catch (e) { $("ouro").textContent = "—"; $("prata").textContent = "—"; }
-});
-
-/* ---------- 11 · top 10 criptos + dominância ---------- */
-registrar("dinheiro", async () => {
-  try {
-    const [lista, global] = await Promise.all([
-      buscarJSON("https://api.coingecko.com/api/v3/coins/markets?vs_currency=brl" +
-        "&order=market_cap_desc&per_page=10&page=1&price_change_percentage=24h"),
-      buscarJSON("https://api.coingecko.com/api/v3/global")
-    ]);
-    $("top-criptos").innerHTML = lista.map((m, i) => {
-      const v = m.price_change_percentage_24h || 0;
-      return "<li><strong>" + (i + 1) + ". " + esc(m.name) + "</strong> · " + brl(m.current_price) +
-        ' <span class="' + (v >= 0 ? "up" : "down") + '">' + (v >= 0 ? "▲ " : "▼ ") +
-        pct(Math.abs(v)) + '</span> <span class="fonte">24h</span></li>';
-    }).join("");
-    const dom = global.data.market_cap_percentage.btc;
-    $("dominancia").textContent = "O Bitcoin sozinho é " + pct(dom, 1) +
-      " de todo o mercado cripto. Fonte: CoinGecko.";
-  } catch (e) {
-    $("top-criptos").innerHTML = '<li class="detail">Ranking indisponível agora.</li>';
   }
 });
 
@@ -2098,30 +2077,6 @@ registrar("brasil", () => {
 });
 
 
-/* ---------- 2 · próxima chuva de meteoros ---------- */
-registrar("espaco", function meteoros() {
-  const chuvas = [
-    ["Quadrântidas", 1, 4, 110], ["Líridas", 4, 22, 18], ["Eta Aquáridas", 5, 6, 50],
-    ["Delta Aquáridas", 7, 30, 25], ["Perseidas", 8, 13, 100], ["Oriônidas", 10, 21, 20],
-    ["Leônidas", 11, 17, 15], ["Geminidas", 12, 14, 150], ["Úrsidas", 12, 22, 10]
-  ];
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  let melhor = null;
-  chuvas.forEach(([nome, mes, dia, zhr]) => {
-    [hoje.getFullYear(), hoje.getFullYear() + 1].forEach(ano => {
-      const data = new Date(ano, mes - 1, dia);
-      if (data >= hoje && (!melhor || data < melhor.data)) melhor = { nome, data, zhr };
-    });
-  });
-  const dias = Math.round((melhor.data - hoje) / 864e5);
-  $("meteoros").textContent = melhor.nome;
-  $("meteoros-detalhe").textContent = "Pico em " +
-    melhor.data.toLocaleDateString("pt-BR", { day: "numeric", month: "long" }) +
-    " · até " + melhor.zhr + " meteoros por hora · " +
-    (dias === 0 ? "é hoje!" : dias === 1 ? "é amanhã!" : "faltam " + dias + " dias") +
-    ". Melhor ver longe das luzes da cidade, depois da meia-noite.";
-});
-
 /* ---------- 6 · próximos eclipses ---------- */
 registrar("espaco", function eclipses() {
   const lista = [
@@ -2143,24 +2098,6 @@ registrar("espaco", function eclipses() {
       e.d.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" }) +
       " · faltam " + dias + " dias · " + e.vis;
   }).join("<br><br>");
-});
-
-/* ---------- 4 · tempestade solar (índice Kp, NOAA) ---------- */
-registrar("espaco", async () => {
-  try {
-    const d = await buscarJSON(
-      "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json");
-    const ultimo = d[d.length - 1];
-    const kp = parseFloat(ultimo.Kp);
-    const nivel = kp < 3 ? "calmo" : kp < 4 ? "instável" : kp < 5 ? "ativo" :
-      kp < 7 ? "tempestade geomagnética" : "tempestade forte";
-    $("kp").textContent = "Kp " + String(kp.toFixed(1)).replace(".", ",") + " · " + nivel;
-    $("kp-barra").style.width = Math.min(100, kp / 9 * 100) + "%";
-    if (kp >= 5) $("kp-barra").classList.add("alerta");
-    $("kp-detalhe").textContent = kp >= 5
-      ? "Tempestade em andamento: pode afetar GPS e rádio, e gerar aurora em latitudes altas. · NOAA"
-      : "Campo magnético da Terra tranquilo, sem tempestade. · NOAA";
-  } catch (e) { falhou("kp-detalhe", "NOAA indisponível agora."); }
 });
 
 /* ---------- 21 · neste dia na história ---------- */
@@ -2189,37 +2126,6 @@ registrar("cultura", async () => {
   }
 });
 
-/* ---------- 22 · obra de arte do dia (Met Museum) ---------- */
-registrar("cultura", async () => {
-  const temas = ["armor", "greek warrior", "sword", "helmet", "ancient greece", "battle"];
-  const tema = temas[diaDoAno % temas.length];
-  try {
-    const busca = await buscarJSON(
-      "https://collectionapi.metmuseum.org/public/collection/v1.1/search" +
-      "?hasImages=true&limit=40&offset=0&q=" + encodeURIComponent(tema), 20000);
-    const ids = busca.objectIDs || [];
-    if (!ids.length) throw new Error("sem obras");
-    let obra = null;
-    for (let tentativa = 0; tentativa < 5 && !obra; tentativa++) {
-      const id = ids[(diaDoAno * 7 + tentativa * 13) % ids.length];
-      try {
-        const o = await buscarJSON(
-          "https://collectionapi.metmuseum.org/public/collection/v1/objects/" + id, 15000);
-        if (o.primaryImageSmall || o.primaryImage) obra = o;
-      } catch (e) { /* tenta a próxima */ }
-    }
-    if (!obra) throw new Error("sem imagem");
-    $("obra-titulo").textContent = obra.title || "Obra sem título";
-    $("obra-foto").src = urlSegura(obra.primaryImageSmall || obra.primaryImage);
-    $("obra-foto").style.display = "block";
-    $("obra-detalhe").innerHTML = esc([obra.artistDisplayName, obra.objectDate,
-      obra.culture, obra.medium].filter(Boolean).join(" · ")) +
-      '<br><span class="fonte">Acervo do Met Museum, imagem em domínio público. ' +
-      '<a href="' + esc(urlSegura(obra.objectURL || "https://www.metmuseum.org")) +
-      '" target="_blank" rel="noopener" style="color:#a8a8a8">Ver no museu</a></span>';
-  } catch (e) { falhou("obra-titulo", "A obra de hoje não carregou — tente mais tarde."); }
-});
-
 /* ---------- 24 · séries estreando hoje (TVMaze) ---------- */
 registrar("cultura", async () => {
   try {
@@ -2242,25 +2148,6 @@ registrar("cultura", async () => {
     }).join("");
   } catch (e) {
     $("series").innerHTML = '<li class="detail">Não consegui buscar as estreias de hoje.</li>';
-  }
-});
-
-/* ---------- 26 · Hacker News ---------- */
-registrar("cultura", async () => {
-  try {
-    const ids = (await buscarJSON("https://hacker-news.firebaseio.com/v0/topstories.json"))
-      .slice(0, 5);
-    const itens = await Promise.all(ids.map(id =>
-      buscarJSON("https://hacker-news.firebaseio.com/v0/item/" + id + ".json", 10000)
-        .catch(() => null)));
-    const validos = itens.filter(Boolean);
-    if (!validos.length) throw new Error("vazio");
-    $("hackernews").innerHTML = validos.map(i =>
-      '<li><a href="' + esc(urlSegura(i.url || "https://news.ycombinator.com/item?id=" + parseInt(i.id, 10))) +
-      '" target="_blank" rel="noopener">' + esc(i.title) + '</a> <span class="fonte">· ' +
-      parseInt(i.score, 10) + " pontos · " + (parseInt(i.descendants, 10) || 0) + " comentários</span></li>").join("");
-  } catch (e) {
-    $("hackernews").innerHTML = '<li class="detail">Não consegui buscar os destaques agora.</li>';
   }
 });
 
@@ -2297,7 +2184,8 @@ registrar("utilidades", function contagemPessoal() {
       const dias = Math.round((new Date(alvo).setHours(0, 0, 0, 0) - hoje) / 864e5);
       const texto = dias > 0 ? "faltam " + dias + (dias === 1 ? " dia" : " dias")
         : dias === 0 ? "é hoje!" : "foi há " + Math.abs(dias) + (dias === -1 ? " dia" : " dias");
-      return "<li><strong>" + esc(c.nome) + "</strong> · " + texto +
+      return '<li><span class="linha-dado"><strong>' + esc(c.nome) +
+        '</strong><span class="dias-pill">' + texto + "</span></span>" +
         ' <span class="fonte">· ' +
         alvo.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" }) +
         '</span><button type="button" class="apagar" data-apagar="' + i +
@@ -2355,32 +2243,6 @@ $("btn-copiar-senha").addEventListener("click", async () => {
 });
 });
 
-/* ---------- 30 · instalar como app (PWA) ---------- */
-let conviteInstalar = null;
-window.addEventListener("beforeinstallprompt", evento => {
-  evento.preventDefault();
-  conviteInstalar = evento;
-  $("btn-instalar").style.display = "inline-block";
-});
-$("btn-instalar").addEventListener("click", async () => {
-  if (!conviteInstalar) return;
-  conviteInstalar.prompt();
-  const escolha = await conviteInstalar.userChoice;
-  if (escolha.outcome === "accepted") {
-    $("instalar-detalhe").textContent = "Instalado! Procure o ícone do Ares na sua tela inicial.";
-    $("btn-instalar").style.display = "none";
-  }
-  conviteInstalar = null;
-});
-if (window.matchMedia("(display-mode: standalone)").matches) {
-  $("instalar-detalhe").textContent = "Você já está usando o Ares instalado como app. ⛧";
-}
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () =>
-    navigator.serviceWorker.register("sw.js").catch(() => { /* offline é bônus */ }));
-}
-
-
 /* ---------- cards que usam a localização (junto do clima) ---------- */
 function direcaoCardeal(azimute) {
   const dirs = ["norte", "nordeste", "leste", "sudeste", "sul", "sudoeste", "oeste", "noroeste"];
@@ -2421,9 +2283,12 @@ async function carregarUvChuva(lat, lon) {
       "&longitude=" + lon + "&current=uv_index" +
       "&hourly=precipitation_probability,uv_index&forecast_days=2&timezone=auto");
     const uv = d.current.uv_index;
-    const nivelUv = uv < 3 ? "baixo 😌" : uv < 6 ? "moderado 🙂" : uv < 8 ? "alto 🧴" :
-      uv < 11 ? "muito alto 🧴🧢" : "extremo 🚨";
+    const nivelUv = uv < 3 ? "baixo" : uv < 6 ? "moderado" : uv < 8 ? "alto" :
+      uv < 11 ? "muito alto" : "extremo";
     $("uv").textContent = String(Math.round(uv * 10) / 10).replace(".", ",") + " · " + nivelUv;
+    const barraUv = $("uv-barra");
+    barraUv.style.width = Math.min(100, uv / 11 * 100) + "%";
+    barraUv.classList.toggle("alerta", uv >= 6);
     const picoUv = Math.max(...d.hourly.uv_index.slice(0, 24));
     $("uv-detalhe").textContent = "Pico de hoje: " +
       String(Math.round(picoUv * 10) / 10).replace(".", ",") +
@@ -2436,12 +2301,21 @@ async function carregarUvChuva(lat, lon) {
     const chances = d.hourly.precipitation_probability.slice(inicio, inicio + 12)
       .map(v => v == null ? 0 : v);
     const largura = 600 / 12;
-    $("grafico-chuva").innerHTML = chances.map((c, i) => {
-      const altura = Math.max(2, c / 100 * 104);
-      return '<rect x="' + (i * largura + 6) + '" y="' + (118 - altura) + '" width="' +
-        (largura - 12) + '" height="' + altura + '" rx="4" fill="' +
-        (c >= 60 ? "#e11d2e" : "rgba(255,255,255,.55)") + '"/>';
-    }).join("");
+    $("grafico-chuva").innerHTML =
+      '<line x1="0" y1="104" x2="600" y2="104" stroke="rgba(128,128,128,.4)"/>' +
+      chances.map((c, i) => {
+        const altura = Math.max(2, c / 100 * 88);
+        const hora = new Date(horas[i]).getHours();
+        return '<rect x="' + (i * largura + 7) + '" y="' + (104 - altura) + '" width="' +
+          (largura - 14) + '" height="' + altura + '" rx="4" fill="' +
+          (c >= 60 ? "#e11d2e" : "rgba(150,150,150,.75)") + '"/>' +
+          (c >= 10 ? '<text x="' + (i * largura + largura / 2) + '" y="' +
+            (98 - altura) + '" text-anchor="middle" font-size="13" ' +
+            'fill="currentColor">' + c + '%</text>' : "") +
+          '<text x="' + (i * largura + largura / 2) + '" y="124" ' +
+            'text-anchor="middle" font-size="12.5" fill="rgba(150,150,150,.95)">' +
+            hora + "h</text>";
+      }).join("");
     const pior = Math.max(...chances);
     const horaPior = new Date(horas[chances.indexOf(pior)]);
     $("chuva-detalhe").textContent = pior < 20
@@ -2452,27 +2326,6 @@ async function carregarUvChuva(lat, lon) {
   } catch (e) {
     falhou("uv-detalhe", "Não consegui medir o UV agora.");
     falhou("chuva-detalhe", "Não consegui buscar a previsão de chuva agora.");
-  }
-}
-
-/* 19 · espécies perto de você (iNaturalist) */
-async function carregarEspecies(lat, lon) {
-  try {
-    const d = await buscarJSON("https://api.inaturalist.org/v1/observations?lat=" + lat +
-      "&lng=" + lon + "&radius=15&per_page=6&order_by=observed_on&order=desc&photos=true", 15000);
-    const lista = (d.results || []).filter(o => o.taxon && o.photos && o.photos[0]);
-    if (!lista.length) throw new Error("sem observações");
-    $("especies").innerHTML = lista.map(o => {
-      const nome = o.taxon.preferred_common_name || o.taxon.name;
-      return '<li><img src="' + esc(urlSegura(o.photos[0].url)) + '" alt="">' +
-        '<span class="texto-item"><a href="' + esc(urlSegura(o.uri)) +
-        '" target="_blank" rel="noopener">' + esc(nome) + "</a>" +
-        ' <span class="fonte">· ' + esc(o.taxon.name) + " · visto em " +
-        esc(o.observed_on || "") + "</span></span></li>";
-    }).join("");
-  } catch (e) {
-    $("especies").innerHTML =
-      '<li class="detail">Não consegui buscar espécies da sua região agora.</li>';
   }
 }
 
@@ -2650,6 +2503,43 @@ registrar("espaco", async () => {
 const NOMES_ABAS = { agora: "Agora", dinheiro: "Dinheiro", brasil: "Brasil",
   ceu: "Céu e clima", espaco: "Espaço", cultura: "Cultura", curiosidades: "Curiosidades ao vivo",
   utilidades: "Utilidades", hub: "Hub", olympus: "Olympus" };
+/* icone de cada card: traco fino, branco, vermelho so no detalhe.
+   O desenho mora uma vez so no sprite de simbolos do HTML. */
+const ICONES_CARD = [
+  [/^hora$/, "relogio"], [/feriado|dias uteis/, "calendario"],
+  [/lua/, "lua"], [/palavra/, "livro"], [/aniversario/, "bolo"],
+  [/dolar|euro/, "moeda"], [/bitcoin/, "bitcoin"],
+  [/cripto ao vivo/, "pulso"], [/selic|ipca/, "porcento"],
+  [/conversor rapido/, "setas"], [/bolsas/, "barras"],
+  [/acoes/, "grafico"], [/combustiveis/, "bomba"],
+  [/mega-sena/, "bolinhas"], [/futebol/, "futebol"],
+  [/dengue/, "escudo"], [/cep/, "pin"], [/manchetes/, "jornal"],
+  [/cnpj/, "predio"], [/clima/, "nuvem"], [/sol hoje/, "sol"],
+  [/uv/, "sol"], [/qualidade do ar/, "vento"], [/chuva nas/, "chuva"],
+  [/radar/, "radar"], [/alertas/, "alerta"], [/espaco em 3d/, "planeta"],
+  [/planetas/, "planeta"], [/eclipses/, "eclipse"],
+  [/estacao espacial/, "satelite"], [/asteroides/, "asteroide"],
+  [/lancamentos/, "foguete"], [/terra vista/, "globo"],
+  [/foto do espaco/, "camera"], [/historia/, "historia"],
+  [/animes|series/, "tv"], [/musicas/, "musica"], [/jogos/, "controle"],
+  [/receita/, "talheres"], [/avioes/, "aviao"], [/terremotos/, "atividade"],
+  [/frase/, "aspas"], [/populacao/, "pessoas"],
+  [/relogio mundial/, "globo"], [/contagem/, "ampulheta"],
+  [/qr code/, "qr"], [/senha/, "cadeado"], [/unidades/, "regua"],
+  [/desconto/, "porcento"], [/tradutor/, "globo"]
+];
+const ICONES_ABA = { agora: "relogio", dinheiro: "moeda", brasil: "pin",
+  ceu: "nuvem", espaco: "planeta", cultura: "livro",
+  curiosidades: "atividade", utilidades: "ajustes" };
+function iconeHTML(titulo, aba) {
+  const t = normalizarTexto(titulo);
+  const achado = ICONES_CARD.find(([re]) => re.test(t));
+  const id = achado ? achado[1] : (ICONES_ABA[aba] || "ajustes");
+  return '<span class="card-icone" aria-hidden="true">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+    '<use href="#i-' + id + '"/></svg></span>';
+}
 const normalizarTexto = s => String(s ?? "").normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 function lerLocal(chave, padrao) {
@@ -2742,7 +2632,8 @@ function renderizarFavoritos() {
   lista.innerHTML = favoritos.map((f, i) =>
     '<div class="fav-item">' +
     '<button type="button" class="fav-ir" data-acao="ir" data-idx="' + i + '">' +
-      esc(f.titulo) + "<small>" + esc(NOMES_ABAS[f.aba] || f.aba) + "</small></button>" +
+      iconeHTML(f.titulo, f.aba) + "<span>" + esc(f.titulo) +
+      "<small>" + esc(NOMES_ABAS[f.aba] || f.aba) + "</small></span></button>" +
     '<button type="button" class="fav-mini" data-acao="subir" data-idx="' + i +
       '" aria-label="Subir ' + esc(f.titulo) + '"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
     '<button type="button" class="fav-mini" data-acao="descer" data-idx="' + i +
@@ -2819,6 +2710,8 @@ function processarCard(card) {
     alternar.type = "button"; alternar.className = "card-alternar";
     topo.appendChild(alternar);
   }
+  if (!topo.querySelector(".card-icone"))
+    topo.insertAdjacentHTML("afterbegin", iconeHTML(titulo, aba));
   const estrela = topo.querySelector(".card-estrela");
   estrela.dataset.titulo = titulo; estrela.dataset.aba = aba;
   /* candidatos: filhos do card ou do corpo único dele */
@@ -3102,8 +2995,9 @@ function renderizarBusca() {
       (achados.length > 40 ? " — mostrando os 40 primeiros" : "");
   caixa.innerHTML = achados.slice(0, 40).map(({ e }) =>
     '<button type="button" class="busca-item" data-titulo="' + esc(e.titulo) +
-    '" data-aba="' + esc(e.aba) + '">' + esc(e.titulo) +
-    "<small>" + esc(NOMES_ABAS[e.aba] || e.aba) + "</small></button>").join("");
+    '" data-aba="' + esc(e.aba) + '">' + iconeHTML(e.titulo, e.aba) +
+    "<span>" + esc(e.titulo) +
+    "<small>" + esc(NOMES_ABAS[e.aba] || e.aba) + "</small></span></button>").join("");
 }
 async function abrirBusca() {
   quemAbriuBusca = document.activeElement;

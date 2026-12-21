@@ -147,14 +147,27 @@
           return;
         }
         var data = itens.map(function (i) { return i.data; }).filter(Boolean).sort().pop();
+        var maiorVar = Math.max.apply(null, itens.map(function (i) {
+          return Math.abs(i.variacao || 0);
+        }).concat([0.5]));
         cardBolsas.innerHTML = '<div class="label">' + esc(rotulo) + "</div>" +
           '<ul class="lista">' + itens.map(function (i) {
-            return "<li><strong>" + esc(i.nome) + "</strong>" +
+            var v = i.variacao;
+            var largura = v === null ? 0 : Math.abs(v) / maiorVar * 50;
+            var barra = v === null ? "" :
+              '<div class="barra-dado" aria-hidden="true"><span class="meio"></span>' +
+              '<i class="' + (v < 0 ? "neg" : "") + '" style="' +
+              (v < 0 ? "right:50%" : "left:50%") + ";width:" +
+              largura.toFixed(1) + '%"></i></div>';
+            return '<li><span class="linha-dado"><strong>' + esc(i.nome) +
+              "</strong>" +
               (i.simbolo && i.simbolo !== i.nome ?
                 ' <span class="fonte">' + esc(i.simbolo) + "</span>" : "") +
-              " — " + esc(pontos(i.valor)) + " pontos" +
-              (i.variacao === null ? "" : " · " + variacao(i.variacao) + " no dia") +
-              "</li>";
+              '<span class="valor">' + esc(pontos(i.valor)) + " pts</span>" +
+              (v === null ? "" :
+                '<span class="variacao ' + (v < 0 ? "desce" : "sobe") + '">' +
+                variacao(v) + "</span>") +
+              "</span>" + barra + "</li>";
           }).join("") + "</ul>" +
           '<div class="detail">Fechamento' + (data ? " de " + esc(data) : "") +
           " · coleta do robô diário do Ares.</div>";
@@ -510,10 +523,13 @@
             "ele coletar a média nacional da ANP, ela aparece aqui.");
           return;
         }
+        var maiorPreco = Math.max(gasolina || 0, etanol || 0, diesel || 0, 0.01);
         function linha(nome, valor) {
           return valor === null ? "" :
-            "<li><strong>" + esc(nome) + "</strong> — " + esc(brl(valor)) +
-            " por litro</li>";
+            '<li><span class="linha-dado"><strong>' + esc(nome) + "</strong>" +
+            '<span class="valor">' + esc(brl(valor)) + "/litro</span></span>" +
+            '<div class="barra-dado" aria-hidden="true"><i style="left:0;width:' +
+            (valor / maiorPreco * 100).toFixed(1) + '%"></i></div></li>';
         }
         var relacao = gasolina !== null && etanol !== null
           ? " O etanol está a " + pct(etanol / gasolina * 100, 0) +

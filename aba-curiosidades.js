@@ -185,7 +185,7 @@
         corpo.innerHTML =
           '<div class="big" id="ex-populacao-numero" ' +
           'style="font-size:clamp(26px,6vw,38px)">—</div>' +
-          '<div class="detail" id="ex-populacao-hoje"></div>' +
+          '<div class="numero-destaque" data-previa="visivel" id="ex-populacao-hoje"></div>' +
           '<div class="detail">Crescimento líquido estimado de ' +
           esc(crescimento.toLocaleString("pt-BR",
             { minimumFractionDigits: 2, maximumFractionDigits: 2 })) +
@@ -206,8 +206,8 @@
           meiaNoite.setHours(0, 0, 0, 0);
           var nascidosHoje = Math.floor(
             ((agora - meiaNoite.getTime()) / 1000) * nascimentos);
-          hojeEl.textContent = "≈ " + nascidosHoje.toLocaleString("pt-BR") +
-            " nascimentos estimados hoje (desde a meia-noite local).";
+          hojeEl.innerHTML = "<b>≈ " + nascidosHoje.toLocaleString("pt-BR") +
+            "</b> nascimentos estimados hoje";
         }
 
         function ligar() {
