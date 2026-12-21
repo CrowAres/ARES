@@ -1,5 +1,5 @@
 /* Ares — service worker: abre offline com os últimos dados salvos. */
-const CACHE = "ares-v1";
+const CACHE = "ares-v2";
 const ESSENCIAIS = ["./", "index.html", "dados.json", "manifest.webmanifest"];
 
 self.addEventListener("install", evento => {
