@@ -233,7 +233,8 @@ $("frase").textContent = frases[diaDoAno % frases.length];
       lista = await (await fetch("https://brasilapi.com.br/api/feriados/v1/" + (ano + 1))).json();
       proximo = { ...lista[0], d: new Date(lista[0].date + "T12:00:00") };
     }
-    const dias = Math.round((proximo.d - hoje) / 864e5);
+    const alvo = new Date(proximo.d); alvo.setHours(0, 0, 0, 0);
+    const dias = Math.round((alvo - hoje) / 864e5);
     $("feriado").textContent = proximo.name;
     $("feriado-detalhe").textContent =
       proximo.d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }) +
@@ -380,6 +381,7 @@ function mostrarNoticias(lista) {
     (n.fonte ? ' <span class="fonte">· ' + n.fonte + "</span>" : "") + "</li>").join("");
 }
 async function carregarNoticias() {
+  if (noticiasDoRobo) { mostrarNoticias(noticiasDoRobo); return; }
   try {
     const url = "https://api.gdeltproject.org/api/v2/doc/doc?query=" +
       encodeURIComponent("sourcecountry:BR sourcelang:por") +
@@ -428,16 +430,30 @@ iss(); setInterval(iss, 10000);
 
 /* ---------- foto da NASA ---------- */
 (async () => {
+  const mostrarFoto = (titulo, url, credito) => {
+    $("nasa-titulo").textContent = titulo;
+    $("nasa-foto").src = url;
+    $("nasa-foto").style.display = "block";
+    $("nasa-detalhe").textContent = credito;
+  };
   try {
     const d = await (await fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY")).json();
-    if (!d.url) throw new Error("sem foto");
-    $("nasa-titulo").textContent = d.title;
-    if (d.media_type === "image") {
-      $("nasa-foto").src = d.url;
-      $("nasa-foto").style.display = "block";
-    }
-    $("nasa-detalhe").textContent = (d.copyright ? "© " + d.copyright.replace(/\n/g, " ") + " · " : "") +
-      "Foto astronômica do dia, direto da NASA.";
+    if (!d.url || d.media_type !== "image") throw new Error("sem foto");
+    mostrarFoto(d.title, d.url,
+      (d.copyright ? "© " + d.copyright.replace(/\n/g, " ") + " · " : "") +
+      "Foto astronômica do dia, direto da NASA.");
+    return;
+  } catch (e) { /* cai para o acervo da NASA */ }
+  try {
+    const temas = ["nebula", "galaxy", "aurora earth", "full moon", "mars surface", "saturn rings", "supernova"];
+    const tema = temas[diaDoAno % temas.length];
+    const d = await (await fetch("https://images-api.nasa.gov/search?q=" +
+      encodeURIComponent(tema) + "&media_type=image&page_size=20")).json();
+    const itens = d.collection.items.filter(i => i.links && i.links[0] && i.data && i.data[0]);
+    if (!itens.length) throw new Error("acervo vazio");
+    const item = itens[diaDoAno % itens.length];
+    mostrarFoto(item.data[0].title, item.links[0].href,
+      "Do acervo de imagens da NASA — uma foto diferente a cada dia.");
   } catch (e) { $("nasa-titulo").textContent = "A foto de hoje não carregou — tente mais tarde."; }
 })();
 
