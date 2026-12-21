@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Ares</title>
@@ -236,6 +236,9 @@
   .sub::after { content: ""; flex: 1; height: 1px;
     background: linear-gradient(90deg, var(--borda), transparent); }
   .categoria .sub:first-of-type { margin-top: 4px; }
+  .mapa-vivo { height: 340px; margin-top: 14px; border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.14); background: #050505; }
+  @media (max-width: 560px) { .mapa-vivo { height: 300px; } }
   /* espaço 3D: card com três vistas (sistema solar, céu, lua) */
   #card-espaco3d { padding: 16px; }
   #card-espaco3d:fullscreen { background: #050505; overflow-y: auto; }
@@ -408,6 +411,10 @@
       <div class="detail" id="medo-detalhe">humor do mercado cripto · fonte: Alternative.me</div>
     </section>
     <section class="card wide">
+      <div class="label">Cripto ao vivo — segundo a segundo</div>
+      <div id="cripto-vivo"><div class="detail">conectando ao fluxo ao vivo…</div></div>
+    </section>
+    <section class="card wide">
       <div class="label">Top 10 criptos</div>
       <ul class="lista" id="top-criptos"><li class="detail">buscando ranking…</li></ul>
       <div class="detail" id="dominancia"></div>
@@ -532,6 +539,11 @@
       <svg class="grafico" id="grafico-chuva" viewBox="0 0 600 130" preserveAspectRatio="none" aria-label="Gráfico de chance de chuva"></svg>
       <div class="detail" id="chuva-detalhe">Aparece junto com o clima.</div>
     </section>
+    <section class="card wide">
+      <div class="label">Radar de chuva — a chuva está chegando?</div>
+      <div class="mapa-vivo" id="mapa-radar"></div>
+      <div class="detail">Mapa escuro com o radar animado das últimas horas. Weather data by RainViewer · OpenFreeMap © OpenMapTiles, dados do OpenStreetMap.</div>
+    </section>
   </div>
   <h3 class="sub">Natureza e planeta</h3>
   <div class="grid">
@@ -648,6 +660,10 @@
       <ul class="lista" id="foguetes"><li class="detail">buscando lançamentos…</li></ul>
     </section>
     <section class="card wide">
+      <div class="label">Terra vista de longe — foto mais recente do planeta inteiro</div>
+      <div id="terra-epic"><div class="detail">buscando a foto mais recente da Terra…</div></div>
+    </section>
+    <section class="card wide">
       <div class="label">Foto do espaço do dia — NASA</div>
       <div class="detail" id="nasa-titulo">buscando a foto de hoje…</div>
       <img class="foto" id="nasa-foto" alt="Foto astronômica do dia" style="display:none">
@@ -698,6 +714,16 @@
 
   <section class="categoria" data-categoria="curiosidades" role="tabpanel" id="painel-curiosidades" aria-labelledby="aba-curiosidades" hidden>
   <h2>Curiosidades ao vivo</h2>
+  <h3 class="sub">Mapa ao vivo</h3>
+  <div class="grid">
+    <section class="card wide">
+      <div class="label">Aviões sobre você — ao vivo</div>
+      <div class="mapa-vivo" id="mapa-avioes"></div>
+      <ul class="lista" id="avioes-lista"><li class="detail">procurando aviões perto de você…</li></ul>
+      <div class="detail">Usa sua localização salva (arredondada). Sem localização, o mapa abre no Brasil — toque em “Ver meu clima” na aba Céu e clima para centrar em você.</div>
+    </section>
+  </div>
+  <h3 class="sub">Mundo agora</h3>
   <div class="grid">
     <section class="card wide">
       <div class="label">Terremotos recentes no mundo</div>
@@ -829,10 +855,18 @@ function aplicarLocalizacao(categoria) {
   } else if (categoria === "brasil") {
     carregarDengue(latitude, longitude);
   }
+  if (window.AresMapa) window.AresMapa.atualizarLocalizacao(latitude, longitude);
 }
 let desenharRelogioMundial = null;
+function pausarVivos(exceto) {
+  if (exceto !== "dinheiro" && window.AresCriptoVivo) window.AresCriptoVivo.pausar();
+  if (exceto !== "ceu" && window.AresMapa) window.AresMapa.pausar("radar");
+  if (exceto !== "curiosidades" && window.AresMapa) window.AresMapa.pausar("avioes");
+  if (exceto !== "espaco" && window.AresEpic) window.AresEpic.pausar();
+}
 function abrirAba(categoria) {
   const primeiraVez = !categoriasAbertas.has(categoria);
+  pausarVivos(categoria);
   abaAtiva = categoria;
   document.querySelectorAll(".aba").forEach(botao => {
     const ativa = botao.dataset.categoria === categoria;
@@ -861,6 +895,13 @@ function abrirAba(categoria) {
     /* ISS retoma no próximo ciclo, sem refazer a busca ao voltar */
     agendarIss(10000);
     if (window.AresEspaco3D) window.AresEspaco3D.aoAbrirEspaco();
+    if (window.AresEpic) window.AresEpic.retomar();
+  } else if (categoria === "dinheiro") {
+    if (window.AresCriptoVivo) window.AresCriptoVivo.retomar();
+  } else if (categoria === "ceu") {
+    if (window.AresMapa) window.AresMapa.retomar("radar");
+  } else if (categoria === "curiosidades") {
+    if (window.AresMapa) window.AresMapa.retomar("avioes");
   }
 }
 document.querySelectorAll(".aba").forEach(botao => {
@@ -1956,7 +1997,7 @@ function dispararCardsLocalizacao(latitude, longitude) {
   posicaoAtual = { latitude, longitude };
   /* só as abas já abertas carregam agora; as outras usam a posição
      guardada quando forem abertas pela primeira vez */
-  ["ceu", "espaco", "brasil"].forEach(categoria => {
+  ["ceu", "espaco", "brasil", "curiosidades"].forEach(categoria => {
     if (categoriasAbertas.has(categoria)) aplicarLocalizacao(categoria);
   });
 }
@@ -2011,6 +2052,41 @@ registrar("espaco", async () => {
       getAbaAtiva: () => abaAtiva,
       pedirLocalizacao: pedirLocalizacaoAres
     });
+  }
+});
+
+/* ---------- conexões ao vivo (módulos preguiçosos) ----------
+   Mapa/radar/aviões, cripto ao vivo e Terra EPIC só baixam o código
+   ao abrir a aba de cada um; fora da aba, pausam (sem rede/bateria). */
+registrar("dinheiro", async () => {
+  if (await carregarBiblioteca("cripto-vivo.js") && window.AresCriptoVivo) {
+    window.AresCriptoVivo.iniciar({
+      recipiente: $("cripto-vivo"),
+      cambioUsdBrl: () => taxas.USD
+    });
+  } else {
+    $("cripto-vivo").innerHTML = '<div class="detail">Fluxo ao vivo indisponível agora — os cards acima seguem valendo.</div>';
+  }
+});
+registrar("ceu", async () => {
+  if (await carregarBiblioteca("mapa.js") && window.AresMapa) {
+    const p = posicaoAtual || {};
+    window.AresMapa.iniciarRadar($("mapa-radar"),
+      { lat: p.latitude, lon: p.longitude });
+  }
+});
+registrar("curiosidades", async () => {
+  if (await carregarBiblioteca("mapa.js") && window.AresMapa) {
+    const p = posicaoAtual || {};
+    window.AresMapa.iniciarAvioes($("mapa-avioes"),
+      { lat: p.latitude, lon: p.longitude, listaEl: $("avioes-lista") });
+  }
+});
+registrar("espaco", async () => {
+  if (await carregarBiblioteca("epic.js") && window.AresEpic) {
+    window.AresEpic.iniciar({ recipiente: $("terra-epic") });
+  } else {
+    $("terra-epic").innerHTML = '<div class="detail">Foto da Terra indisponível agora.</div>';
   }
 });
 

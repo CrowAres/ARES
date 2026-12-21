@@ -1,12 +1,13 @@
 /* Ares — service worker: abre offline com os últimos dados salvos.
    Segurança: só guarda respostas OK; nada de terceiros em
    "cache primeiro" eterno (fontes são rede primeiro). */
-const CACHE = "ares-v4";
+const CACHE = "ares-v5";
 const ESSENCIAIS = ["./", "index.html", "dados.json", "manifest.webmanifest",
   "astronomy.browser.min.js", "qrcode.min.js"];
-/* three.min.js, estrelas.js e espaco3d.js NÃO são essenciais: só são
-   baixados ao abrir a aba Espaço (carregamento preguiçoso) e aí o
-   guardarSeOk abaixo os guarda para uso offline nas próximas vezes. */
+/* three.min.js, estrelas.js, espaco3d.js, mapa.js, maplibre-gl.js/.css,
+   cripto-vivo.js e epic.js NÃO são essenciais: só são baixados ao abrir
+   a aba de cada um (carregamento preguiçoso) e aí o guardarSeOk abaixo
+   os guarda para uso offline nas próximas vezes. */
 
 self.addEventListener("install", evento => {
   evento.waitUntil(
