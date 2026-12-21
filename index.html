@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://js.sentry-cdn.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org https://ares-relay.crowares.workers.dev https://api.dicionario-aberto.net https://api.mymemory.translated.net https://parallelum.com.br https://olinda.bcb.gov.br https://dadosabertos.camara.leg.br https://legis.senado.leg.br https://servicodados.ibge.gov.br https://marine-api.open-meteo.com https://flood-api.open-meteo.com https://archive-api.open-meteo.com https://api.spaceflightnewsapi.net https://gutendex.com https://archive.org https://openlibrary.org https://www.freetogame.com https://pokeapi.co https://lichess.org https://api.scryfall.com https://www.themealdb.com https://opentdb.com https://uselessfacts.jsph.pl https://gateway.umami.is https://o4512640332201984.ingest.us.sentry.io wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://js.sentry-cdn.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https: blob:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org https://ares-relay.crowares.workers.dev https://api.dicionario-aberto.net https://api.mymemory.translated.net https://parallelum.com.br https://olinda.bcb.gov.br https://dadosabertos.camara.leg.br https://legis.senado.leg.br https://servicodados.ibge.gov.br https://marine-api.open-meteo.com https://flood-api.open-meteo.com https://archive-api.open-meteo.com https://api.spaceflightnewsapi.net https://gutendex.com https://archive.org https://openlibrary.org https://www.freetogame.com https://pokeapi.co https://lichess.org https://api.scryfall.com https://www.themealdb.com https://opentdb.com https://uselessfacts.jsph.pl https://geocoding-api.open-meteo.com https://paleobiodb.org https://api.chess.com https://pt.wiktionary.org https://musicbrainz.org https://itunes.apple.com https://v2.jokeapi.dev https://world.openfoodfacts.org https://www.thecocktaildb.com https://www.gdacs.org https://api.gbif.org https://terrabrasilis.dpi.inpe.br https://its.mobilidade.rio https://ares-push.crowares.workers.dev https://gateway.umami.is https://o4512640332201984.ingest.us.sentry.io wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Sentry: só monitoramento de erro. O loader é preguiçoso (o SDK
      completo só baixa se um erro acontecer) e assíncrono, para não travar
@@ -260,7 +260,7 @@ window.sentryOnLoad = function () {
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-  /* ===== hub: aba principal Olympus + gaveta com todas as abas =====
+  /* ===== Hub (tela grande) + gaveta com todas as abas (Olympus é uma delas) =====
      A barra horizontal saiu; a navegação vive numa barra inferior fixa
      (polegar) e numa gaveta que sobe com a grade de abas. */
   html.modo-app body { padding-bottom: 118px; }
@@ -406,23 +406,21 @@ window.sentryOnLoad = function () {
     background: linear-gradient(180deg, rgba(225,29,46,.10), rgba(255,255,255,.03)); }
   .aba[aria-selected="true"] svg { color: var(--vermelho); }
   .aba:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
-  .aba-principal { grid-column: 1 / -1; min-height: 0; padding: 15px 8px;
-    flex-direction: row; gap: 12px; font-size: 14px; letter-spacing: .12em; }
-  .aba-principal .simbolo { color: var(--vermelho); font-size: 22px; line-height: 1; }
+  .aba .simbolo { color: var(--vermelho); font-size: 24px; line-height: 1; }
   @media (max-width: 380px) {
     .abas { gap: 8px; }
     .aba { font-size: 10.5px; padding: 13px 4px 11px; min-height: 84px; }
   }
 
-  /* aba principal Olympus: espaço reservado, honesto */
-  .olympus-hero { text-align: center; padding: 26px 10px 8px; }
+  /* hero do Hub (tela grande) e da aba Olympus */
+  .hero { text-align: center; padding: 26px 10px 8px; }
   .olympus-simbolo { color: var(--vermelho); font-size: 44px; line-height: 1; }
-  .olympus-nome { font-family: var(--fonte); font-weight: 900;
+  .hero-nome { font-family: var(--fonte); font-weight: 900;
     font-size: clamp(34px, 9vw, 54px); letter-spacing: .14em; padding-left: .14em;
     margin-top: 12px; color: var(--branco); }
-  .olympus-frase { color: var(--suave); font-size: 15px; line-height: 1.6;
+  .hero-frase { color: var(--suave); font-size: 15px; line-height: 1.6;
     max-width: 430px; margin: 14px auto 0; }
-  .olympus-frase em { font-style: italic; color: #d8d8d8; }
+  .hero-frase em { font-style: italic; color: #d8d8d8; }
   /* porta da área admin: aqui só existe a porta. Conversa, conexões,
      memórias e configurações vivem fora do Ares público, atrás do login
      do administrador no Worker privado — nada pessoal neste código,
@@ -452,6 +450,166 @@ window.sentryOnLoad = function () {
     outline-offset: 3px; }
   .admin-entrar svg { width: 15px; height: 15px; flex: none; }
   .admin-nota { color: var(--apagado); font-size: 12.5px; }
+
+
+  /* ===== lote 1: previa/expansao, busca, favoritos, ajustes, temas =====
+     Previa: cada card mostra titulo + dado principal/resumo; o resto
+     (.so-expandido) so aparece expandido. Vermelho continua cereja. */
+  html.modo-app { --escala: 1; }
+  body { font-size: calc(16px * var(--escala, 1)); }
+  .detail { font-size: calc(14px * var(--escala, 1)); }
+  .big { font-size: calc(33px * var(--escala, 1)); }
+  .label { font-size: calc(12px * var(--escala, 1)); }
+  h2 { font-size: calc(16px * var(--escala, 1)); }
+  .sub { font-size: calc(12px * var(--escala, 1)); }
+  button { font-size: calc(14px * var(--escala, 1)); }
+  input, select { font-size: max(16px, calc(16px * var(--escala, 1))); }
+  @media (max-width: 560px) { .big { font-size: calc(29px * var(--escala, 1)); } }
+  html.sem-movimento { scroll-behavior: auto; }
+  html.sem-movimento *, html.sem-movimento *::before,
+  html.sem-movimento *::after { animation: none !important; transition: none !important; }
+  html.alvos-grandes button, html.alvos-grandes input,
+  html.alvos-grandes select { min-height: 52px; }
+  html.alvos-grandes .hub-botao { min-height: 52px; }
+  html.alvos-grandes .aba { min-height: 106px; }
+  html.alvos-grandes .card-estrela, html.alvos-grandes .card-alternar {
+    min-width: 48px; min-height: 48px; }
+
+  .hub-barra { grid-template-columns: 1fr auto auto 1fr; }
+  #hub-busca { justify-self: end; padding: 10px 12px; color: var(--branco);
+    border-color: rgba(255,255,255,.22); }
+  #hub-busca svg { width: 16px; height: 16px; flex: none; }
+
+  .card-topo { display: flex; align-items: flex-start; gap: 8px; }
+  .card-topo .label { flex: 1; min-width: 0; padding-top: 5px; }
+  .card-estrela, .card-alternar { margin: 0; flex: none; background: transparent;
+    box-shadow: none; border: 1px solid var(--borda); color: var(--suave);
+    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700;
+    letter-spacing: .04em; }
+  .card-estrela { font-size: 15px; line-height: 1.2; padding: 4px 10px; }
+  .card-estrela:hover, .card-alternar:hover { color: var(--branco);
+    filter: none; box-shadow: none; border-color: rgba(225,29,46,.6); }
+  .card-estrela.marcada { color: var(--vermelho);
+    border-color: rgba(225,29,46,.65); }
+  .card-estrela:focus-visible, .card-alternar:focus-visible {
+    outline: 2px solid var(--vermelho); outline-offset: 2px; }
+  .card-alternar span { display: inline-block; transition: transform .2s ease; }
+  .card.expandido .card-alternar span { transform: rotate(180deg); }
+  .card.recolhivel:not(.expandido) { cursor: pointer; }
+  .card:not(.expandido) .so-expandido { display: none !important; }
+  .card.expandido .completo[hidden], .card.expandido [data-completo][hidden] { display: block; }
+  .card:not(.expandido) .previa-resumo { display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card:not(.expandido) ul.lista.previa-lista { max-height: 54px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+    mask-image: linear-gradient(180deg, #000 55%, transparent); }
+  .card.destacado { outline: 2px solid var(--vermelho); outline-offset: 2px; }
+
+  .hub-acoes { display: flex; gap: 10px; justify-content: center;
+    flex-wrap: wrap; margin-top: 24px; }
+  .hub-acao { margin: 0; background: transparent; box-shadow: none;
+    border: 1px solid rgba(255,255,255,.28); color: var(--texto);
+    padding: 12px 20px; }
+  .hub-acao:hover { filter: none; box-shadow: none;
+    border-color: var(--vermelho); color: var(--branco); }
+  .hub-secao { max-width: 560px; margin: 26px auto 0; text-align: left;
+    border: 1px solid var(--borda); border-radius: 18px; padding: 22px;
+    background: linear-gradient(160deg, rgba(255,255,255,.05),
+                rgba(255,255,255,.015) 55%, rgba(0,0,0,.25)); }
+  .hub-secao h3 { font-family: var(--fonte); font-weight: 700; font-size: 14px;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--branco);
+    display: flex; align-items: center; gap: 10px; }
+  .hub-secao h3::before { content: ""; width: 6px; height: 6px; flex: none;
+    background: var(--vermelho); transform: rotate(45deg); }
+  .hub-secao-nota { color: var(--suave); font-size: 13.5px; line-height: 1.6;
+    margin-top: 10px; }
+  .fav-lista { display: grid; gap: 8px; margin-top: 12px; }
+  .fav-item { display: flex; gap: 6px; align-items: stretch; }
+  .fav-ir, .busca-item { margin: 0; text-align: left; background: transparent;
+    box-shadow: none; border: 1px solid var(--borda); color: var(--texto);
+    border-radius: 12px; padding: 10px 14px; font-weight: 600;
+    letter-spacing: 0; }
+  .fav-ir { flex: 1; min-width: 0; }
+  .fav-ir small, .busca-item small { display: block; color: var(--suave);
+    font-weight: 500; font-size: 12px; margin-top: 2px; }
+  .fav-ir:hover, .busca-item:hover, .busca-item:focus-visible {
+    filter: none; box-shadow: none; border-color: rgba(225,29,46,.65);
+    outline: none; }
+  .fav-mini, .tema-opcao { margin: 0; padding: 8px 11px;
+    background: transparent; box-shadow: none; border: 1px solid var(--borda);
+    color: var(--suave); border-radius: 12px; }
+  .fav-mini:hover, .tema-opcao:hover { filter: none; box-shadow: none;
+    color: var(--branco); border-color: rgba(225,29,46,.6); }
+  .fav-mini:disabled { opacity: .35; cursor: default; }
+  .ajuste-linha { display: flex; align-items: center; gap: 14px;
+    margin-top: 16px; color: var(--texto); font-size: 14.5px; }
+  .ajuste-linha > span, .ajuste-linha > label:first-child { flex: 1; }
+  .ajuste-linha input[type="range"] { flex: 1.4; padding: 0; border: 0;
+    background: transparent; accent-color: var(--vermelho); }
+  .ajuste-linha input[type="checkbox"] { width: 24px; height: 24px; flex: none;
+    accent-color: var(--vermelho); }
+  .ajuste-linha output { min-width: 44px; text-align: right; color: var(--suave);
+    font-variant-numeric: tabular-nums; }
+  .tema-opcoes { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .tema-opcao { padding: 8px 13px; font-size: 13px; border-radius: 999px; }
+  .tema-opcao[aria-pressed="true"] { color: var(--branco);
+    border-color: rgba(225,29,46,.7); }
+
+  .busca-fundo { position: fixed; inset: 0; z-index: 120;
+    background: rgba(0,0,0,.72); }
+  .busca-fundo[hidden], .busca-caixa[hidden] { display: none; }
+  .busca-caixa { position: fixed; z-index: 121; left: 50%; top: 7dvh;
+    transform: translateX(-50%); width: min(560px, calc(100% - 24px));
+    max-height: 82dvh; display: flex; flex-direction: column;
+    background: var(--superficie, #101010); border: 1px solid var(--borda);
+    border-radius: 20px; padding: 16px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.65); }
+  .busca-topo { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .busca-topo h2 { margin: 0; font-size: 14px; }
+  .busca-conta { color: var(--apagado); font-size: 12.5px; margin-top: 10px; }
+  .busca-resultados { overflow-y: auto; display: grid; gap: 6px;
+    margin-top: 8px; padding-bottom: 4px; }
+  .busca-item { width: 100%; }
+
+  /* temas (so modo-app; a tela de baixar nao muda). A identidade
+     preto/branco/vermelho-cereja continua: o vermelho nao vira fundo. */
+  html.modo-app[data-tema="claro"] { color-scheme: light;
+    --texto: #171717; --suave: #555555; --apagado: #7a7a7a; --branco: #111111;
+    --borda: rgba(0,0,0,.15); --superficie: #ffffff; --fundo: #f4f4f2;
+    --cartao: linear-gradient(160deg, #ffffff, #f7f7f5); }
+  html.modo-app[data-tema="sepia"] { color-scheme: light;
+    --texto: #3b2f23; --suave: #6f5d49; --apagado: #8a7963; --branco: #2e2419;
+    --borda: rgba(90,70,40,.28); --superficie: #fbf4e2; --fundo: #f3e9d2;
+    --cartao: linear-gradient(160deg, #fbf4e2, #f6ecd6); }
+  html.modo-app[data-tema="contraste"] { color-scheme: dark;
+    --texto: #ffffff; --suave: #ececec; --apagado: #d6d6d6; --branco: #ffffff;
+    --vermelho: #ff2b3a; --borda: rgba(255,255,255,.6);
+    --superficie: #000000; --fundo: #000000; --cartao: #000000; }
+  html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
+    [data-tema="contraste"]) body { background: var(--fundo); }
+  html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
+    [data-tema="contraste"]) :is(.card, .hub-secao, .admin-porta) {
+    background: var(--cartao); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+  html.modo-app[data-tema="contraste"] .card { border-width: 2px; }
+  html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
+    [data-tema="contraste"]) .detail { color: var(--texto); }
+  html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
+    [data-tema="contraste"]) :is(input, select) {
+    background: var(--superficie); border-color: var(--borda); }
+  html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
+    [data-tema="contraste"]) :is(.hub-barra, .hub-gaveta) {
+    background: var(--superficie); }
+  html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
+    [data-tema="contraste"]) .aba { background: transparent; }
+  html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
+    [data-tema="contraste"]) .hub-acao { border-color: var(--borda); }
+  html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
+    [data-tema="contraste"]) .dia {
+    background: transparent; border-color: var(--borda); }
+  html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
+    [data-tema="contraste"]) :is(.hero-frase em, .admin-porta p b) {
+    color: var(--texto); }
 
   /* porta de entrada: no navegador só baixar; conteúdo só no app instalado */
   html.modo-site .wrap { display: none; }
@@ -499,6 +657,20 @@ window.sentryOnLoad = function () {
             window.navigator.standalone === true ||
             document.referrer.indexOf("android-app://") === 0;
   document.documentElement.className += app ? " modo-app" : " modo-site";
+  /* ajustes salvos (tema/fonte/movimento/alvos) valem so no modo-app;
+     a tela de baixar nunca muda. Aplicados aqui para nao piscar. */
+  if (app) {
+    try {
+      var aj = JSON.parse(localStorage.getItem("ares-ajustes") || "{}");
+      var raiz = document.documentElement;
+      if (["escuro", "claro", "contraste", "sepia"].indexOf(aj.tema) >= 0)
+        raiz.dataset.tema = aj.tema;
+      if (aj.fonte >= 90 && aj.fonte <= 130)
+        raiz.style.setProperty("--escala", aj.fonte / 100);
+      if (aj.movimento) raiz.classList.add("sem-movimento");
+      if (aj.alvos) raiz.classList.add("alvos-grandes");
+    } catch (e) { /* sem armazenamento, padrao */ }
+  }
 })();
 </script>
 </head>
@@ -522,8 +694,9 @@ window.sentryOnLoad = function () {
 
   <!-- hub: barra inferior fixa + gaveta com todas as abas -->
   <div class="hub-barra">
-    <button class="hub-botao ativo" type="button" id="hub-inicio" aria-label="Voltar à aba principal Olympus"><span class="simbolo" aria-hidden="true">⛧</span>Olympus</button>
-    <div class="hub-atual" id="hub-atual" aria-live="polite">Olympus</div>
+    <button class="hub-botao" type="button" id="hub-inicio" aria-label="Abrir a aba Olympus"><span class="simbolo" aria-hidden="true">⛧</span>Olympus</button>
+    <div class="hub-atual" id="hub-atual" aria-live="polite">Hub</div>
+    <button class="hub-botao" type="button" id="hub-busca" aria-label="Buscar no Ares"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
     <button class="hub-botao" type="button" id="hub-abrir" aria-expanded="false" aria-controls="hub-gaveta" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Abas</button>
   </div>
   <div class="hub-fundo" id="hub-fundo" hidden></div>
@@ -534,7 +707,8 @@ window.sentryOnLoad = function () {
       <button class="hub-fechar" type="button" id="hub-fechar">Fechar</button>
     </div>
     <nav class="abas" role="tablist" aria-label="Categorias do Ares">
-      <button class="aba aba-principal" type="button" role="tab" id="aba-olympus" data-categoria="olympus" data-nome="Olympus" aria-controls="painel-olympus" aria-selected="true" tabindex="0"><span class="simbolo" aria-hidden="true">⛧</span>Olympus</button>
+      <button class="aba" type="button" role="tab" id="aba-hub" data-categoria="hub" data-nome="Hub" aria-controls="painel-hub" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg><span>Hub</span></button>
+      <button class="aba" type="button" role="tab" id="aba-olympus" data-categoria="olympus" data-nome="Olympus" aria-controls="painel-olympus" aria-selected="false" tabindex="-1"><span class="simbolo" aria-hidden="true">⛧</span><span>Olympus</span></button>
       <button class="aba" type="button" role="tab" id="aba-agora" data-categoria="agora" data-nome="Agora" aria-controls="painel-agora" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Agora</span></button>
       <button class="aba" type="button" role="tab" id="aba-dinheiro" data-categoria="dinheiro" data-nome="Dinheiro" aria-controls="painel-dinheiro" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.5v11M15 8.6c-.6-.8-1.7-1.2-3-1.2-1.9 0-3.2 1-3.2 2.4 0 3.2 6.4 1.7 6.4 4.3 0 1.4-1.4 2.4-3.2 2.4-1.3 0-2.5-.5-3.1-1.3"/></svg><span>Dinheiro</span></button>
       <button class="aba" type="button" role="tab" id="aba-brasil" data-categoria="brasil" data-nome="Brasil" aria-controls="painel-brasil" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 20.5 12 12 20.5 3.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><span>Brasil</span></button>
@@ -547,25 +721,82 @@ window.sentryOnLoad = function () {
     </nav>
   </div>
 
-  <section class="categoria" data-categoria="olympus" role="tabpanel" id="painel-olympus" aria-labelledby="aba-olympus">
-    <div class="olympus-hero">
-      <div class="olympus-simbolo" aria-hidden="true">⛧</div>
-      <div class="olympus-nome">OLYMPUS</div>
-      <p class="olympus-frase"><em>O hub do Ares.</em><br>
-      As abas do painel ficam no botão <b>Abas</b>, aqui embaixo.</p>
+  <div class="busca-fundo" id="busca-fundo" hidden></div>
+  <div class="busca-caixa" id="busca-caixa" role="dialog" aria-modal="true" aria-labelledby="busca-titulo" hidden>
+    <div class="busca-topo">
+      <h2 id="busca-titulo">Buscar no Ares</h2>
+      <button class="hub-fechar" type="button" id="busca-fechar">Fechar</button>
     </div>
-    <!-- porta da área privada: só o link. O conteúdo (conversa, conexões,
-         memórias, configurações) não mora no Ares público — fica atrás
+    <input id="busca-entrada" type="search" placeholder="Ex.: dólar, chuva, QR, lua…" aria-label="Buscar card" autocomplete="off">
+    <p class="busca-conta" id="busca-conta" aria-live="polite"></p>
+    <div class="busca-resultados" id="busca-resultados"></div>
+  </div>
+
+  <section class="categoria" data-categoria="hub" role="tabpanel" id="painel-hub" aria-labelledby="aba-hub">
+    <div class="hero">
+      <div class="hero-nome">HUB</div>
+      <p class="hero-frase"><em>O centro do Ares.</em><br>
+      Busca, seus cards e ajustes moram aqui. As abas ficam no botão
+      <b>Abas</b>, aqui embaixo — e o Olympus, no canto inferior esquerdo.</p>
+    </div>
+    <div class="hub-acoes">
+      <button class="hub-acao" type="button" id="hub-busca-abrir">Buscar no Ares</button>
+      <button class="hub-acao" type="button" id="hub-ajustes-ir">Ajustes e acessibilidade</button>
+    </div>
+    <section class="hub-secao" id="hub-favoritos" aria-labelledby="hub-favoritos-titulo">
+      <h3 id="hub-favoritos-titulo">Meus cards</h3>
+      <p class="hub-secao-nota" id="fav-vazio">Toque na estrela ☆ de qualquer card para fixá-lo aqui, na ordem que você quiser.</p>
+      <div class="fav-lista" id="fav-lista"></div>
+    </section>
+    <section class="hub-secao" id="hub-ajustes" aria-labelledby="hub-ajustes-titulo">
+      <h3 id="hub-ajustes-titulo">Ajustes</h3>
+      <div class="ajuste-linha"><span id="ajuste-tema-rotulo">Tema</span>
+        <div class="tema-opcoes" role="group" aria-labelledby="ajuste-tema-rotulo">
+          <button type="button" class="tema-opcao" data-tema-opcao="escuro" aria-pressed="true">Escuro</button>
+          <button type="button" class="tema-opcao" data-tema-opcao="claro" aria-pressed="false">Claro</button>
+          <button type="button" class="tema-opcao" data-tema-opcao="contraste" aria-pressed="false">Alto contraste</button>
+          <button type="button" class="tema-opcao" data-tema-opcao="sepia" aria-pressed="false">Sépia</button>
+        </div>
+      </div>
+      <div class="ajuste-linha">
+        <label for="ajuste-fonte">Tamanho da fonte</label>
+        <input id="ajuste-fonte" type="range" min="90" max="130" step="5" value="100">
+        <output id="ajuste-fonte-valor" for="ajuste-fonte">100%</output>
+      </div>
+      <div class="ajuste-linha">
+        <label for="ajuste-movimento">Reduzir movimento</label>
+        <input id="ajuste-movimento" type="checkbox">
+      </div>
+      <div class="ajuste-linha">
+        <label for="ajuste-alvos">Alvos maiores (botões)</label>
+        <input id="ajuste-alvos" type="checkbox">
+      </div>
+      <p class="hub-secao-nota">Fica salvo neste aparelho. A tela de baixar não muda.</p>
+    </section>
+  </section>
+
+  <section class="categoria" data-categoria="olympus" role="tabpanel" id="painel-olympus" aria-labelledby="aba-olympus" hidden>
+  <h2>Olympus</h2>
+    <div class="hero">
+      <div class="olympus-simbolo" aria-hidden="true">⛧</div>
+      <div class="hero-nome">OLYMPUS</div>
+      <p class="hero-frase"><em>A aba do Olympus.</em><br>
+      Conversa, conexões, memórias e configurações vivem na área do
+      administrador, atrás do login — nada disso fica no Ares público.
+      Aqui mora só a porta.</p>
+    </div>
+    <!-- porta da área privada: só o link. O conteúdo (cofre,
+         confidencial, conexões) não mora no Ares público — fica atrás
          do login do administrador, no endereço abaixo.
          target="_blank" de propósito: no app instalado, sair na mesma
          janela trocaria o Ares pela área admin sem volta fácil; numa aba
          nova do navegador, o Ares continua aberto atrás. -->
-    <section class="admin-porta" id="hub-admin" aria-labelledby="hub-admin-titulo">
-      <h3 id="hub-admin-titulo">Área do Olympus</h3>
-      <p><b>Acesso do administrador.</b> A conversa, as conexões, as
-      memórias e as configurações do Olympus vivem numa área privada,
-      fora do Ares público — a entrada é só com o login do
-      administrador, e nada pessoal é mostrado aqui.</p>
+    <section class="admin-porta" id="olympus-admin" aria-labelledby="olympus-admin-titulo">
+      <h3 id="olympus-admin-titulo">Área do administrador</h3>
+      <p><b>Acesso do administrador.</b> O cofre de senhas e as
+      informações confidenciais vivem numa área privada, fora do Ares
+      público — a entrada é só com o login do administrador, e nada
+      pessoal é mostrado aqui.</p>
       <a class="admin-entrar" href="https://olympus-admin.crowares.workers.dev/"
          target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Entrar na área do administrador</a>
       <p class="admin-nota">Abre fora do aplicativo, numa aba do
@@ -1023,7 +1254,7 @@ const taxas = { BRL: 1, USD: null, EUR: null, GBP: null };
    inicializadores com registrar(); eles só rodam na primeira
    abertura da aba. Trocar de aba e voltar não refaz nenhuma busca.
    ================================================================ */
-let abaAtiva = "olympus";
+let abaAtiva = "hub";
 const categoriasAbertas = new Set();
 const inicializadores = {};
 function registrar(categoria, fn) {
@@ -1094,7 +1325,15 @@ function abrirAba(categoria) {
   const indicador = document.getElementById("hub-atual");
   if (indicador && botaoAtual) indicador.textContent = botaoAtual.dataset.nome || categoria;
   const inicio = document.getElementById("hub-inicio");
-  if (inicio) inicio.classList.toggle("ativo", categoria === "olympus");
+  if (inicio) {
+    const noOlympus = categoria === "olympus";
+    inicio.classList.toggle("ativo", noOlympus);
+    /* já na aba Olympus, o mesmo botão volta ao Hub (alternância) */
+    inicio.setAttribute("aria-label",
+      noOlympus ? "Voltar ao Hub" : "Abrir a aba Olympus");
+    if (noOlympus) inicio.setAttribute("aria-current", "page");
+    else inicio.removeAttribute("aria-current");
+  }
   if (primeiraVez) {
     categoriasAbertas.add(categoria);
     (inicializadores[categoria] || []).forEach(fn => {
@@ -1161,7 +1400,7 @@ if (hubFundo) hubFundo.addEventListener("click", () => fecharHub());
 const hubInicio = document.getElementById("hub-inicio");
 if (hubInicio) hubInicio.addEventListener("click", () => {
   fecharHub(false);
-  abrirAba("olympus");
+  abrirAba(abaAtiva === "olympus" ? "hub" : "olympus");
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 document.addEventListener("keydown", evento => {
@@ -2389,17 +2628,583 @@ registrar("espaco", async () => {
 });
 
 
+/* ================================================================
+   LOTE 1 — fundação: prévia/expansão, favoritos, busca, ajustes,
+   atalhos e módulos extra. CONTRATO PARA MÓDULOS NOVOS:
+   1) Card = .card com filho .label (título) em ctx.secao. Só isso
+      entra no sistema: observador injeta estrela + botão Ver/Abrir
+      e recolhe em prévia. Visível na prévia: .label, todo .big
+      (dado principal, nunca atrás do clique), .dezenas, .medidor,
+      .selo/.badge, 1º .detail (resumo, 2 linhas) e ul.lista
+      (cortada no 1º item). O resto só expandido. Forçar com
+      data-previa="visivel|oculto" num filho; no card:
+      "aberto" (nasce expandido), "nao" (fora do sistema, sem
+      estrela), data-resumo="texto" (resumo sem .big/.detail).
+      Card sem nada a esconder não ganha botão.
+   2) Rede/conteúdo pesado SÓ ao expandir:
+      AresPrevia.registrar(cardEl, { aoExpandir(card){...},
+        umaVez: true, aoRecolher(card){} })  // umaVez/aoRecolher opcionais
+      Sem umaVez, aoExpandir roda em toda expansão; se o card já
+      estiver expandido ao registrar, roda na hora. Também
+      AresPrevia.expandir|recolher|alternar(cardElOuTitulo, aba).
+      Busca/favorito expandem ao navegar. No ctx: ctx.previa.
+   3) Busca: AresCatalogo.registrar([{ titulo: "texto exato do
+      .label", aba: ctx.categoria, sinonimos: "palavras prováveis" }])
+      (ctx.catalogo). Sem registrar, só aparece após abrir a aba.
+   4) Extra: extra-loteN-<aba>.js expõe AresExtraLoteN<Aba> =
+      { iniciar(ctx) }, ctx = ctxAba(aba) + { categoria }. Baixa só
+      ao abrir a aba, após o principal, em sequência; ausente/erro
+      não quebra a aba.
+   ================================================================ */
+const NOMES_ABAS = { agora: "Agora", dinheiro: "Dinheiro", brasil: "Brasil",
+  ceu: "Céu e clima", espaco: "Espaço", cultura: "Cultura",
+  biblioteca: "Biblioteca", curiosidades: "Curiosidades ao vivo",
+  utilidades: "Utilidades", hub: "Hub", olympus: "Olympus" };
+const normalizarTexto = s => String(s ?? "").normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+function lerLocal(chave, padrao) {
+  try {
+    const v = JSON.parse(localStorage.getItem(chave) || "null");
+    return v === null || v === undefined ? padrao : v;
+  } catch (e) { return padrao; }
+}
+function gravarLocal(chave, valor) {
+  try { localStorage.setItem(chave, JSON.stringify(valor)); } catch (e) {}
+}
+
+/* ---------- ajustes: tema, fonte, movimento, alvos ---------- */
+let ajustes = Object.assign({
+  tema: "escuro", fonte: 100, alvos: false,
+  movimento: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+}, lerLocal("ares-ajustes", {}));
+if (!["escuro", "claro", "contraste", "sepia"].includes(ajustes.tema))
+  ajustes.tema = "escuro";
+ajustes.fonte = Math.min(130, Math.max(90, Number(ajustes.fonte) || 100));
+function movimentoReduzido() {
+  return !!ajustes.movimento ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function aplicarAjustes() {
+  const raiz = document.documentElement;
+  raiz.dataset.tema = ajustes.tema;
+  raiz.style.setProperty("--escala", ajustes.fonte / 100);
+  raiz.classList.toggle("sem-movimento", !!ajustes.movimento);
+  raiz.classList.toggle("alvos-grandes", !!ajustes.alvos);
+  document.querySelectorAll("[data-tema-opcao]").forEach(b =>
+    b.setAttribute("aria-pressed",
+      String(b.dataset.temaOpcao === ajustes.tema)));
+  const fonte = $("ajuste-fonte");
+  if (fonte && Number(fonte.value) !== ajustes.fonte) fonte.value = ajustes.fonte;
+  const valor = $("ajuste-fonte-valor");
+  if (valor) valor.textContent = ajustes.fonte + "%";
+  const mov = $("ajuste-movimento");
+  if (mov) mov.checked = !!ajustes.movimento;
+  const alv = $("ajuste-alvos");
+  if (alv) alv.checked = !!ajustes.alvos;
+  gravarLocal("ares-ajustes", ajustes);
+}
+document.querySelectorAll("[data-tema-opcao]").forEach(b =>
+  b.addEventListener("click", () => {
+    ajustes.tema = b.dataset.temaOpcao; aplicarAjustes();
+  }));
+if ($("ajuste-fonte")) $("ajuste-fonte").addEventListener("input", e => {
+  ajustes.fonte = Number(e.target.value); aplicarAjustes();
+});
+if ($("ajuste-movimento"))
+  $("ajuste-movimento").addEventListener("change", e => {
+    ajustes.movimento = e.target.checked; aplicarAjustes();
+  });
+if ($("ajuste-alvos")) $("ajuste-alvos").addEventListener("change", e => {
+  ajustes.alvos = e.target.checked; aplicarAjustes();
+});
+aplicarAjustes();
+
+/* ---------- favoritos ("Meus cards" no hub) ---------- */
+let favoritos = lerLocal("ares-favoritos", []);
+if (!Array.isArray(favoritos)) favoritos = [];
+favoritos = favoritos.filter(f => f && f.titulo && f.aba);
+function ehFavorito(titulo, aba) {
+  return favoritos.some(f => f.titulo === titulo && f.aba === aba);
+}
+function alternarFavorito(titulo, aba) {
+  if (ehFavorito(titulo, aba))
+    favoritos = favoritos.filter(f => !(f.titulo === titulo && f.aba === aba));
+  else favoritos.push({ titulo, aba });
+  gravarLocal("ares-favoritos", favoritos);
+  renderizarFavoritos();
+  atualizarEstrelas();
+}
+function atualizarEstrelas(uma) {
+  (uma ? [uma] : document.querySelectorAll(".card-estrela")).forEach(b => {
+    const marcado = ehFavorito(b.dataset.titulo, b.dataset.aba);
+    b.classList.toggle("marcada", marcado);
+    const simbolo = marcado ? "★" : "☆";
+    if (b.textContent !== simbolo) b.textContent = simbolo;
+    b.setAttribute("aria-pressed", String(marcado));
+    b.setAttribute("aria-label",
+      (marcado ? "Desfavoritar " : "Favoritar ") + b.dataset.titulo);
+  });
+}
+function renderizarFavoritos() {
+  const lista = $("fav-lista"), vazio = $("fav-vazio");
+  if (!lista) return;
+  if (vazio) vazio.hidden = favoritos.length > 0;
+  lista.innerHTML = favoritos.map((f, i) =>
+    '<div class="fav-item">' +
+    '<button type="button" class="fav-ir" data-acao="ir" data-idx="' + i + '">' +
+      esc(f.titulo) + "<small>" + esc(NOMES_ABAS[f.aba] || f.aba) + "</small></button>" +
+    '<button type="button" class="fav-mini" data-acao="subir" data-idx="' + i +
+      '" aria-label="Subir ' + esc(f.titulo) + '"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
+    '<button type="button" class="fav-mini" data-acao="descer" data-idx="' + i +
+      '" aria-label="Descer ' + esc(f.titulo) + '"' +
+      (i === favoritos.length - 1 ? " disabled" : "") + ">↓</button>" +
+    '<button type="button" class="fav-mini" data-acao="remover" data-idx="' + i +
+      '" aria-label="Remover ' + esc(f.titulo) + ' dos favoritos">✕</button>' +
+    "</div>").join("");
+}
+if ($("fav-lista")) $("fav-lista").addEventListener("click", e => {
+  const b = e.target.closest("button[data-acao]");
+  if (!b || b.disabled) return;
+  const i = Number(b.dataset.idx), fav = favoritos[i];
+  if (!fav) return;
+  if (b.dataset.acao === "ir") irParaCard(fav.titulo, fav.aba);
+  else if (b.dataset.acao === "remover") alternarFavorito(fav.titulo, fav.aba);
+  else {
+    const j = b.dataset.acao === "subir" ? i - 1 : i + 1;
+    if (j < 0 || j >= favoritos.length) return;
+    [favoritos[i], favoritos[j]] = [favoritos[j], favoritos[i]];
+    gravarLocal("ares-favoritos", favoritos);
+    renderizarFavoritos();
+  }
+});
+renderizarFavoritos();
+
+/* ---------- prévia/expansão genérica dos cards ---------- */
+const previaCallbacks = new WeakMap();
+let previaSessao = {};
+try { previaSessao = JSON.parse(sessionStorage.getItem("ares-previas") || "{}"); }
+catch (e) { previaSessao = {}; }
+function tituloDoCard(card) {
+  const rotulo = card.querySelector(":scope > .card-topo > .label, :scope > .label");
+  return rotulo ? rotulo.textContent.trim() : "";
+}
+function abaDoCard(card) {
+  const secao = card.closest(".categoria");
+  return secao ? secao.dataset.categoria : "";
+}
+function atualizarBotaoPrevia(card) {
+  const botao = card.querySelector(":scope > .card-topo > .card-alternar");
+  if (!botao) return;
+  const expandido = card.classList.contains("expandido");
+  const interativo = !!card.querySelector(
+    "input, select, textarea, canvas, .mapa-vivo, #e3d-palco");
+  const texto = expandido ? "Fechar" : (interativo ? "Abrir" : "Ver");
+  if (botao.dataset.texto !== texto) {
+    botao.dataset.texto = texto;
+    botao.innerHTML = texto + ' <span aria-hidden="true">▾</span>';
+  }
+  botao.setAttribute("aria-expanded", String(expandido));
+  botao.setAttribute("aria-label",
+    (expandido ? "Recolher " : "Expandir ") + tituloDoCard(card));
+}
+function processarCard(card) {
+  if (!card || card.dataset.previa === "nao") return;
+  const secao = card.closest(".categoria");
+  if (!secao || ["hub", "olympus"].includes(secao.dataset.categoria)) return;
+  if (card.closest("#bib-leitor")) return; /* leitor sempre aberto */
+  const rotulo = card.querySelector(":scope > .label") ||
+                 card.querySelector(":scope > .card-topo > .label");
+  if (!rotulo || !rotulo.textContent.trim()) return;
+  const titulo = rotulo.textContent.trim(), aba = secao.dataset.categoria;
+  let topo = card.querySelector(":scope > .card-topo");
+  if (!topo) {
+    topo = document.createElement("div");
+    topo.className = "card-topo";
+    card.insertBefore(topo, card.firstChild);
+    topo.appendChild(rotulo);
+    const estrela = document.createElement("button");
+    estrela.type = "button"; estrela.className = "card-estrela";
+    topo.appendChild(estrela);
+    const alternar = document.createElement("button");
+    alternar.type = "button"; alternar.className = "card-alternar";
+    topo.appendChild(alternar);
+  }
+  const estrela = topo.querySelector(".card-estrela");
+  estrela.dataset.titulo = titulo; estrela.dataset.aba = aba;
+  /* candidatos: filhos do card ou do corpo único dele */
+  let candidatos = [...card.children].filter(el => el !== topo &&
+    !el.classList.contains("previa-auto"));
+  const diretoEssencial = candidatos.some(el =>
+    el.matches(".big, .detail, .dezenas, ul.lista"));
+  if (!diretoEssencial && candidatos.length === 1 &&
+      candidatos[0].children.length > 1)
+    candidatos = [...candidatos[0].children];
+  let viuDetail = false, temOculto = false, temResumo = false;
+  candidatos.forEach(el => {
+    el.classList.remove("so-expandido", "previa-resumo", "previa-lista");
+    let visivel;
+    if (el.dataset && el.dataset.previa === "visivel") visivel = true;
+    else if (el.dataset && el.dataset.previa === "oculto") visivel = false;
+    else if (el.matches(".big, .dezenas, .medidor, .selo, .badge"))
+      visivel = true;
+    else if (el.matches(".detail") && !viuDetail) {
+      visivel = true; viuDetail = true; el.classList.add("previa-resumo");
+    } else if (el.matches("ul.lista")) {
+      visivel = true; el.classList.add("previa-lista");
+    } else visivel = false;
+    if (visivel) temResumo = true;
+    else { el.classList.add("so-expandido"); temOculto = true; }
+  });
+  let auto = card.querySelector(":scope > .previa-auto");
+  if (!temResumo && temOculto) {
+    if (!auto) {
+      auto = document.createElement("div");
+      auto.className = "detail previa-auto";
+      topo.after(auto);
+    }
+    const texto = card.dataset.resumo ||
+      "Toque em Abrir para ver o conteúdo completo.";
+    if (auto.textContent !== texto) auto.textContent = texto;
+  } else if (auto) auto.remove();
+  const recolhivel = temOculto ||
+    !!card.querySelector("ul.lista.previa-lista");
+  card.classList.toggle("recolhivel", recolhivel);
+  const alternar = topo.querySelector(".card-alternar");
+  if (alternar) alternar.hidden = !recolhivel;
+  if (recolhivel && !card.dataset.previaEstado) {
+    card.dataset.previaEstado = "1";
+    const guardado = previaSessao[aba + "|" + titulo];
+    card.classList.toggle("expandido",
+      guardado !== undefined ? !!guardado : card.dataset.previa === "aberto");
+  }
+  atualizarBotaoPrevia(card);
+  atualizarEstrelas(estrela);
+}
+function definirExpandido(card, expandir, forcar) {
+  if (!card || !card.classList.contains("recolhivel")) return;
+  if (card.classList.contains("expandido") === expandir && !forcar) {
+    atualizarBotaoPrevia(card); return;
+  }
+  const alturaAntes = card.offsetHeight;
+  card.classList.toggle("expandido", expandir);
+  atualizarBotaoPrevia(card);
+  previaSessao[abaDoCard(card) + "|" + tituloDoCard(card)] = expandir ? 1 : 0;
+  try { sessionStorage.setItem("ares-previas", JSON.stringify(previaSessao)); }
+  catch (e) {}
+  const cb = previaCallbacks.get(card);
+  if (expandir) {
+    if (cb && cb.aoExpandir && (!cb.umaVez || !cb.jaExpandiu)) {
+      cb.jaExpandiu = true;
+      try {
+        const r = cb.aoExpandir(card);
+        if (r && r.catch) r.catch(() => {});
+      } catch (e) { /* card falha sozinho */ }
+    }
+    /* mapa/3D/gráfico que nasceram recolhidos recalculam o tamanho */
+    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+  } else if (cb && cb.aoRecolher) {
+    try { cb.aoRecolher(card); } catch (e) {}
+  }
+  if (!movimentoReduzido() && card.animate && alturaAntes) {
+    const alturaDepois = card.offsetHeight;
+    if (alturaAntes !== alturaDepois)
+      card.animate([{ height: alturaAntes + "px" },
+                    { height: alturaDepois + "px" }],
+                   { duration: 230, easing: "ease-out" });
+  }
+}
+function encontrarCard(titulo, aba) {
+  const secao = document.querySelector(
+    '.categoria[data-categoria="' + aba + '"]');
+  if (!secao) return null;
+  const alvo = normalizarTexto(titulo);
+  const cards = [...secao.querySelectorAll(".card")];
+  return cards.find(c => normalizarTexto(tituloDoCard(c)) === alvo) ||
+         cards.find(c => normalizarTexto(tituloDoCard(c)).startsWith(alvo)) ||
+         cards.find(c => normalizarTexto(tituloDoCard(c)).includes(alvo)) ||
+         null;
+}
+window.AresPrevia = {
+  registrar(card, opcoes) {
+    if (!card) return card;
+    opcoes = opcoes || {};
+    const anterior = previaCallbacks.get(card) || {};
+    previaCallbacks.set(card, Object.assign({}, anterior, opcoes,
+      { jaExpandiu: anterior.jaExpandiu }));
+    if (opcoes.aberto) card.dataset.previa = "aberto";
+    processarCard(card);
+    if (card.classList.contains("expandido"))
+      definirExpandido(card, true, true);
+    return card;
+  },
+  expandir(alvo, aba) {
+    const card = typeof alvo === "string" ? encontrarCard(alvo, aba) : alvo;
+    if (card) { processarCard(card); definirExpandido(card, true); }
+    return card;
+  },
+  recolher(alvo, aba) {
+    const card = typeof alvo === "string" ? encontrarCard(alvo, aba) : alvo;
+    if (card) { processarCard(card); definirExpandido(card, false); }
+    return card;
+  },
+  alternar(alvo, aba) {
+    const card = typeof alvo === "string" ? encontrarCard(alvo, aba) : alvo;
+    if (card) {
+      processarCard(card);
+      definirExpandido(card, !card.classList.contains("expandido"));
+    }
+    return card;
+  }
+};
+/* clique: estrela não expande; cabeçalho/botão alterna; tocar na
+   prévia recolhida expande. Botão de verdade: Enter/Espaço ok. */
+document.querySelector(".wrap").addEventListener("click", e => {
+  const estrela = e.target.closest(".card-estrela");
+  if (estrela) {
+    e.stopPropagation();
+    alternarFavorito(estrela.dataset.titulo, estrela.dataset.aba);
+    return;
+  }
+  const alternar = e.target.closest(".card-alternar");
+  if (alternar) {
+    const card = alternar.closest(".card");
+    definirExpandido(card, !card.classList.contains("expandido"));
+    return;
+  }
+  const topo = e.target.closest(".card-topo");
+  if (topo) {
+    const card = topo.closest(".card");
+    if (card.classList.contains("recolhivel"))
+      definirExpandido(card, !card.classList.contains("expandido"));
+    return;
+  }
+  const card = e.target.closest(".card.recolhivel:not(.expandido)");
+  if (card && !e.target.closest("a, button, input, select, textarea, label"))
+    definirExpandido(card, true);
+});
+/* cards que nascem depois entram no sistema sozinhos */
+const previaFila = new Set();
+let previaAgendado = false;
+function agendarProcessamento(card) {
+  if (!card) return;
+  previaFila.add(card);
+  if (previaAgendado) return;
+  previaAgendado = true;
+  requestAnimationFrame(() => {
+    previaAgendado = false;
+    const lote = [...previaFila];
+    previaFila.clear();
+    lote.forEach(c => { try { processarCard(c); } catch (e) {} });
+  });
+}
+new MutationObserver(mutacoes => {
+  for (const m of mutacoes) for (const no of m.addedNodes) {
+    if (no.nodeType !== 1) continue;
+    if (no.classList && no.classList.contains("card"))
+      agendarProcessamento(no);
+    if (no.querySelectorAll)
+      no.querySelectorAll(".card").forEach(agendarProcessamento);
+    const pai = no.closest ? no.closest(".card") : null;
+    if (pai) agendarProcessamento(pai);
+  }
+}).observe(document.querySelector(".wrap"), { childList: true, subtree: true });
+document.querySelectorAll(".categoria .card").forEach(processarCard);
+
+/* ---------- navegação até um card (busca, favorito, atalho) ---------- */
+function irParaCard(titulo, aba) {
+  abrirAba(aba);
+  let tentativas = 0;
+  const procurar = () => {
+    const card = encontrarCard(titulo, aba);
+    if (card) {
+      processarCard(card);
+      definirExpandido(card, true);
+      card.classList.add("destacado");
+      card.scrollIntoView({ block: "center",
+        behavior: movimentoReduzido() ? "auto" : "smooth" });
+      setTimeout(() => card.classList.remove("destacado"), 2600);
+      return;
+    }
+    /* módulo da aba (e extras) ainda carregando: tenta por ~6s */
+    if (++tentativas < 40) setTimeout(procurar, 150);
+  };
+  setTimeout(procurar, 60);
+}
+
+/* ---------- busca dentro do app (catálogo preguiçoso) ---------- */
+const catalogoExtras = [];
+let buscaAberta = false, buscaCatalogoTentado = false, quemAbriuBusca = null;
+window.AresCatalogo = {
+  registrar(entradas) {
+    if (!Array.isArray(entradas)) return;
+    entradas.forEach(e => {
+      if (!e || !e.titulo || !e.aba) return;
+      const item = { titulo: String(e.titulo), aba: String(e.aba),
+                     sinonimos: String(e.sinonimos || "") };
+      if (!catalogoExtras.some(x => x.aba === item.aba &&
+          normalizarTexto(x.titulo) === normalizarTexto(item.titulo)))
+        catalogoExtras.push(item);
+    });
+    if (buscaAberta) renderizarBusca();
+  }
+};
+function entradasBusca() {
+  let base;
+  if (Array.isArray(window.AresCatalogoBase))
+    base = window.AresCatalogoBase.map(e =>
+      ({ titulo: e[0], aba: e[1], sinonimos: e[2] || "" }));
+  else /* catálogo falhou: usa os cards que já estão na página */
+    base = [...document.querySelectorAll(".categoria .card")]
+      .map(c => ({ titulo: tituloDoCard(c), aba: abaDoCard(c), sinonimos: "" }))
+      .filter(e => e.titulo && !["hub", "olympus"].includes(e.aba));
+  const vistos = new Set(), todas = [];
+  [...base, ...catalogoExtras].forEach(e => {
+    const chave = e.aba + "|" + normalizarTexto(e.titulo);
+    if (!vistos.has(chave)) { vistos.add(chave); todas.push(e); }
+  });
+  return todas;
+}
+function renderizarBusca() {
+  const entrada = $("busca-entrada"), caixa = $("busca-resultados"),
+        conta = $("busca-conta");
+  if (!entrada || !caixa) return;
+  const consulta = normalizarTexto(entrada.value);
+  const termos = consulta.split(/\s+/).filter(Boolean);
+  const achados = entradasBusca().map(e => {
+    const titulo = normalizarTexto(e.titulo);
+    const texto = titulo + " " + normalizarTexto(e.sinonimos) + " " +
+                  normalizarTexto(NOMES_ABAS[e.aba] || e.aba);
+    if (!termos.every(t => texto.includes(t))) return null;
+    const pontos = !consulta ? 0
+      : titulo.startsWith(consulta) ? 0
+      : titulo.includes(consulta) ? 1 : 2;
+    return { e, pontos };
+  }).filter(Boolean)
+    .sort((a, b) => a.pontos - b.pontos ||
+                    a.e.titulo.localeCompare(b.e.titulo, "pt-BR"));
+  conta.textContent = achados.length === 0
+    ? "Nenhum card com esse nome. Tente outra palavra."
+    : achados.length + (achados.length === 1 ? " card" : " cards") +
+      (achados.length > 40 ? " — mostrando os 40 primeiros" : "");
+  caixa.innerHTML = achados.slice(0, 40).map(({ e }) =>
+    '<button type="button" class="busca-item" data-titulo="' + esc(e.titulo) +
+    '" data-aba="' + esc(e.aba) + '">' + esc(e.titulo) +
+    "<small>" + esc(NOMES_ABAS[e.aba] || e.aba) + "</small></button>").join("");
+}
+async function abrirBusca() {
+  quemAbriuBusca = document.activeElement;
+  buscaAberta = true;
+  $("busca-fundo").hidden = false;
+  $("busca-caixa").hidden = false;
+  renderizarBusca();
+  $("busca-entrada").focus();
+  if (!buscaCatalogoTentado) {
+    buscaCatalogoTentado = true;
+    await carregarBiblioteca("catalogo-busca.js");
+    if (buscaAberta) renderizarBusca();
+  }
+}
+function fecharBusca(devolverFoco = true) {
+  buscaAberta = false;
+  $("busca-fundo").hidden = true;
+  $("busca-caixa").hidden = true;
+  if (devolverFoco && quemAbriuBusca && quemAbriuBusca.focus)
+    quemAbriuBusca.focus();
+}
+if ($("hub-busca")) $("hub-busca").addEventListener("click", abrirBusca);
+if ($("hub-busca-abrir"))
+  $("hub-busca-abrir").addEventListener("click", abrirBusca);
+if ($("hub-ajustes-ir")) $("hub-ajustes-ir").addEventListener("click", () =>
+  $("hub-ajustes").scrollIntoView({ block: "start",
+    behavior: movimentoReduzido() ? "auto" : "smooth" }));
+if ($("busca-fechar"))
+  $("busca-fechar").addEventListener("click", () => fecharBusca());
+if ($("busca-fundo"))
+  $("busca-fundo").addEventListener("click", () => fecharBusca());
+if ($("busca-entrada")) {
+  $("busca-entrada").addEventListener("input", renderizarBusca);
+  $("busca-entrada").addEventListener("keydown", e => {
+    if (e.key === "Escape") { e.preventDefault(); fecharBusca(); }
+    else if (e.key === "Enter" || e.key === "ArrowDown") {
+      const primeiro = $("busca-resultados").querySelector(".busca-item");
+      if (primeiro) {
+        e.preventDefault();
+        if (e.key === "Enter") primeiro.click(); else primeiro.focus();
+      }
+    }
+  });
+}
+if ($("busca-resultados")) {
+  $("busca-resultados").addEventListener("click", e => {
+    const item = e.target.closest(".busca-item");
+    if (!item) return;
+    fecharBusca(false);
+    irParaCard(item.dataset.titulo, item.dataset.aba);
+  });
+  $("busca-resultados").addEventListener("keydown", e => {
+    if (e.key === "Escape") { e.preventDefault(); fecharBusca(); return; }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const itens = [...$("busca-resultados").querySelectorAll(".busca-item")];
+    const i = itens.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const alvo = e.key === "ArrowDown"
+      ? itens[Math.min(i + 1, itens.length - 1)]
+      : (i === 0 ? $("busca-entrada") : itens[i - 1]);
+    alvo.focus();
+  });
+}
+
+/* ---------- atalhos do ícone (?atalho=busca|biblioteca|qr) ---------- */
+function tratarAtalho() {
+  try {
+    const atalho = new URLSearchParams(location.search).get("atalho");
+    if (!atalho) return;
+    history.replaceState(null, "", location.pathname + location.hash);
+    if (atalho === "busca") abrirBusca();
+    else if (atalho === "biblioteca")
+      irParaCard("Biblioteca do Ares", "biblioteca");
+    else if (atalho === "qr" || atalho === "utilidades")
+      irParaCard("Gerador de QR Code", "utilidades");
+    else if (NOMES_ABAS[atalho]) abrirAba(atalho);
+  } catch (e) { /* atalho é bônus */ }
+}
+
 /* ---------- expansão das 50 ideias (módulos por aba) ----------
    Cada aba-*.js só baixa ao abrir a aba dele e anexa seus cards
    na seção; abrir o app (hub) não carrega módulo nenhum. */
 function ctxAba(categoria) {
   return {
-    esc, urlSegura, brl, buscarJSON, buscarRobo, carregarBiblioteca,
+    categoria, esc, urlSegura, brl, buscarJSON, buscarRobo,
+    carregarBiblioteca, previa: window.AresPrevia,
+    catalogo: window.AresCatalogo,
     getPosicao: () => posicaoAtual,
     pedirLocalizacao: pedirLocalizacaoAres,
     aoLocalizar: cb => { ouvintesLocalizacao.push(cb); },
     secao: document.querySelector('.categoria[data-categoria="' + categoria + '"]')
   };
+}
+/* módulos extra preguiçosos por aba (lotes 2-6): só baixam ao abrir
+   a aba, depois do módulo principal. Global de cada arquivo:
+   "AresExtra" + nome sem "extra-"/".js", cada parte capitalizada
+   (extra-lote2-ceu.js -> AresExtraLote2Ceu). Contrato no LOTE 1. */
+const MODULOS_EXTRA = {
+  agora: ["extra-lote2-agora.js", "extra-lote4-agora.js"],
+  dinheiro: ["extra-lote2-dinheiro.js", "extra-lote3-dinheiro.js",
+             "extra-lote4-dinheiro.js"],
+  brasil: ["extra-lote2-brasil.js", "extra-lote4-brasil.js",
+           "extra-lote5-brasil.js", "extra-lote6-brasil.js"],
+  ceu: ["extra-lote2-ceu.js", "extra-lote4-ceu.js", "extra-lote6-ceu.js"],
+  espaco: ["extra-lote2-espaco.js", "extra-lote4-espaco.js"],
+  cultura: ["extra-lote2-cultura.js", "extra-lote3-cultura.js",
+            "extra-lote4-cultura.js", "extra-lote5-cultura.js"],
+  curiosidades: ["extra-lote2-curiosidades.js", "extra-lote6-curiosidades.js"],
+  utilidades: ["extra-lote3-utilidades.js", "extra-lote6-utilidades.js"]
+};
+function globalExtra(arquivo) {
+  return "AresExtra" + arquivo.replace(/^extra-/, "").replace(/\.js$/, "")
+    .split("-").map(parte => parte.charAt(0).toUpperCase() + parte.slice(1))
+    .join("");
 }
 [["agora", "aba-agora.js", "AresAbaAgora"],
  ["dinheiro", "aba-dinheiro.js", "AresAbaDinheiro"],
@@ -2412,15 +3217,30 @@ function ctxAba(categoria) {
  ["utilidades", "aba-utilidades.js", "AresAbaUtilidades"]
 ].forEach(([categoria, arquivo, global]) => {
   registrar(categoria, async () => {
-    if (await carregarBiblioteca(arquivo) && window[global]) {
-      window[global].iniciar(ctxAba(categoria));
+    try {
+      if (await carregarBiblioteca(arquivo) && window[global]) {
+        const r = window[global].iniciar(ctxAba(categoria));
+        if (r && r.catch) r.catch(() => { /* módulo falha sozinho */ });
+      }
+    } catch (e) { /* idem; os extras ainda tentam */ }
+    /* extras: depois do principal, em sequência, sem travar a
+       renderização; ausente/erro pula e a aba segue viva */
+    for (const extra of MODULOS_EXTRA[categoria] || []) {
+      try {
+        if (await carregarBiblioteca(extra) && window[globalExtra(extra)]) {
+          const r = window[globalExtra(extra)]
+            .iniciar(Object.assign(ctxAba(categoria), { categoria }));
+          if (r && r.catch) r.catch(() => { /* extra falha sozinho */ });
+        }
+      } catch (e) { /* idem */ }
     }
   });
 });
 
-/* abre sempre no hub Olympus, sem baixar módulo nenhum;
-   cada aba só carrega quando aberta pela gaveta */
-abrirAba("olympus");
+/* abre sempre no Hub, sem baixar módulo nenhum; cada aba
+   (Olympus incluída) só carrega quando aberta */
+abrirAba("hub");
+tratarAtalho();
 } /* fim do modo-app */
 
 </script>

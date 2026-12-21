@@ -18,7 +18,7 @@ self.addEventListener("install", evento => {
 self.addEventListener("activate", evento => {
   evento.waitUntil(
     caches.keys()
-      .then(chaves => Promise.all(chaves.filter(c => c !== CACHE).map(c => caches.delete(c))))
+      .then(chaves => Promise.all(chaves.filter(c => c.startsWith("ares-v") && c !== CACHE).map(c => caches.delete(c))))
       .then(() => self.clients.claim())
   );
 });
@@ -48,7 +48,7 @@ self.addEventListener("fetch", evento => {
   }
 
   // Fontes do Google: rede primeiro, cache só como reserva offline.
-  if (url.hostname.endsWith("gstatic.com") || url.hostname.endsWith("googleapis.com")) {
+  if (url.hostname === "fonts.gstatic.com" || url.hostname.endsWith(".gstatic.com") || url.hostname === "fonts.googleapis.com" || url.hostname.endsWith(".googleapis.com")) {
     evento.respondWith(
       fetch(evento.request)
         .then(resposta => guardarSeOk(evento.request, resposta))
@@ -56,4 +56,18 @@ self.addEventListener("fetch", evento => {
     );
   }
   // APIs ao vivo: direto na rede, sem cache (dado velho não serve).
+});
+
+/* Avisos por tópico (Lote 6): só aparecem se o usuário assinar no card. */
+self.addEventListener("push", evento => {
+  let d = {}; try { d = evento.data.json(); } catch (e) {}
+  evento.waitUntil(self.registration.showNotification(d.titulo || "Ares", {
+    body: d.texto || "", icon: "icon-192.png", tag: d.topico || "ares",
+    data: { url: d.url || "./" } }));
+});
+self.addEventListener("notificationclick", evento => {
+  evento.notification.close();
+  evento.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true })
+    .then(cs => { for (const c of cs) if ("focus" in c) return c.focus();
+      return clients.openWindow(evento.notification.data.url); }));
 });

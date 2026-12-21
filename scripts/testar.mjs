@@ -8,9 +8,9 @@
  *   node scripts/testar.mjs --navegador    abre a página servida localmente num
  *                                          Chromium de verdade (Playwright):
  *                                          tela de baixar (modo-site, zero
- *                                          busca de dados), o hub Olympus
- *                                          abrindo sem baixar módulo e as
- *                                          10 abas no modo-app, sem erro.
+ *                                          busca de dados), o Hub abrindo
+ *                                          sem baixar módulo e os 11 painéis
+ *                                          (Hub, Olympus e 9 abas), sem erro.
  *   node scripts/testar.mjs --servir 4173  só serve a pasta (para o Lighthouse
  *                                          do workflow apontar para cá).
  *   node scripts/testar.mjs --lighthouse relatorio.json
@@ -31,9 +31,10 @@ import { mkdtempSync, readFileSync, readdirSync, writeFileSync, existsSync } fro
 import { tmpdir } from "node:os";
 import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const RAIZ = dirname(dirname(fileURLToPath(import.meta.url)));
-const CATEGORIAS = ["olympus", "agora", "dinheiro", "brasil", "ceu", "espaco",
+const CATEGORIAS = ["hub", "olympus", "agora", "dinheiro", "brasil", "ceu", "espaco",
                     "cultura", "biblioteca", "curiosidades", "utilidades"];
 
 let falhas = 0;
@@ -93,10 +94,14 @@ function testeSintaxe() {
   /* porta da área admin: só o link para o Worker privado, em aba nova
      (no app instalado a mesma janela trocaria o Ares pelo admin).
      Nada é buscado daqui: o domínio NÃO entra na CSP/connect-src. */
-  ok(html.includes('id="hub-admin"') &&
+  ok(html.includes('id="olympus-admin"') &&
      html.includes('href="https://olympus-admin.crowares.workers.dev/"') &&
      html.includes('target="_blank" rel="noopener noreferrer"'),
-     "porta do admin: link para o Worker privado, aba nova, noopener");
+     "porta do admin (na aba Olympus): link p/ Worker privado, aba nova, noopener");
+  ok(!html.includes('id="hub-admin"') && !html.includes("aba-principal") &&
+     html.split("olympus-admin.crowares.workers.dev").length === 2 &&
+     html.includes('abrirAba("hub")'),
+     "Hub abre o app; Olympus é aba comum na gaveta, porta sem duplicar");
   ok(!/connect-src[^"]*olympus-admin/.test(html),
      "porta do admin não busca nada: domínio fora do connect-src da CSP");
   ok(!html.includes('id="hub-conversa"') && !html.includes("Em breve"),
@@ -126,6 +131,64 @@ function testeSintaxe() {
   ok(manifesto.display === "standalone" && Array.isArray(manifesto.icons) &&
      manifesto.icons.length >= 2,
      "manifest.webmanifest: display standalone e ícones presentes");
+  const atalhos = (manifesto.shortcuts || []).map(a => a.url).join(" ");
+  ok(atalhos.includes("atalho=busca") && atalhos.includes("atalho=biblioteca") &&
+     atalhos.includes("atalho=qr"),
+     "manifest: atalhos do ícone (busca, biblioteca, QR)");
+  ok(manifesto.icons.every(i => i.src.startsWith("data:image/png")),
+     "manifest: ícones continuam data URI");
+
+  /* lote 1: busca preguiçosa, prévia, favoritos, ajustes, extras */
+  ok(html.includes('id="hub-busca"') && html.includes('id="busca-entrada"') &&
+     html.includes('id="hub-favoritos"') && html.includes('id="hub-ajustes"') &&
+     html.includes('id="ajuste-fonte"') && html.includes("data-tema-opcao"),
+     "hub tem busca, Meus cards e ajustes");
+  ok(html.includes("window.AresPrevia") && html.includes("window.AresCatalogo") &&
+     html.includes('carregarBiblioteca("catalogo-busca.js")') &&
+     !html.includes('src="catalogo-busca.js"'),
+     "prévia/catálogo expostos; catálogo só baixa ao abrir a busca");
+  const extrasEsperados = [
+    "extra-lote2-agora.js", "extra-lote4-agora.js",
+    "extra-lote2-dinheiro.js", "extra-lote3-dinheiro.js",
+    "extra-lote4-dinheiro.js", "extra-lote2-brasil.js",
+    "extra-lote4-brasil.js", "extra-lote5-brasil.js", "extra-lote6-brasil.js",
+    "extra-lote2-ceu.js", "extra-lote4-ceu.js", "extra-lote6-ceu.js",
+    "extra-lote2-espaco.js", "extra-lote4-espaco.js",
+    "extra-lote2-cultura.js", "extra-lote3-cultura.js",
+    "extra-lote4-cultura.js", "extra-lote5-cultura.js",
+    "extra-lote2-curiosidades.js", "extra-lote6-curiosidades.js",
+    "extra-lote3-utilidades.js", "extra-lote6-utilidades.js"];
+  const extrasFaltando = extrasEsperados.filter(n => !html.includes(n));
+  ok(extrasFaltando.length === 0,
+     "registro dos 22 módulos extra no index" +
+     (extrasFaltando.length ? ` — faltam: ${extrasFaltando.join(", ")}` : ""));
+  /* catálogo da busca: existe, parseia e cobre os cards atuais.
+     Módulos extra NÃO são exigidos aqui (podem ainda não existir). */
+  const janelaCatalogo = {};
+  new Function("window",
+    readFileSync(join(RAIZ, "catalogo-busca.js"), "utf8"))(janelaCatalogo);
+  const catalogo = janelaCatalogo.AresCatalogoBase || [];
+  ok(catalogo.length >= 100 &&
+     catalogo.every(e => Array.isArray(e) && e[0] && e[1]),
+     `catalogo-busca.js: ${catalogo.length} cards indexados`);
+
+  /* orçamentos de peso (gzip): abertura leve no Galaxy, módulo de
+     aba/extra enxuto, dados do robô sob controle */
+  console.log("== Orçamentos de peso (gzip) ==");
+  const pesoGzip = nome => gzipSync(readFileSync(join(RAIZ, nome))).length;
+  const abertura = pesoGzip("index.html");
+  ok(abertura <= 60 * 1024,
+     `abertura index.html gzip: ${abertura} bytes (≤ ${60 * 1024})`);
+  for (const nome of readdirSync(RAIZ)
+         .filter(n => /^(aba|extra)-.*\.js$/.test(n)).sort()) {
+    const peso = pesoGzip(nome);
+    ok(peso <= 40 * 1024, `${nome} gzip: ${peso} bytes (≤ ${40 * 1024})`);
+  }
+  const pesoDados = pesoGzip("dados.json");
+  console.log(`  dados.json gzip: ${pesoDados} bytes (teto ${200 * 1024})`);
+  ok(pesoDados <= 200 * 1024,
+     `dados.json gzip sob o teto: ${pesoDados} bytes`);
+  console.log(`  catalogo-busca.js gzip: ${pesoGzip("catalogo-busca.js")} bytes (preguiçoso)`);
 }
 
 /* ------------------------------------------------------ servidor local */
@@ -249,10 +312,12 @@ async function testeNavegador() {
                             "/aba-dinheiro.js", "/aba-brasil.js", "/aba-ceu.js",
                             "/aba-espaco.js", "/aba-cultura.js",
                             "/aba-biblioteca.js", "/aba-curiosidades.js",
-                            "/aba-utilidades.js"]) {
+                            "/aba-utilidades.js", "/catalogo-busca.js"]) {
       ok(!buscados.includes(proibido),
          `modo-site não busca ${proibido.slice(1)}`);
     }
+    ok(!buscados.some(p => p.startsWith("/extra-")),
+       "modo-site não busca módulo extra nenhum");
     const externos = vigiaSite.pedidos
       .map(u => new URL(u))
       .filter(u => u.hostname !== "127.0.0.1")
@@ -286,8 +351,8 @@ async function testeNavegador() {
           ? ` — ${vigiaSite.errosConsole.join(" | ")}` : ""));
     await contextoSite.close();
 
-    /* ---- 2) modo-app: app instalado, as 9 abas ---- */
-    console.log("== Navegador: app instalado (modo-app), hub e as 10 abas ==");
+    /* ---- 2) modo-app: app instalado, Hub + Olympus + 9 abas ---- */
+    console.log("== Navegador: app instalado (modo-app), Hub e os 11 painéis ==");
     const contextoApp = await navegador.newContext({
       viewport: { width: 390, height: 844 },
       locale: "pt-BR", timezoneId: "America/Sao_Paulo",
@@ -331,34 +396,52 @@ async function testeNavegador() {
     ok(await paginaApp.locator(".wrap").isVisible(),
        "conteúdo do painel visível no app");
 
-    /* hub Olympus é a tela inicial e não baixa módulo nenhum */
-    ok(await paginaApp.locator("#painel-olympus").isVisible(),
-       "hub Olympus visível ao abrir o app");
-    ok((await paginaApp.locator("#hub-atual").innerText()).toLowerCase().includes("olympus"),
-       "indicador da barra inferior mostra Olympus");
-    const modulosNaAbertura = pedidos.filter(p => p.startsWith("/aba-"));
+    /* Hub é a tela grande inicial e não baixa módulo nenhum */
+    ok(await paginaApp.locator("#painel-hub").isVisible() &&
+       !(await paginaApp.locator("#painel-olympus").isVisible()),
+       "Hub visível ao abrir o app; aba Olympus escondida");
+    ok((await paginaApp.locator("#hub-atual").innerText()).trim().toLowerCase() === "hub",
+       "indicador da barra inferior mostra Hub");
+    const modulosNaAbertura = pedidos.filter(p =>
+      p.startsWith("/aba-") || p.startsWith("/extra-") ||
+      p === "/catalogo-busca.js");
     ok(modulosNaAbertura.length === 0 && !pedidos.includes("/dados.json"),
-       "abrir no hub não baixa módulo de aba nem dados.json" +
+       "abrir no hub não baixa módulo de aba/extra, catálogo nem dados.json" +
        (modulosNaAbertura.length ? ` — baixou: ${modulosNaAbertura.join(", ")}` : ""));
 
-    /* porta da área admin: link visível para o Worker privado, em aba
-       nova, e abrir o hub NÃO fala com esse domínio (só o clique leva) */
-    const portaAdmin = paginaApp.locator("#hub-admin .admin-entrar");
+    /* porta da área admin mora na aba Olympus (botão inferior esquerdo),
+       não no Hub; abrir o app NÃO fala com esse domínio */
+    ok(!(await paginaApp.locator("#olympus-admin").isVisible()),
+       "porta do admin não aparece no Hub");
+    await paginaApp.locator("#hub-inicio").click();
+    await paginaApp.waitForTimeout(400);
+    ok(await paginaApp.locator("#painel-olympus").isVisible() &&
+       (await paginaApp.locator("#hub-atual").innerText()).trim().toLowerCase() === "olympus" &&
+       (await paginaApp.locator("#hub-inicio").getAttribute("aria-label")) ===
+         "Voltar ao Hub",
+       "botão ⛧ Olympus abre a aba Olympus; indicador e aria-label acompanham");
+    const portaAdmin = paginaApp.locator("#olympus-admin .admin-entrar");
     ok(await portaAdmin.isVisible() &&
        (await portaAdmin.getAttribute("href")) ===
          "https://olympus-admin.crowares.workers.dev/" &&
        (await portaAdmin.getAttribute("target")) === "_blank" &&
        ((await portaAdmin.getAttribute("rel")) || "").includes("noopener"),
-       "porta do admin visível no hub: Worker privado, aba nova, noopener");
+       "porta do admin visível na aba Olympus: Worker privado, aba nova, noopener");
     ok(!vigiaApp.pedidos.some(u => u.includes("olympus-admin")),
-       "abrir o hub não busca nada no domínio do admin");
+       "abrir o app não busca nada no domínio do admin");
+    await paginaApp.locator("#hub-inicio").click();
+    await paginaApp.waitForTimeout(400);
+    ok(await paginaApp.locator("#painel-hub").isVisible() &&
+       (await paginaApp.locator("#hub-inicio").getAttribute("aria-label")) ===
+         "Abrir a aba Olympus",
+       "já no Olympus, o botão esquerdo volta ao Hub");
     const fonteHub = await paginaApp.evaluate(() =>
-      getComputedStyle(document.querySelector(".olympus-nome")).fontFamily);
+      getComputedStyle(document.querySelector(".hero-nome")).fontFamily);
     ok(fonteHub.includes("system-ui") && !/Cinzel|Inter/.test(fonteHub),
        `hub na fonte do sistema (${fonteHub.split(",")[0]})`);
 
     for (const categoria of CATEGORIAS) {
-      if (categoria !== "olympus") {
+      if (categoria !== "hub") {
         /* navegação pelo hub: abre a gaveta e escolhe a aba */
         await paginaApp.locator("#hub-abrir").click();
         await paginaApp.waitForTimeout(350);
@@ -423,11 +506,202 @@ async function testeNavegador() {
          document.activeElement && document.activeElement.id === "hub-abrir"),
        "Esc fecha a gaveta e devolve o foco ao botão Abas");
 
-    /* voltar ao hub pelo botão Olympus da barra inferior */
+    /* botão esquerdo: de outra aba vai ao Olympus; de novo, volta ao Hub */
     await paginaApp.locator("#hub-inicio").click();
     await paginaApp.waitForTimeout(400);
     ok(await paginaApp.locator("#painel-olympus").isVisible(),
-       "botão Olympus da barra volta ao hub");
+       "botão ⛧ Olympus da barra abre a aba Olympus");
+    await paginaApp.locator("#hub-inicio").click();
+    await paginaApp.waitForTimeout(400);
+    ok(await paginaApp.locator("#painel-hub").isVisible(),
+       "segundo toque no botão esquerdo volta ao Hub");
+
+    /* ---- lote 1: busca, prévia/expansão, favoritos, ajustes ---- */
+    console.log("== Navegador: lote 1 (busca, prévias, favoritos, ajustes) ==");
+    const infoCard = (aba, titulo) => paginaApp.evaluate(([a, t]) => {
+      const secao = document.querySelector(
+        `.categoria[data-categoria="${a}"]`);
+      const card = [...secao.querySelectorAll(".card")].find(c => {
+        const rotulo = c.querySelector(
+          ":scope > .card-topo > .label, :scope > .label");
+        return rotulo && rotulo.textContent.trim() === t;
+      });
+      if (!card) return null;
+      const alternar = card.querySelector(".card-alternar");
+      return {
+        recolhivel: card.classList.contains("recolhivel"),
+        expandido: card.classList.contains("expandido"),
+        destacado: card.classList.contains("destacado"),
+        aria: alternar ? alternar.getAttribute("aria-expanded") : null,
+        estrela: !!card.querySelector(".card-estrela"),
+      };
+    }, [aba, titulo]);
+    const clicarNoCard = (aba, titulo, seletor) =>
+      paginaApp.evaluate(([a, t, sel]) => {
+        const secao = document.querySelector(
+          `.categoria[data-categoria="${a}"]`);
+        const card = [...secao.querySelectorAll(".card")].find(c => {
+          const rotulo = c.querySelector(
+            ":scope > .card-topo > .label, :scope > .label");
+          return rotulo && rotulo.textContent.trim() === t;
+        });
+        const alvo = card && card.querySelector(sel);
+        if (alvo) alvo.click();
+        return !!alvo;
+      }, [aba, titulo, seletor]);
+    const irParaAba = async categoria => {
+      await paginaApp.locator("#hub-abrir").click();
+      await paginaApp.waitForTimeout(350);
+      await paginaApp.locator(`#aba-${categoria}`).click();
+      await paginaApp.locator("#hub-gaveta")
+        .waitFor({ state: "hidden", timeout: 8000 }).catch(() => {});
+      await paginaApp.waitForTimeout(600);
+    };
+
+    ok(await paginaApp.locator("#hub-favoritos").isVisible() &&
+       await paginaApp.locator("#hub-ajustes").isVisible() &&
+       await paginaApp.locator("#hub-busca").isVisible(),
+       "hub mostra Meus cards, ajustes e botão de busca");
+    ok(!pedidos.includes("/catalogo-busca.js"),
+       "catálogo de busca não baixou antes de abrir a busca");
+
+    /* busca: abre, baixa o catálogo, acha sem acento, navega e expande */
+    await paginaApp.locator("#hub-busca").click();
+    await paginaApp.waitForTimeout(500);
+    ok(await paginaApp.locator("#busca-caixa").isVisible() &&
+       pedidos.includes("/catalogo-busca.js"),
+       "abrir a busca baixa o catálogo preguiçoso");
+    await paginaApp.locator("#busca-entrada").fill("conversor rapido");
+    await paginaApp.waitForTimeout(300);
+    const primeiroResultado = paginaApp.locator(".busca-item").first();
+    ok((await primeiroResultado.innerText()).includes("Conversor rápido"),
+       "busca por 'conversor rapido' (sem acento) acha o Conversor rápido");
+    await primeiroResultado.click();
+    await paginaApp.waitForTimeout(900);
+    let info = await infoCard("dinheiro", "Conversor rápido");
+    ok(await paginaApp.locator("#painel-dinheiro").isVisible() &&
+       info && info.expandido && info.aria === "true" &&
+       await paginaApp.locator("#conv-valor").isVisible(),
+       "resultado da busca navega à aba e abre o card expandido");
+
+    /* prévia em Dinheiro: recolhe (controles somem), teclado expande */
+    await clicarNoCard("dinheiro", "Conversor rápido", ".card-alternar");
+    await paginaApp.waitForTimeout(400);
+    info = await infoCard("dinheiro", "Conversor rápido");
+    ok(info && !info.expandido && info.aria === "false" &&
+       !(await paginaApp.locator("#conv-valor").isVisible()) &&
+       await paginaApp.locator("#conv-resultado").isVisible(),
+       "prévia recolhida: controles somem, resultado continua visível");
+    await paginaApp.evaluate(() => {
+      const secao = document.querySelector(
+        '.categoria[data-categoria="dinheiro"]');
+      const card = [...secao.querySelectorAll(".card")].find(c =>
+        c.querySelector(":scope > .card-topo > .label")
+          .textContent.trim() === "Conversor rápido");
+      card.querySelector(".card-alternar").focus();
+    });
+    await paginaApp.keyboard.press("Enter");
+    await paginaApp.waitForTimeout(400);
+    info = await infoCard("dinheiro", "Conversor rápido");
+    ok(info && info.expandido && info.aria === "true",
+       "teclado (Enter no botão) expande o card");
+
+    /* favoritos: estrela fixa, hub lista, reordena, chip navega */
+    await clicarNoCard("dinheiro", "Bitcoin", ".card-estrela");
+    await clicarNoCard("dinheiro", "Euro", ".card-estrela");
+    await irParaAba("hub");
+    let ordemFav = await paginaApp.locator(".fav-ir").allInnerTexts();
+    ok(ordemFav.length === 2 && ordemFav[0].includes("Bitcoin") &&
+       ordemFav[1].includes("Euro"),
+       "Meus cards lista os favoritos na ordem fixada");
+    await paginaApp.locator('.fav-mini[data-acao="descer"]').first().click();
+    await paginaApp.waitForTimeout(300);
+    ordemFav = await paginaApp.locator(".fav-ir").allInnerTexts();
+    ok(ordemFav[0].includes("Euro") && ordemFav[1].includes("Bitcoin"),
+       "botão descer reordena os favoritos");
+    await paginaApp.locator(".fav-ir", { hasText: "Bitcoin" }).click();
+    await paginaApp.waitForTimeout(900);
+    info = await infoCard("dinheiro", "Bitcoin");
+    ok(await paginaApp.locator("#painel-dinheiro").isVisible() &&
+       info && info.destacado && info.estrela,
+       "chip de favorito navega à aba e destaca o card");
+
+    /* prévia em Brasil (ferramenta), Cultura (lista) e Utilidades (QR) */
+    await irParaAba("brasil");
+    info = await infoCard("brasil", "Consulta de CEP");
+    ok(info && info.recolhivel && !info.expandido &&
+       !(await paginaApp.locator("#cep-input").isVisible()),
+       "Brasil: Consulta de CEP nasce em prévia, campo escondido");
+    await clicarNoCard("brasil", "Consulta de CEP", ".card-alternar");
+    await paginaApp.waitForTimeout(400);
+    ok(await paginaApp.locator("#cep-input").isVisible(),
+       "Brasil: expandir mostra o campo de CEP");
+    await irParaAba("cultura");
+    info = await infoCard("cultura", "Animes da temporada");
+    ok(info && info.recolhivel && !info.expandido,
+       "Cultura: Animes nasce em prévia (lista cortada)");
+    await clicarNoCard("cultura", "Animes da temporada", ".card-alternar");
+    await paginaApp.waitForTimeout(400);
+    info = await infoCard("cultura", "Animes da temporada");
+    ok(info && info.expandido, "Cultura: expandir abre a lista completa");
+    await irParaAba("utilidades");
+    info = await infoCard("utilidades", "Gerador de QR Code");
+    ok(info && info.recolhivel && !info.expandido &&
+       !(await paginaApp.locator("#qr-texto").isVisible()),
+       "Utilidades: QR nasce em prévia com botão Abrir");
+    await clicarNoCard("utilidades", "Gerador de QR Code", ".card-alternar");
+    await paginaApp.waitForTimeout(400);
+    ok(await paginaApp.locator("#qr-texto").isVisible(),
+       "Utilidades: Abrir mostra a ferramenta de QR");
+
+    /* extras: foram tentados ao abrir as abas; ausência não quebra */
+    const extrasPedidos = pedidos.filter(p => p.startsWith("/extra-"));
+    ok(extrasPedidos.length >= 3,
+       `módulos extra tentados ao abrir as abas (${extrasPedidos.length} pedidos)`);
+
+    /* ajustes: tema, fonte, movimento, alvos — e persistência */
+    await irParaAba("hub");
+    await paginaApp.locator('[data-tema-opcao="claro"]').click();
+    await paginaApp.evaluate(() => {
+      const faixa = document.getElementById("ajuste-fonte");
+      faixa.value = "120";
+      faixa.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await paginaApp.locator("#ajuste-movimento").check();
+    await paginaApp.locator("#ajuste-alvos").check();
+    const estadoAjustes = await paginaApp.evaluate(() => ({
+      tema: document.documentElement.dataset.tema,
+      escala: document.documentElement.style.getPropertyValue("--escala"),
+      semMovimento: document.documentElement.classList.contains("sem-movimento"),
+      alvos: document.documentElement.classList.contains("alvos-grandes"),
+      salvo: JSON.parse(localStorage.getItem("ares-ajustes") || "{}"),
+    }));
+    ok(estadoAjustes.tema === "claro" && estadoAjustes.escala === "1.2" &&
+       estadoAjustes.semMovimento && estadoAjustes.alvos &&
+       estadoAjustes.salvo.tema === "claro" && estadoAjustes.salvo.fonte === 120,
+       "ajustes aplicam (tema claro, fonte 120%, movimento, alvos) e salvam");
+    await paginaApp.locator('[data-tema-opcao="escuro"]').click();
+    await paginaApp.locator("#ajuste-movimento").uncheck();
+    await paginaApp.locator("#ajuste-alvos").uncheck();
+
+    /* atalhos do ícone: ?atalho=qr e ?atalho=busca */
+    const paginaAtalho = await contextoApp.newPage();
+    await paginaAtalho.goto(url + "?atalho=qr", { waitUntil: "load" });
+    const atalhoQr = await paginaAtalho.waitForFunction(() => {
+      const painel = document.getElementById("painel-utilidades");
+      const card = [...painel.querySelectorAll(".card")].find(c => {
+        const rotulo = c.querySelector(
+          ":scope > .card-topo > .label, :scope > .label");
+        return rotulo && rotulo.textContent.trim() === "Gerador de QR Code";
+      });
+      return !painel.hidden && card && card.classList.contains("expandido");
+    }, null, { timeout: 8000 }).then(() => true, () => false);
+    ok(atalhoQr, "atalho ?atalho=qr abre Utilidades com o QR expandido");
+    await paginaAtalho.goto(url + "?atalho=busca", { waitUntil: "load" });
+    await paginaAtalho.waitForTimeout(700);
+    ok(await paginaAtalho.locator("#busca-caixa").isVisible(),
+       "atalho ?atalho=busca abre a busca");
+    await paginaAtalho.close();
 
     console.log(`  pedidos externos cortados de propósito: ${externosCortados}`);
     vigiaApp.conferir();

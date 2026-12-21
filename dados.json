@@ -1,6 +1,6 @@
 {
-  "atualizado_em": "2026-12-21T16:08:34.733114+00:00",
-  "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1) + Dicionário Aberto (palavra do dia) + Yahoo Finance (bolsas) + ANP (combustíveis) + loterias (API pública) + INMET (alertas) + INPE (queimadas) + CelesTrak/AMSAT (satélites) + NASA Exoplanet Archive (exoplaneta) + NASA/JPL SBDB (cometas) + Smithsonian GVP (vulcões) + ONU WPP 2024 (população, estimativa) + FreeToGame (jogos grátis)",
+  "atualizado_em": "2026-12-21T18:50:56.069225+00:00",
+  "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1) + Dicionário Aberto (palavra do dia) + Yahoo Finance (bolsas) + ANP (combustíveis) + loterias (API pública) + INMET (alertas) + INPE (queimadas) + CelesTrak/AMSAT (satélites) + NASA Exoplanet Archive (exoplaneta) + NASA/JPL SBDB (cometas) + Smithsonian GVP (vulcões) + ONU WPP 2024 (população, estimativa) + FreeToGame (jogos grátis) + ANEEL (bandeira) + Launch Library 2 (lançamentos) + NASA APOD + Tesouro Transparente (Tesouro Direto) + DIEESE/Conab (cesta básica) + ANP (botijão) + ONS (reservatórios) + XKCD + Open-Meteo Marine (marés) + iNaturalist (espécie do dia) + NSIDC (gelo) + Wikidata (Oscar/bilheteria) + Querido Diário (concursos) + PNCP (licitações) + SICONFI (prefeituras) + Picsum (foto do dia) + tabelas curadas rotuladas (ENEM/vacinas/Farmácia Popular/safra/espécies ameaçadas/segurança/PRF/NCM)",
   "cotacoes": {
     "usd": 5.6755,
     "eur": 6.0767,
@@ -8,13 +8,23 @@
   },
   "noticias": [
     {
-      "titulo": "Como uma pequena cidade rica em terras raras no interior de Goiás virou peça-chave da disputa global entre EUA e China",
-      "link": "https://www.bbc.com/portuguese/articles/cr742el3xw87o?at_medium=RSS&at_campaign=rss",
+      "titulo": "O que a reforma em casas de Kim Jong-un revela sobre a Coreia do Norte",
+      "link": "https://www.bbc.com/portuguese/articles/ckq66rq6zzv2o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "O que a reforma em casas de Kim Jong-un revela sobre a Coreia do Norte",
-      "link": "https://www.bbc.com/portuguese/articles/ckq66rq6zzv2o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Philip Young, empresário e ex-vereador britânico que dopava e abusava da esposa, é condenado à prisão perpétua",
+      "link": "https://www.bbc.com/portuguese/articles/cqr77rk3dyzro?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "É possível impedir que alunos 'colem' na era da inteligência artificial?",
+      "link": "https://www.bbc.com/portuguese/articles/cwe880p7xkyro?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "Como uma pequena cidade rica em terras raras no interior de Goiás virou peça-chave da disputa global entre EUA e China",
+      "link": "https://www.bbc.com/portuguese/articles/cr742el3xw87o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
@@ -23,18 +33,8 @@
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "OpenAI desativa modelo de IA após ele criar um mundo virtual para um 'casamento'",
-      "link": "https://www.bbc.com/portuguese/articles/c6gqq2pv18pgo?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
       "titulo": "Quem foi Lance Henriksen, ator de 'Aliens' e 'O Exterminador do Futuro', que morreu aos 86 anos",
       "link": "https://www.bbc.com/portuguese/articles/cmvggd7qzkvjo?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "Comer e beber demais nas festas de fim de ano faz tão mal quanto parece?",
-      "link": "https://www.bbc.com/portuguese/articles/c9333njmp2xmo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     }
   ],
@@ -158,69 +158,12 @@
     "premio_estimado": 1000000000.0
   },
   "co2": {
-    "ppm": 429.18,
-    "ano": 2026,
-    "mes": 11,
-    "ppm_10_anos_atras": 403.72
+    "ppm": 369.56,
+    "ano": 1998,
+    "mes": 5,
+    "ppm_10_anos_atras": 354.35
   },
-  "musicas": [
-    {
-      "titulo": "Christmas Time Is Here",
-      "artista": "Vince Guaraldi Trio",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/5cc3c1cd98a322e406935358894a64f8/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1797870238~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=70178eed201602c948beb859d92bc11914e3394667cd2520e5f1b2f3a122b842",
-      "link": "https://www.deezer.com/track/104271104"
-    },
-    {
-      "titulo": "All I Want for Christmas Is You",
-      "artista": "Mariah Carey",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1797870238~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=52bbec03b888f1a656d561a29a315bac355f3a7b5e16205aea6a23e597db2bee",
-      "link": "https://www.deezer.com/track/62710442"
-    },
-    {
-      "titulo": "Dracula (with JENNIE)",
-      "artista": "Tame Impala",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1797870238~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=2b5420590c67e97a95a005f95e671bace6e7525e8a57ab20c775452bd925ff7c",
-      "link": "https://www.deezer.com/track/3818963601"
-    },
-    {
-      "titulo": "Rockin' Around The Christmas Tree",
-      "artista": "Brenda Lee",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/521a754b5db13dc14c0e28dc3734b3a9/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/b/0/33be6ae82196c3004474e5d76e4179d5.mp3?hdnea=exp=1797870238~acl=/api/1/1/3/3/b/0/33be6ae82196c3004474e5d76e4179d5.mp3*~data=user_id=0,application_id=42~hmac=38bca5cad596b504c55c2917969d4e0e1e5ed1fb35d4dbb2c7885198d4fe2a30",
-      "link": "https://www.deezer.com/track/593706102"
-    },
-    {
-      "titulo": "Underneath the Tree",
-      "artista": "Kelly Clarkson",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/221bebf384710c85bfc2eb6b6255f241/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3?hdnea=exp=1797870238~acl=/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3*~data=user_id=0,application_id=42~hmac=55f66f09d42fb6227b9bd44a1b76e380381cd07f364a56fd26c47a9e6cd2e244",
-      "link": "https://www.deezer.com/track/1119181232"
-    },
-    {
-      "titulo": "Carol of the Bells (From \"Home Alone\" Soundtrack)",
-      "artista": "John Williams",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/4149242a41a6ed4390bfa9819c72949d/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3?hdnea=exp=1797870238~acl=/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3*~data=user_id=0,application_id=42~hmac=922f2a7cb0d22314c8bb387fbee0531f6765f07a7a671bc4fa0ff239bce9ba6b",
-      "link": "https://www.deezer.com/track/110148756"
-    },
-    {
-      "titulo": "take me home (4 christmas)",
-      "artista": "Olivia Rodrigo",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/3b4f7d0741014db241921ca018093b30/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/5/a/0/0/5a051a3097dd5973abb0202d1e060a33.mp3?hdnea=exp=1797870238~acl=/api/1/1/5/a/0/0/5a051a3097dd5973abb0202d1e060a33.mp3*~data=user_id=0,application_id=42~hmac=d7be5a4dfc266b418ab5ae81e1e7b273f516bbdea22b10bd7513f0c7a86ee98a",
-      "link": "https://www.deezer.com/track/4389891511"
-    },
-    {
-      "titulo": "Mele Kalikimaka (Merry Christmas)",
-      "artista": "The Andrews Sisters",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/b5f3dbb02bc908eadd430249e59c5c2b/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/c/b/0/4cb329d53af29daa8c85804a2c417a94.mp3?hdnea=exp=1797870238~acl=/api/1/1/4/c/b/0/4cb329d53af29daa8c85804a2c417a94.mp3*~data=user_id=0,application_id=42~hmac=896ae7f551e6ba6ddd4d7b57d65b3fc7c80703795a739b73f690ef8113aed8f9",
-      "link": "https://www.deezer.com/track/15171018"
-    }
-  ],
+  "musicas": [],
   "animes": [],
   "formula1": {
     "proxima": null,
@@ -258,44 +201,44 @@
     ]
   },
   "palavra_dia": {
-    "palavra": "petulantemente",
-    "definicao": "De modo petulante.",
+    "palavra": "anectasia",
+    "definicao": "Deficiência de extensão de um órgão.",
     "fonte": "Dicionário Aberto"
   },
   "bolsas": [
     {
       "nome": "Ibovespa",
       "simbolo": "^BVSP",
-      "valor": 166494.27,
-      "variacao_pct": 0.87,
+      "valor": 166446.3,
+      "variacao_pct": 0.84,
       "data": "2026-12-21"
     },
     {
       "nome": "S&P 500",
       "simbolo": "^GSPC",
-      "valor": 7354.95,
-      "variacao_pct": 0.73,
+      "valor": 7340.04,
+      "variacao_pct": 0.53,
       "data": "2026-12-21"
     },
     {
       "nome": "Nasdaq",
       "simbolo": "^IXIC",
-      "valor": 25022.81,
-      "variacao_pct": 0.54,
+      "valor": 24968.42,
+      "variacao_pct": 0.32,
       "data": "2026-12-21"
     },
     {
       "nome": "Dow Jones",
       "simbolo": "^DJI",
-      "valor": 49856.2,
-      "variacao_pct": 0.57,
+      "valor": 49758.06,
+      "variacao_pct": 0.37,
       "data": "2026-12-21"
     },
     {
       "nome": "Euro Stoxx 50",
       "simbolo": "^STOXX50E",
-      "valor": 6159.56,
-      "variacao_pct": 0.64,
+      "valor": 6160.26,
+      "variacao_pct": 0.65,
       "data": "2026-12-21"
     }
   ],
@@ -541,68 +484,68 @@
   "satelites": {
     "tle": [
       {
-        "nome": "ISS (ZARYA)",
-        "linha1": "1 25544U 98067A   26354.80248596  .00003030  00000+0  61201-4 0  9991",
+        "nome": "ISS",
+        "linha1": "1 25544U 98067A   26354.80248596  .00003030  00000-0  61201-4 0  9992",
         "linha2": "2 25544  51.6321  96.4588 0006895 150.0174 210.1211 15.49933219600680"
       },
       {
-        "nome": "POISK",
-        "linha1": "1 36086U 09060A   26354.80248597  .00003030  00000+0  61201-4 0  9990",
-        "linha2": "2 36086  51.6321  96.4588 0006895 150.0174 210.1211 15.49933219587317"
+        "nome": "CSS (TIANHE-1)",
+        "linha1": "1 48274U 21035A   26355.18317363  .00008484  00000-0  10848-3 0  9997",
+        "linha2": "2 48274  41.4699 265.5680 0005311  92.5325 267.6121 15.59363876322373"
       },
       {
-        "nome": "CSS (TIANHE)",
-        "linha1": "1 48274U 21035A   26355.18317363  .00008484  00000+0  10848-3 0  9996",
-        "linha2": "2 48274  41.4699 265.5680 0005310  92.5325 267.6121 15.59363876322372"
+        "nome": "AO-07",
+        "linha1": "1 07530U 74089B   26355.02156709 -.00000029  00000-0  10682-3 0  9996",
+        "linha2": "2 07530 101.9846  10.1714 0012412 134.2357 253.1559 12.53701117383939"
       },
       {
-        "nome": "ISS (NAUKA)",
-        "linha1": "1 49044U 21066A   26354.80248596  .00003030  00000+0  61201-4 0  9997",
-        "linha2": "2 49044  51.6321  96.4588 0006895 150.0174 210.1211 15.49933219587517"
+        "nome": "UO-11",
+        "linha1": "1 14781U 84021B   26355.19066731  .00000635  00000-0  69543-4 0  9995",
+        "linha2": "2 14781  97.8333 319.0162 0006146 290.7554  69.3006 14.91226760284991"
       },
       {
-        "nome": "CSS (WENTIAN)",
-        "linha1": "1 53239U 22085A   26355.18317363  .00008484  00000+0  10848-3 0  9999",
-        "linha2": "2 53239  41.4699 265.5680 0005310  92.5325 267.6121 15.59363876288235"
+        "nome": "LO-19",
+        "linha1": "1 20442U 90005G   26355.01955025  .00000033  00000-0  28287-4 0  9991",
+        "linha2": "2 20442  98.8705  21.8387 0011924  23.1170 337.0548 14.34167696929176"
       },
       {
-        "nome": "CSS (MENGTIAN)",
-        "linha1": "1 54216U 22143A   26355.18317363  .00008484  00000+0  10848-3 0  9990",
-        "linha2": "2 54216  41.4699 265.5680 0005310  92.5325 267.6121 15.59363876309189"
+        "nome": "AO-27",
+        "linha1": "1 22825U 93061C   26355.18339365  .00000015  00000-0  22663-4 0  9996",
+        "linha2": "2 22825  98.6673  62.3126 0007265 271.4933  88.5418 14.30982326733745"
       },
       {
-        "nome": "SZ-21 MODULE",
-        "linha1": "1 66515U 25246C   26354.88464955  .00310043  56874-4  23331-3 0  9991",
-        "linha2": "2 66515  41.4605 203.6537 0013698 294.8010  65.1422 16.14173636 63436"
+        "nome": "FO-29",
+        "linha1": "1 24278U 96046B   26354.77150854 -.00000013  00000-0  24340-4 0  9997",
+        "linha2": "2 24278  98.5090 177.9997 0349384 332.3076  25.9834 13.53282448498406"
       },
       {
-        "nome": "DUPLEX",
-        "linha1": "1 66906U 98067XT  26354.22691317  .00065464  00000+0  28605-3 0  9996",
-        "linha2": "2 66906  51.6210  57.8885 0001933 336.2411  23.8503 15.84068919 59906"
+        "nome": "GO-32",
+        "linha1": "1 25397U 98043D   26354.90874198  .00000010  00000-0  24591-4 0  9992",
+        "linha2": "2 25397  99.0185 352.5016 0002110  62.0308 298.1083 14.24458463477915"
       },
       {
-        "nome": "ATLAS CENTAUR 2",
-        "linha1": "1 00694U 63047A   26355.18246868  .00000448  00000+0  43645-4 0  9994",
-        "linha2": "2 00694  30.3539  33.2692 0543933  87.2459 279.0243 14.13000837172162"
+        "nome": "NO-44",
+        "linha1": "1 26931U 01043C   26354.99190725  .00000006  00000-0  33145-4 0  9997",
+        "linha2": "2 26931  67.0502 121.0845 0006751 278.0473  81.9863 14.32014993317196"
       },
       {
-        "nome": "THOR AGENA D R/B",
-        "linha1": "1 00733U 64002A   26355.07001855  .00000058  00000+0  37907-4 0  9994",
-        "linha2": "2 00733  99.1018  23.7655 0033427 143.1944 217.1543 14.34126125279343"
+        "nome": "SO-50",
+        "linha1": "1 27607U 02058C   26355.19037236  .00000218  00000-0  43958-4 0  9993",
+        "linha2": "2 27607  64.5525 270.2504 0064748 227.6272 131.9343 14.83409084292196"
       },
       {
-        "nome": "SL-3 R/B",
-        "linha1": "1 00877U 64053B   26355.00582254 -.00000026  00000+0  19326-4 0  9990",
-        "linha2": "2 00877  65.0751 211.7175 0067792 199.6534 160.1953 14.61507432308638"
+        "nome": "CO-55",
+        "linha1": "1 27844U 03031E   26354.46899555  .00000144  00000-0  80980-4 0  9991",
+        "linha2": "2 27844  98.6741   0.7046 0009665  11.0512 349.0878 14.24431153218193"
       },
       {
-        "nome": "SL-8 R/B",
-        "linha1": "1 02802U 67045B   26354.91978011  .00000125  00000+0  42141-4 0  9993",
-        "linha2": "2 02802  74.0091 173.4638 0063099 112.2256 248.5612 14.45755887130380"
+        "nome": "RS-22",
+        "linha1": "1 27939U 03042A   26355.30148088 -.00000113  00000-0 -90135-5 0  9992",
+        "linha2": "2 27939  98.3419 185.0110 0012052  39.4936 133.6347 14.73736695243104"
       }
     ],
-    "atualizado": "2026-12-21T16:09:43.264648+00:00",
-    "fonte": "CelesTrak"
+    "atualizado": "2026-12-21T18:52:22.893667+00:00",
+    "fonte": "AMSAT (CelesTrak indisponível)"
   },
   "exoplaneta": {
     "nome": "TOI-6034 b",
@@ -768,5 +711,1160 @@
       "link": "https://www.freetogame.com/open/aniimo",
       "descricao": "A free-to-play open-world creature taming game."
     }
-  ]
+  ],
+  "bandeira_tarifaria": {
+    "competencia": "2026-12",
+    "bandeira": "Verde",
+    "adicional_por_100kwh": 0.0,
+    "exemplos_extra": {
+      "100": 0.0,
+      "200": 0.0,
+      "300": 0.0
+    },
+    "historico": [
+      {
+        "competencia": "2026-07",
+        "bandeira": "Amarela",
+        "adicional_mwh": 18.85
+      },
+      {
+        "competencia": "2026-08",
+        "bandeira": "Amarela",
+        "adicional_mwh": 18.85
+      },
+      {
+        "competencia": "2026-09",
+        "bandeira": "Amarela",
+        "adicional_mwh": 18.85
+      },
+      {
+        "competencia": "2026-10",
+        "bandeira": "Verde",
+        "adicional_mwh": 0.0
+      },
+      {
+        "competencia": "2026-11",
+        "bandeira": "Verde",
+        "adicional_mwh": 0.0
+      },
+      {
+        "competencia": "2026-12",
+        "bandeira": "Verde",
+        "adicional_mwh": 0.0
+      }
+    ],
+    "fonte": "ANEEL — dados abertos, bandeiras tarifárias (acionamento)",
+    "nota": "Adicional da bandeira sobre o consumo; a tarifa base varia por distribuidora e impostos locais."
+  },
+  "lancamentos": [
+    {
+      "nome": "Kuaizhou 11 | Unknown Payload",
+      "quando_utc": "2026-12-21T18:35:00Z",
+      "empresa": "ExPace",
+      "foguete": "Kuaizhou 11",
+      "local": "Jiuquan Satellite Launch Center, People's Republic of China",
+      "status": "Go for Launch",
+      "missao": "Details TBD.",
+      "fonte": "Launch Library 2 (ambiente dev)"
+    },
+    {
+      "nome": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+      "quando_utc": "2026-12-21T21:00:00Z",
+      "empresa": "SpaceX",
+      "foguete": "Starship",
+      "local": "SpaceX Starbase, TX, USA",
+      "status": "Go for Launch",
+      "missao": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are pla",
+      "fonte": "Launch Library 2 (ambiente dev)"
+    },
+    {
+      "nome": "Ariane 62 | Metop-SG B1",
+      "quando_utc": "2026-12-22T00:36:00Z",
+      "empresa": "Arianespace",
+      "foguete": "Ariane 62",
+      "local": "Guiana Space Centre, French Guiana",
+      "status": "Go for Launch",
+      "missao": "Second of EUMETSAT's second generation of Metop weather satellites.",
+      "fonte": "Launch Library 2 (ambiente dev)"
+    },
+    {
+      "nome": "Electron | LOX'd & Loaded (LOXSAT 1)",
+      "quando_utc": "2026-12-22T01:45:00Z",
+      "empresa": "Rocket Lab",
+      "foguete": "Electron",
+      "local": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+      "status": "Go for Launch",
+      "missao": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program.\r\n\r\nThe system will be integrated on a Rocket La",
+      "fonte": "Launch Library 2 (ambiente dev)"
+    },
+    {
+      "nome": "Vega-C | IRIDE 1",
+      "quando_utc": "2026-12-23T09:44:25Z",
+      "empresa": "Avio S.p.A",
+      "foguete": "Vega-C",
+      "local": "Guiana Space Centre, French Guiana",
+      "status": "Go for Launch",
+      "missao": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard.",
+      "fonte": "Launch Library 2 (ambiente dev)"
+    },
+    {
+      "nome": "Falcon 9 Block 5 | Starlink Group 15-21",
+      "quando_utc": "2026-12-23T20:02:00Z",
+      "empresa": "SpaceX",
+      "foguete": "Falcon 9",
+      "local": "Vandenberg SFB, CA, USA",
+      "status": "Go for Launch",
+      "missao": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "fonte": "Launch Library 2 (ambiente dev)"
+    }
+  ],
+  "apod": null,
+  "tesouro_direto": {
+    "data_base": "2026-12-18",
+    "titulos": [
+      {
+        "titulo": "Tesouro Selic",
+        "vencimento": "01/03/2027",
+        "taxa_compra_pct": 0.06,
+        "taxa_venda_pct": 0.07,
+        "preco_compra": 20550.48
+      },
+      {
+        "titulo": "Tesouro Selic",
+        "vencimento": "01/03/2028",
+        "taxa_compra_pct": 0.04,
+        "taxa_venda_pct": 0.05,
+        "preco_compra": 20542.59
+      },
+      {
+        "titulo": "Tesouro Selic",
+        "vencimento": "01/03/2029",
+        "taxa_compra_pct": 0.05,
+        "taxa_venda_pct": 0.06,
+        "preco_compra": 20529.33
+      },
+      {
+        "titulo": "Tesouro Selic",
+        "vencimento": "01/03/2031",
+        "taxa_compra_pct": 0.11,
+        "taxa_venda_pct": 0.12,
+        "preco_compra": 20461.59
+      },
+      {
+        "titulo": "Tesouro IPCA+",
+        "vencimento": "15/05/2029",
+        "taxa_compra_pct": 7.02,
+        "taxa_venda_pct": 7.14,
+        "preco_compra": 4083.98
+      },
+      {
+        "titulo": "Tesouro IPCA+",
+        "vencimento": "15/08/2032",
+        "taxa_compra_pct": 7.47,
+        "taxa_venda_pct": 7.59,
+        "preco_compra": 3200.37
+      },
+      {
+        "titulo": "Tesouro IPCA+",
+        "vencimento": "15/05/2035",
+        "taxa_compra_pct": 7.42,
+        "taxa_venda_pct": 7.54,
+        "preco_compra": 2640.67
+      },
+      {
+        "titulo": "Tesouro IPCA+",
+        "vencimento": "15/08/2040",
+        "taxa_compra_pct": 7.09,
+        "taxa_venda_pct": 7.21,
+        "preco_compra": 1893.0
+      },
+      {
+        "titulo": "Tesouro IPCA+",
+        "vencimento": "15/05/2045",
+        "taxa_compra_pct": 7.1,
+        "taxa_venda_pct": 7.22,
+        "preco_compra": 1368.62
+      },
+      {
+        "titulo": "Tesouro IPCA+",
+        "vencimento": "15/08/2050",
+        "taxa_compra_pct": 7.11,
+        "taxa_venda_pct": 7.23,
+        "preco_compra": 954.72
+      },
+      {
+        "titulo": "Tesouro IPCA+ com Juros Semestrais",
+        "vencimento": "15/08/2030",
+        "taxa_compra_pct": 7.23,
+        "taxa_venda_pct": 7.35,
+        "preco_compra": 4724.14
+      },
+      {
+        "titulo": "Tesouro IPCA+ com Juros Semestrais",
+        "vencimento": "15/08/2032",
+        "taxa_compra_pct": 7.42,
+        "taxa_venda_pct": 7.54,
+        "preco_compra": 4604.02
+      },
+      {
+        "titulo": "Tesouro IPCA+ com Juros Semestrais",
+        "vencimento": "15/05/2035",
+        "taxa_compra_pct": 7.39,
+        "taxa_venda_pct": 7.51,
+        "preco_compra": 4439.08
+      },
+      {
+        "titulo": "Tesouro IPCA+ com Juros Semestrais",
+        "vencimento": "15/05/2037",
+        "taxa_compra_pct": 7.29,
+        "taxa_venda_pct": 7.41,
+        "preco_compra": 4407.24
+      }
+    ],
+    "fonte": "Tesouro Transparente — taxas dos títulos do Tesouro Direto",
+    "nota": "Taxa de compra da manhã do dia-base; rentabilidade passada não garante a futura."
+  },
+  "cesta_basica": {
+    "referencia": "2026-11",
+    "capitais": [
+      {
+        "capital": "São Paulo",
+        "valor": 1018.49,
+        "variacao_mes_pct": 7.06
+      },
+      {
+        "capital": "Rio de Janeiro",
+        "valor": 1003.66,
+        "variacao_mes_pct": 6.84
+      },
+      {
+        "capital": "Florianópolis",
+        "valor": 998.47,
+        "variacao_mes_pct": 7.61
+      },
+      {
+        "capital": "Cuiabá",
+        "valor": 997.55,
+        "variacao_mes_pct": 7.86
+      },
+      {
+        "capital": "Porto Alegre",
+        "valor": 970.48,
+        "variacao_mes_pct": 5.51
+      },
+      {
+        "capital": "Campo Grande",
+        "valor": 928.68,
+        "variacao_mes_pct": 9.45
+      },
+      {
+        "capital": "Curitiba",
+        "valor": 921.49,
+        "variacao_mes_pct": 6.29
+      },
+      {
+        "capital": "Vitória",
+        "valor": 917.27,
+        "variacao_mes_pct": 6.37
+      },
+      {
+        "capital": "Goiânia",
+        "valor": 898.45,
+        "variacao_mes_pct": 7.39
+      },
+      {
+        "capital": "Belo Horizonte",
+        "valor": 898.12,
+        "variacao_mes_pct": 10.78
+      },
+      {
+        "capital": "Palmas",
+        "valor": 879.62,
+        "variacao_mes_pct": 12.79
+      },
+      {
+        "capital": "Fortaleza",
+        "valor": 879.55,
+        "variacao_mes_pct": 6.91
+      },
+      {
+        "capital": "Brasília",
+        "valor": 875.75,
+        "variacao_mes_pct": 8.07
+      },
+      {
+        "capital": "Belém",
+        "valor": 832.18,
+        "variacao_mes_pct": 10.02
+      },
+      {
+        "capital": "Manaus",
+        "valor": 811.57,
+        "variacao_mes_pct": 18.05
+      },
+      {
+        "capital": "Macapá",
+        "valor": 808.46,
+        "variacao_mes_pct": 11.23
+      },
+      {
+        "capital": "Porto Velho",
+        "valor": 793.95,
+        "variacao_mes_pct": 13.59
+      },
+      {
+        "capital": "Boa Vista",
+        "valor": 789.59,
+        "variacao_mes_pct": 12.52
+      },
+      {
+        "capital": "Rio Branco",
+        "valor": 784.98,
+        "variacao_mes_pct": 10.42
+      },
+      {
+        "capital": "São Luís",
+        "valor": 783.98,
+        "variacao_mes_pct": 8.94
+      },
+      {
+        "capital": "Teresina",
+        "valor": 780.76,
+        "variacao_mes_pct": 9.13
+      },
+      {
+        "capital": "Recife",
+        "valor": 758.02,
+        "variacao_mes_pct": 7.37
+      },
+      {
+        "capital": "Salvador",
+        "valor": 745.62,
+        "variacao_mes_pct": 10.01
+      },
+      {
+        "capital": "João Pessoa",
+        "valor": 736.85,
+        "variacao_mes_pct": 5.83
+      },
+      {
+        "capital": "Maceió",
+        "valor": 720.12,
+        "variacao_mes_pct": 8.83
+      },
+      {
+        "capital": "Natal",
+        "valor": 718.11,
+        "variacao_mes_pct": 5.91
+      },
+      {
+        "capital": "Aracaju",
+        "valor": 682.73,
+        "variacao_mes_pct": 10.37
+      }
+    ],
+    "media": 849.43,
+    "mais_cara": {
+      "capital": "São Paulo",
+      "valor": 1018.49,
+      "variacao_mes_pct": 7.06
+    },
+    "mais_barata": {
+      "capital": "Aracaju",
+      "valor": 682.73,
+      "variacao_mes_pct": 10.37
+    },
+    "salario_minimo_necessario": 8556.34,
+    "fonte": "DIEESE/Conab — Pesquisa Nacional da Cesta Básica de Alimentos (27 capitais)"
+  },
+  "botijao_gas": {
+    "preco_medio": 117.49,
+    "amostra": 3134,
+    "menor": 79.99,
+    "maior": 161.0,
+    "por_regiao": [
+      {
+        "regiao": "N",
+        "preco_medio": 128.0,
+        "amostra": 320
+      },
+      {
+        "regiao": "NE",
+        "preco_medio": 116.95,
+        "amostra": 636
+      },
+      {
+        "regiao": "CO",
+        "preco_medio": 118.82,
+        "amostra": 317
+      },
+      {
+        "regiao": "SE",
+        "preco_medio": 114.39,
+        "amostra": 1281
+      },
+      {
+        "regiao": "S",
+        "preco_medio": 118.4,
+        "amostra": 580
+      }
+    ],
+    "data": "14/12/2026 a 18/12/2026",
+    "fonte": "ANP — Levantamento de Preços (GLP 13 kg, média nacional da semana)"
+  },
+  "reservatorios": {
+    "data": "2026-12-19",
+    "sin_percentual": 61.2,
+    "subsistemas": [
+      {
+        "nome": "Nordeste",
+        "percentual": 52.9
+      },
+      {
+        "nome": "Norte",
+        "percentual": 27.1
+      },
+      {
+        "nome": "Sudeste",
+        "percentual": 61.7
+      },
+      {
+        "nome": "Sul",
+        "percentual": 86.1
+      }
+    ],
+    "principais": [
+      {
+        "nome": "Serra Da Mesa",
+        "subsistema": "Sudeste",
+        "percentual": 38.3
+      },
+      {
+        "nome": "Furnas",
+        "subsistema": "Sudeste",
+        "percentual": 83.3
+      },
+      {
+        "nome": "Sobradinho",
+        "subsistema": "Nordeste",
+        "percentual": 53.7
+      },
+      {
+        "nome": "Nova Ponte",
+        "subsistema": "Sudeste",
+        "percentual": 48.5
+      },
+      {
+        "nome": "Emborcação",
+        "subsistema": "Sudeste",
+        "percentual": 55.2
+      },
+      {
+        "nome": "Itumbiara",
+        "subsistema": "Sudeste",
+        "percentual": 65.2
+      },
+      {
+        "nome": "Tucurui",
+        "subsistema": "Norte",
+        "percentual": 28.0
+      },
+      {
+        "nome": "S.Do Facão",
+        "subsistema": "Sudeste",
+        "percentual": 45.7
+      }
+    ],
+    "fonte": "ONS — energia armazenada diária por reservatório (EAR)",
+    "nota": "Percentual da capacidade máxima de armazenamento."
+  },
+  "enem_sisu_prouni": {
+    "etapas": [
+      {
+        "programa": "ENEM",
+        "quando": "inscrições em maio/junho",
+        "detalhe": "isenção da taxa costuma vir antes, em abril"
+      },
+      {
+        "programa": "ENEM",
+        "quando": "provas em dois domingos de novembro",
+        "detalhe": "resultado em janeiro do ano seguinte"
+      },
+      {
+        "programa": "SISU",
+        "quando": "janeiro (e junho, 2ª edição)",
+        "detalhe": "usa a nota do ENEM p/ vagas em universidades públicas"
+      },
+      {
+        "programa": "ProUni",
+        "quando": "janeiro/fevereiro (e junho/julho)",
+        "detalhe": "bolsas em faculdades privadas p/ baixa renda"
+      },
+      {
+        "programa": "FIES",
+        "quando": "fevereiro/março (e julho/agosto)",
+        "detalhe": "financiamento estudantil com nota do ENEM"
+      }
+    ],
+    "fonte": "Tabela curada a partir do calendário típico MEC/INEP",
+    "nota": "Datas exatas só no edital de cada ano — confira antes de se inscrever."
+  },
+  "vacinas": {
+    "faixas": [
+      {
+        "faixa": "Ao nascer",
+        "vacinas": "BCG e hepatite B"
+      },
+      {
+        "faixa": "2, 4 e 6 meses",
+        "vacinas": "pentavalente, VIP (pólio), pneumocócica, rotavírus"
+      },
+      {
+        "faixa": "9 e 12 meses",
+        "vacinas": "febre amarela (9m); tríplice viral e reforços (12m)"
+      },
+      {
+        "faixa": "15 meses a 4 anos",
+        "vacinas": "DTP, VOP, hepatite A, varicela e reforços"
+      },
+      {
+        "faixa": "9 a 14 anos",
+        "vacinas": "HPV e meningocócica ACWY"
+      },
+      {
+        "faixa": "Adultos",
+        "vacinas": "dT a cada 10 anos, hepatite B, tríplice viral"
+      },
+      {
+        "faixa": "Gestantes",
+        "vacinas": "dTpa, hepatite B e influenza"
+      },
+      {
+        "faixa": "60 anos ou mais",
+        "vacinas": "influenza anual, covid-19 e pneumocócica (grupos)"
+      }
+    ],
+    "campanhas": [
+      "Influenza: todo ano, geralmente no outono",
+      "Multivacinação infantil: geralmente no 2º semestre",
+      "Covid-19: reforços conforme calendário do Ministério da Saúde"
+    ],
+    "fonte": "Tabela curada do Calendário Nacional de Vacinação (PNI/MS)",
+    "nota": "Resumo — o posto de saúde confirma o que falta na sua caderneta."
+  },
+  "farmacia_popular": {
+    "itens": [
+      {
+        "nome": "Losartana",
+        "uso": "pressão alta"
+      },
+      {
+        "nome": "Atenolol",
+        "uso": "pressão alta"
+      },
+      {
+        "nome": "Captopril",
+        "uso": "pressão alta"
+      },
+      {
+        "nome": "Enalapril",
+        "uso": "pressão alta"
+      },
+      {
+        "nome": "Propranolol",
+        "uso": "pressão alta"
+      },
+      {
+        "nome": "Hidroclorotiazida",
+        "uso": "pressão alta"
+      },
+      {
+        "nome": "Anlodipino",
+        "uso": "pressão alta"
+      },
+      {
+        "nome": "Metformina",
+        "uso": "diabetes"
+      },
+      {
+        "nome": "Glibenclamida",
+        "uso": "diabetes"
+      },
+      {
+        "nome": "Insulina humana",
+        "uso": "diabetes"
+      },
+      {
+        "nome": "Sinvastatina",
+        "uso": "colesterol"
+      },
+      {
+        "nome": "AAS (ácido acetilsalicílico)",
+        "uso": "coração"
+      },
+      {
+        "nome": "Salbutamol (bombinha)",
+        "uso": "asma"
+      },
+      {
+        "nome": "Beclometasona (inalação)",
+        "uso": "asma"
+      },
+      {
+        "nome": "Ipratrópio",
+        "uso": "asma"
+      },
+      {
+        "nome": "Fraldas geriátricas",
+        "uso": "incontinência"
+      },
+      {
+        "nome": "Absorventes higiênicos",
+        "uso": "dignidade menstrual"
+      },
+      {
+        "nome": "Anticoncepcionais",
+        "uso": "saúde da mulher"
+      },
+      {
+        "nome": "Alendronato",
+        "uso": "osteoporose"
+      },
+      {
+        "nome": "Levodopa + carbidopa",
+        "uso": "Parkinson"
+      },
+      {
+        "nome": "Timolol (colírio)",
+        "uso": "glaucoma"
+      },
+      {
+        "nome": "Dapagliflozina",
+        "uso": "diabetes/coração"
+      }
+    ],
+    "fonte": "Lista curada resumida do programa Farmácia Popular (MS)",
+    "nota": "Leve receita válida e documento com CPF a uma farmácia credenciada; a lista oficial completa muda por portaria."
+  },
+  "safra_mes": {
+    "mes": "dezembro",
+    "colheita": "laranja (fim), feijão, manga",
+    "plantio": "soja (fim), milho 1ª safra, algodão",
+    "fonte": "Tabela curada de calendário agrícola brasileiro (Conab/MAPA)",
+    "nota": "Calendário típico nacional — o clima e a região mudam as datas."
+  },
+  "xkcd": {
+    "numero": 3340,
+    "titulo": "Landing Rockets",
+    "data": "2026-12-21",
+    "imagem": "https://imgs.xkcd.com/comics/landing_rockets.png",
+    "texto_alternativo": "It's just that it's not on the aerospace licensing exam for Earth, so we never had to learn it.",
+    "link": "https://xkcd.com/3340/",
+    "fonte": "xkcd.com (tira mais recente)"
+  },
+  "mares": [
+    {
+      "local": "Belém (PA)",
+      "eventos": [
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-21T15:00",
+          "nivel_m": -0.4
+        },
+        {
+          "tipo": "alta",
+          "quando": "2026-12-21T21:00",
+          "nivel_m": 2.19
+        },
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-22T01:00",
+          "nivel_m": -0.65
+        },
+        {
+          "tipo": "alta",
+          "quando": "2026-12-22T10:00",
+          "nivel_m": 1.87
+        }
+      ]
+    },
+    {
+      "local": "Fortaleza (CE)",
+      "eventos": [
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-21T20:00",
+          "nivel_m": -0.99
+        },
+        {
+          "tipo": "alta",
+          "quando": "2026-12-22T02:00",
+          "nivel_m": 1.23
+        },
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-22T08:00",
+          "nivel_m": -0.92
+        },
+        {
+          "tipo": "alta",
+          "quando": "2026-12-22T15:00",
+          "nivel_m": 1.48
+        }
+      ]
+    },
+    {
+      "local": "Recife (PE)",
+      "eventos": [
+        {
+          "tipo": "alta",
+          "quando": "2026-12-22T02:00",
+          "nivel_m": 1.05
+        },
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-22T08:00",
+          "nivel_m": -0.76
+        },
+        {
+          "tipo": "alta",
+          "quando": "2026-12-22T14:00",
+          "nivel_m": 1.17
+        },
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-22T20:00",
+          "nivel_m": -0.91
+        }
+      ]
+    },
+    {
+      "local": "Salvador (BA)",
+      "eventos": [
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-21T19:00",
+          "nivel_m": -0.71
+        },
+        {
+          "tipo": "alta",
+          "quando": "2026-12-22T01:00",
+          "nivel_m": 1.01
+        },
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-22T08:00",
+          "nivel_m": -0.69
+        },
+        {
+          "tipo": "alta",
+          "quando": "2026-12-22T14:00",
+          "nivel_m": 1.04
+        }
+      ]
+    },
+    {
+      "local": "Rio de Janeiro (RJ)",
+      "eventos": [
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-21T19:00",
+          "nivel_m": -0.51
+        },
+        {
+          "tipo": "alta",
+          "quando": "2026-12-22T01:00",
+          "nivel_m": 0.45
+        },
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-23T08:00",
+          "nivel_m": -0.41
+        }
+      ]
+    },
+    {
+      "local": "Santos (SP)",
+      "eventos": [
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-21T18:00",
+          "nivel_m": -0.59
+        },
+        {
+          "tipo": "alta",
+          "quando": "2026-12-22T02:00",
+          "nivel_m": 0.65
+        },
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-22T07:00",
+          "nivel_m": -0.49
+        },
+        {
+          "tipo": "alta",
+          "quando": "2026-12-22T14:00",
+          "nivel_m": 0.37
+        }
+      ]
+    },
+    {
+      "local": "Florianópolis (SC)",
+      "eventos": [
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-22T19:00",
+          "nivel_m": -0.5
+        },
+        {
+          "tipo": "alta",
+          "quando": "2026-12-23T02:00",
+          "nivel_m": 0.34
+        },
+        {
+          "tipo": "baixa",
+          "quando": "2026-12-23T20:00",
+          "nivel_m": -0.5
+        }
+      ]
+    }
+  ],
+  "especie_dia": {
+    "nome_popular": "Bigodinho",
+    "nome_cientifico": "Sporophila lineola",
+    "foto": "https://static.inaturalist.org/photos/776595286/medium.jpg",
+    "local": "Santos Dumont I, Governador Valadares - MG, Brasil",
+    "observada_em": "2026-12-21",
+    "link": "https://www.inaturalist.org/observations/421211294",
+    "fonte": "iNaturalist — observação recente no Brasil (grau de pesquisa)"
+  },
+  "especies_ameacadas": {
+    "categorias": [
+      {
+        "sigla": "CR",
+        "nome": "Criticamente em perigo",
+        "detalhe": "risco extremamente alto de extinção na natureza"
+      },
+      {
+        "sigla": "EN",
+        "nome": "Em perigo",
+        "detalhe": "risco muito alto de extinção na natureza"
+      },
+      {
+        "sigla": "VU",
+        "nome": "Vulnerável",
+        "detalhe": "risco alto de extinção na natureza"
+      }
+    ],
+    "exemplos": [
+      {
+        "nome": "Ararinha-azul",
+        "categoria": "CR"
+      },
+      {
+        "nome": "Mico-leão-dourado",
+        "categoria": "EN"
+      },
+      {
+        "nome": "Boto-cor-de-rosa",
+        "categoria": "EN"
+      },
+      {
+        "nome": "Peixe-boi-marinho",
+        "categoria": "EN"
+      },
+      {
+        "nome": "Onça-pintada",
+        "categoria": "VU"
+      },
+      {
+        "nome": "Arara-azul-grande",
+        "categoria": "VU"
+      },
+      {
+        "nome": "Tamanduá-bandeira",
+        "categoria": "VU"
+      },
+      {
+        "nome": "Lobo-guará",
+        "categoria": "VU"
+      }
+    ],
+    "fonte": "Resumo curado das listas oficiais de espécies ameaçadas (ICMBio/MMA)",
+    "nota": "Categorias da lista nacional; a lista completa tem milhares de espécies e muda por portaria."
+  },
+  "gelo_marinho": {
+    "artico": {
+      "data": "2026-12-20",
+      "extensao_milhoes_km2": 11.54,
+      "mesmo_dia_ano_anterior": 11.65,
+      "variacao_milhoes_km2": -0.11
+    },
+    "antartica": {
+      "data": "2026-12-20",
+      "extensao_milhoes_km2": 7.55,
+      "mesmo_dia_ano_anterior": 8.26,
+      "variacao_milhoes_km2": -0.71
+    },
+    "fonte": "NSIDC — extensão diária do gelo marinho (Sea Ice Index)"
+  },
+  "oscar_bilheteria": {
+    "oscar_melhor_filme": [
+      {
+        "filme": "Batalha Atrás de Batalha",
+        "ano_premio": 2026,
+        "bilheteria_usd": 209586604.0
+      },
+      {
+        "filme": "Anora",
+        "ano_premio": 2025,
+        "bilheteria_usd": null
+      },
+      {
+        "filme": "Oppenheimer",
+        "ano_premio": 2024,
+        "bilheteria_usd": 955300000.0
+      },
+      {
+        "filme": "Everything Everywhere All at Once",
+        "ano_premio": 2023,
+        "bilheteria_usd": 97737200.0
+      },
+      {
+        "filme": "Nomadland - Sobreviver na América",
+        "ano_premio": 2021,
+        "bilheteria_usd": 9000000.0
+      },
+      {
+        "filme": "Parasite",
+        "ano_premio": 2020,
+        "bilheteria_usd": 263136741.0
+      },
+      {
+        "filme": "A Forma da Água",
+        "ano_premio": 2018,
+        "bilheteria_usd": 194349972.0
+      },
+      {
+        "filme": "12 Anos Escravo",
+        "ano_premio": 2014,
+        "bilheteria_usd": 187733202.0
+      }
+    ],
+    "maiores_bilheterias": [],
+    "fonte": "Wikidata (Oscar de Melhor Filme e bilheteria mundial)"
+  },
+  "concursos": [],
+  "licitacoes": [
+    {
+      "objeto": "Contratação de pessoa jurídica especializada para a prestação de serviços médicos assistenciais, de caráter complementar e sob demanda — destinada à transição assistencial durante a fase de convocação",
+      "orgao": "FUNDACAO MUNICIPAL DE SAUDE DE SAO LEOPOLDO",
+      "uf": "RS",
+      "valor_estimado": null,
+      "encerramento": "2026-12-29T09:00:00",
+      "publicado_em": "2026-12-14T00:10:49"
+    },
+    {
+      "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A EXECUÇÃO DE SERVIÇOS CONTÍNUOS DE COLETA, TRANSPORTE, TRATAMENTO AMBIENTALMENTE ADEQUADO E DESTINAÇÃO FINAL DOS RESÍDUOS DE SERVIÇOS DE SAÚDE (ABRANGENDO OS",
+      "orgao": "FUNDACAO DE SAUDE SAPUCAIA DO SUL",
+      "uf": "RS",
+      "valor_estimado": null,
+      "encerramento": "2027-01-04T08:45:00",
+      "publicado_em": "2026-12-14T00:10:55"
+    },
+    {
+      "objeto": "[LICITANET] - Registro de Preços para futura e eventual aquisição de veículos para\natender às necessidades dos órgãos municipais do Município de Itaparica/BA.",
+      "orgao": "MUNICIPIO DE ITAPARICA",
+      "uf": "BA",
+      "valor_estimado": 1918222.84,
+      "encerramento": "2026-12-28T10:00:00",
+      "publicado_em": "2026-12-14T00:14:13"
+    },
+    {
+      "objeto": "AQUISIÇÃO DE MATERIAL DE CONSUMO (ÁCIDOS GRAXOS ESSENCIAIS, CURATIVO E OUTROS) POR REPETIÇÃO",
+      "orgao": "MINISTERIO DA SAUDE",
+      "uf": "RJ",
+      "valor_estimado": 836089.35,
+      "encerramento": "2026-12-28T10:00:00",
+      "publicado_em": "2026-12-14T04:00:03"
+    },
+    {
+      "objeto": "Aquisição de material de expediente e limpeza para possibilitar o pleno funcionamento das atividades da vida vegetativa do Centro de Logística de Mísseis e Foguetes.",
+      "orgao": "COMANDO DO EXERCITO",
+      "uf": "GO",
+      "valor_estimado": 284543.57,
+      "encerramento": "2026-12-28T10:00:00",
+      "publicado_em": "2026-12-14T04:00:04"
+    },
+    {
+      "objeto": "Fornecimento de móveis em aço inoxidável.",
+      "orgao": "SUPERIOR TRIBUNAL DE JUSTICA",
+      "uf": "DF",
+      "valor_estimado": 21334.0,
+      "encerramento": "2026-12-28T09:00:00",
+      "publicado_em": "2026-12-14T04:00:04"
+    },
+    {
+      "objeto": "Aquisição de materiais médico hospitalares e Órteses, Próteses e Materiais Especiais (OPME)",
+      "orgao": "UNIVERSIDADE FEDERAL DA BAHIA",
+      "uf": "BA",
+      "valor_estimado": 4176431.17,
+      "encerramento": "2027-01-11T09:00:00",
+      "publicado_em": "2026-12-14T04:00:05"
+    },
+    {
+      "objeto": "Aquisição de equipamentos e materiais de instrução, balizamento e patrulha, para atender as necessidades do 6º Batalhão de Polícia do Exército eUnidades Gestoras participantes que integram o GCAL da 6",
+      "orgao": "COMANDO DO EXERCITO",
+      "uf": "BA",
+      "valor_estimado": 1813327.06,
+      "encerramento": "2026-12-28T09:00:00",
+      "publicado_em": "2026-12-14T04:00:05"
+    }
+  ],
+  "contas_prefeitura": {
+    "capitais": [
+      {
+        "capital": "São Paulo (SP)",
+        "codigo_ibge": 3550308,
+        "ano": 2026,
+        "bimestre": 5,
+        "receitas_ate_bimestre": 101200519185.25,
+        "despesas_liquidadas_ate_bimestre": 91508952830.55
+      },
+      {
+        "capital": "Rio de Janeiro (RJ)",
+        "codigo_ibge": 3304557,
+        "ano": 2026,
+        "bimestre": 5,
+        "receitas_ate_bimestre": 34207919861.26,
+        "despesas_liquidadas_ate_bimestre": 33117944043.2
+      },
+      {
+        "capital": "Salvador (BA)",
+        "codigo_ibge": 2927408,
+        "ano": 2026,
+        "bimestre": 5,
+        "receitas_ate_bimestre": 11519607227.2,
+        "despesas_liquidadas_ate_bimestre": 10693286813.68
+      },
+      {
+        "capital": "Fortaleza (CE)",
+        "codigo_ibge": 2304400,
+        "ano": 2026,
+        "bimestre": 5,
+        "receitas_ate_bimestre": 12104702525.71,
+        "despesas_liquidadas_ate_bimestre": 11898290745.65
+      }
+    ],
+    "fonte": "SICONFI/Tesouro Nacional — RREO Anexo 01 (balanço orçamentário)",
+    "nota": "Receitas realizadas e despesas liquidadas acumuladas até o bimestre indicado, por capital."
+  },
+  "seguranca": {
+    "serie": [
+      {
+        "ano": 2017,
+        "taxa_100mil": 31.8
+      },
+      {
+        "ano": 2019,
+        "taxa_100mil": 21.7
+      },
+      {
+        "ano": 2023,
+        "taxa_100mil": 21.2
+      }
+    ],
+    "homicidios_2023": 45747,
+    "fonte": "Resumo curado do Atlas da Violência 2025 (Ipea/Fórum Brasileiro de Segurança Pública)",
+    "nota": "Taxa nacional; a do seu município pode ser bem diferente — o Atlas traz o recorte por cidade."
+  },
+  "pedagios_acidentes": {
+    "prf": [
+      {
+        "ano": 2024,
+        "sinistros": 73201,
+        "mortes": 6163,
+        "feridos": 84587
+      },
+      {
+        "ano": 2025,
+        "sinistros": 72483,
+        "mortes": 6044,
+        "feridos": 83483
+      }
+    ],
+    "pedagios": "Nas rodovias federais concedidas, a tarifa de pedágio varia por praça e categoria do veículo; a ANTT publica as tarifas vigentes de cada concessão.",
+    "fonte": "Resumo curado do balanço estatístico da PRF; pedágios: ANTT",
+    "nota": "Sinistros só nas rodovias federais fiscalizadas pela PRF."
+  },
+  "ncm_importacao": {
+    "impostos": [
+      {
+        "nome": "Imposto de Importação (II)",
+        "aliquota": "0% a 35% conforme o NCM (média perto de 11%)"
+      },
+      {
+        "nome": "IPI",
+        "aliquota": "varia por produto (0% a 30%+)"
+      },
+      {
+        "nome": "PIS/Cofins-Importação",
+        "aliquota": "2,1% + 9,65% (regra geral)"
+      },
+      {
+        "nome": "ICMS",
+        "aliquota": "17% a 20% conforme o estado"
+      },
+      {
+        "nome": "Taxa Siscomex",
+        "aliquota": "valor fixo por declaração de importação"
+      },
+      {
+        "nome": "AFRMM (marítimo)",
+        "aliquota": "8% sobre o frete internacional"
+      }
+    ],
+    "exemplos_ncm": [
+      {
+        "capitulo": "85",
+        "produto": "eletrônicos e celulares",
+        "ii_tipico": "até 16%"
+      },
+      {
+        "capitulo": "84",
+        "produto": "máquinas e computadores",
+        "ii_tipico": "0% a 14%"
+      },
+      {
+        "capitulo": "87",
+        "produto": "veículos e peças",
+        "ii_tipico": "até 35%"
+      },
+      {
+        "capitulo": "61/62",
+        "produto": "roupas e vestuário",
+        "ii_tipico": "até 35%"
+      },
+      {
+        "capitulo": "33",
+        "produto": "cosméticos e perfumes",
+        "ii_tipico": "até 16%"
+      },
+      {
+        "capitulo": "95",
+        "produto": "brinquedos e jogos",
+        "ii_tipico": "até 20%"
+      }
+    ],
+    "compras_internacionais": "Em compras de até US$ 50 pelo Remessa Conforme, o imposto de importação é de 20%, mais o ICMS do estado.",
+    "fonte": "Tabela curada resumida (TIPI/Receita Federal)",
+    "nota": "Estimativa: a alíquota exata depende do NCM de 8 dígitos do produto — confira na TIPI antes de importar."
+  },
+  "foto_dia": {
+    "id": 683,
+    "autor": "ahmadreza sajadi",
+    "imagem": "https://picsum.photos/id/683/800/500",
+    "pagina": "https://unsplash.com/photos/55xd_uiUYEE",
+    "fonte": "Lorem Picsum (foto do Unsplash)"
+  }
 }
