@@ -1,7 +1,7 @@
 /* Ares — service worker: abre offline com os últimos dados salvos.
    Segurança: só guarda respostas OK; nada de terceiros em
    "cache primeiro" eterno (fontes são rede primeiro). */
-const CACHE = "ares-v11";
+const CACHE = "ares-v12";
 const ESSENCIAIS = ["./", "index.html", "dados.json", "manifest.webmanifest",
   "astronomy.browser.min.js", "qrcode.min.js"];
 /* three.min.js, estrelas.js, espaco3d.js, mapa.js, maplibre-gl.js/.css,
@@ -56,18 +56,4 @@ self.addEventListener("fetch", evento => {
     );
   }
   // APIs ao vivo: direto na rede, sem cache (dado velho não serve).
-});
-
-/* Avisos por tópico (Lote 6): só aparecem se o usuário assinar no card. */
-self.addEventListener("push", evento => {
-  let d = {}; try { d = evento.data.json(); } catch (e) {}
-  evento.waitUntil(self.registration.showNotification(d.titulo || "Ares", {
-    body: d.texto || "", icon: "icon-192.png", tag: d.topico || "ares",
-    data: { url: d.url || "./" } }));
-});
-self.addEventListener("notificationclick", evento => {
-  evento.notification.close();
-  evento.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true })
-    .then(cs => { for (const c of cs) if ("focus" in c) return c.focus();
-      return clients.openWindow(evento.notification.data.url); }));
 });

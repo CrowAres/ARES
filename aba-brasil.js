@@ -342,6 +342,7 @@
       var chave = par[0], d = loterias[chave];
       var dezenasEl = $("ex-lot-" + chave + "-dezenas");
       var detalheEl = $("ex-lot-" + chave + "-detalhe");
+      if (!detalheEl || !dezenasEl) return; /* card fora no enxugamento */
       if (!d || !Array.isArray(d.dezenas) || !d.dezenas.length) {
         detalheEl.textContent = "Resultado ainda não chegou pelo robô " +
           "diário — volta na próxima atualização.";

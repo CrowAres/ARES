@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://js.sentry-cdn.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https: blob:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org https://ares-relay.crowares.workers.dev https://api.dicionario-aberto.net https://api.mymemory.translated.net https://parallelum.com.br https://olinda.bcb.gov.br https://dadosabertos.camara.leg.br https://legis.senado.leg.br https://servicodados.ibge.gov.br https://marine-api.open-meteo.com https://flood-api.open-meteo.com https://archive-api.open-meteo.com https://api.spaceflightnewsapi.net https://gutendex.com https://archive.org https://openlibrary.org https://www.freetogame.com https://pokeapi.co https://lichess.org https://api.scryfall.com https://www.themealdb.com https://opentdb.com https://uselessfacts.jsph.pl https://geocoding-api.open-meteo.com https://paleobiodb.org https://api.chess.com https://pt.wiktionary.org https://musicbrainz.org https://itunes.apple.com https://v2.jokeapi.dev https://world.openfoodfacts.org https://www.thecocktaildb.com https://www.gdacs.org https://api.gbif.org https://terrabrasilis.dpi.inpe.br https://its.mobilidade.rio https://ares-push.crowares.workers.dev https://gateway.umami.is https://o4512640332201984.ingest.us.sentry.io wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://js.sentry-cdn.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https: blob:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://api.nasa.gov https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://services.swpc.noaa.gov https://hacker-news.firebaseio.com https://api.open-meteo.com https://earthquake.usgs.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://viacep.com.br https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org https://ares-relay.crowares.workers.dev https://api.dicionario-aberto.net https://api.mymemory.translated.net https://www.freetogame.com https://www.themealdb.com https://gateway.umami.is https://o4512640332201984.ingest.us.sentry.io wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Sentry: só monitoramento de erro. O loader é preguiçoso (o SDK
      completo só baixa se um erro acontecer) e assíncrono, para não travar
@@ -715,7 +715,6 @@ window.sentryOnLoad = function () {
       <button class="aba" type="button" role="tab" id="aba-ceu" data-categoria="ceu" data-nome="Céu e clima" aria-controls="painel-ceu" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 18.5h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 6.7 12 3.6 3.6 0 0 0 6.5 18.5Z"/><path d="M17.5 4.5v2M20.5 6l-1.4 1.4"/></svg><span>Céu e clima</span></button>
       <button class="aba" type="button" role="tab" id="aba-espaco" data-categoria="espaco" data-nome="Espaço" aria-controls="painel-espaco" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-18 12 12)"/></svg><span>Espaço</span></button>
       <button class="aba" type="button" role="tab" id="aba-cultura" data-categoria="cultura" data-nome="Cultura" aria-controls="painel-cultura" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 18V5.5M20 18H6.5"/></svg><span>Cultura</span></button>
-      <button class="aba" type="button" role="tab" id="aba-biblioteca" data-categoria="biblioteca" data-nome="Biblioteca" aria-controls="painel-biblioteca" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16M9.5 4v16M5 4h4.5M5 20h4.5M13.5 5l4.6 14.4M12 6.2l4.6-1.4M16.4 20.6 12 22"/></svg><span>Biblioteca</span></button>
       <button class="aba" type="button" role="tab" id="aba-curiosidades" data-categoria="curiosidades" data-nome="Curiosidades ao vivo" aria-controls="painel-curiosidades" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Curiosidades ao vivo</span></button>
       <button class="aba" type="button" role="tab" id="aba-utilidades" data-categoria="utilidades" data-nome="Utilidades" aria-controls="painel-utilidades" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Utilidades</span></button>
     </nav>
@@ -1148,10 +1147,6 @@ window.sentryOnLoad = function () {
       <ul class="lista" id="hackernews"><li class="detail">buscando destaques…</li></ul>
     </section>
   </div>
-  </section>
-
-  <section class="categoria" data-categoria="biblioteca" role="tabpanel" id="painel-biblioteca" aria-labelledby="aba-biblioteca" hidden>
-  <h2>Biblioteca</h2>
   </section>
 
   <section class="categoria" data-categoria="curiosidades" role="tabpanel" id="painel-curiosidades" aria-labelledby="aba-curiosidades" hidden>
@@ -2651,14 +2646,9 @@ registrar("espaco", async () => {
    3) Busca: AresCatalogo.registrar([{ titulo: "texto exato do
       .label", aba: ctx.categoria, sinonimos: "palavras prováveis" }])
       (ctx.catalogo). Sem registrar, só aparece após abrir a aba.
-   4) Extra: extra-loteN-<aba>.js expõe AresExtraLoteN<Aba> =
-      { iniciar(ctx) }, ctx = ctxAba(aba) + { categoria }. Baixa só
-      ao abrir a aba, após o principal, em sequência; ausente/erro
-      não quebra a aba.
    ================================================================ */
 const NOMES_ABAS = { agora: "Agora", dinheiro: "Dinheiro", brasil: "Brasil",
-  ceu: "Céu e clima", espaco: "Espaço", cultura: "Cultura",
-  biblioteca: "Biblioteca", curiosidades: "Curiosidades ao vivo",
+  ceu: "Céu e clima", espaco: "Espaço", cultura: "Cultura", curiosidades: "Curiosidades ao vivo",
   utilidades: "Utilidades", hub: "Hub", olympus: "Olympus" };
 const normalizarTexto = s => String(s ?? "").normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -2982,11 +2972,32 @@ document.querySelector(".wrap").addEventListener("click", e => {
   if (card && !e.target.closest("a, button, input, select, textarea, label"))
     definirExpandido(card, true);
 });
+/* Enxugamento (21/12/2026): só o essencial de cada aba fica.
+   Cards fora da lista são removidos ao nascer; o código deles
+   continua nos módulos (arquivado/reversível), só não aparece
+   nem entra na busca. Lista completa em arquivo-lotes/. */
+const CARDS_FORA = new Set(["Ano em progresso", "Aurora agora", "Bancos e Pix — códigos", "Bichos e plantas perto de você", "Boletim Focus · o que o mercado espera", "Buscar livros", "CDI", "CO₂ do planeta", "Calor e conforto", "Carta de Magic do dia", "Chance de arco-íris", "Cometas da vez", "Contador de texto", "Câmara dos Deputados — proposições recentes", "De onde é este DDD?", "Dólar nos últimos 30 dias", "Estação do ano", "Ethereum", "Exoplaneta do dia", "Fato inútil do dia (em inglês)", "Fórmula 1", "Gorjeta e divisão da conta", "Idade exata", "Instalar o Ares como app", "Libra", "Livro do dia", "Lotofácil", "Lua detalhada — distância da Terra", "Mar e ondas", "Medo e Ganância · cripto", "Neste dia, o clima", "Notícias do espaço", "Obra de arte do dia", "Ouro", "Pessoas no espaço agora", "Pokémon do dia", "Poupança x CDI", "Prata", "Próxima chuva de meteoros", "Puzzle de xadrez do dia", "Queimadas no Brasil", "Quina", "Quiz rápido (em inglês)", "Rios e cheia", "Salário mínimo no tempo", "Satélites passando", "Senado — matérias recentes", "Simulador de juros compostos", "Sua cidade em números", "Tabela FIPE · quanto vale o carro", "Tecnologia · Hacker News", "Tempestade solar", "Timemania", "Top 10 criptos", "Validador de CPF e CNPJ", "Vulcões em atividade"]);
+function podarCard(card) {
+  if (card && CARDS_FORA.has(tituloDoCard(card))) { card.remove(); return true; }
+  return false;
+}
+let podaAgendada = false;
+function limparSubsecoesVazias() {
+  if (podaAgendada) return; podaAgendada = true;
+  setTimeout(() => { podaAgendada = false;
+    document.querySelectorAll(".categoria .card").forEach(podarCard);
+    document.querySelectorAll(".categoria h3.sub").forEach(h => {
+      const grade = h.nextElementSibling;
+      const vazia = !grade || !grade.querySelector(".card");
+      h.hidden = vazia; if (grade) grade.hidden = vazia;
+    });
+  }, 60);
+}
 /* cards que nascem depois entram no sistema sozinhos */
 const previaFila = new Set();
 let previaAgendado = false;
 function agendarProcessamento(card) {
-  if (!card) return;
+  if (!card || podarCard(card)) { limparSubsecoesVazias(); return; }
   previaFila.add(card);
   if (previaAgendado) return;
   previaAgendado = true;
@@ -3008,7 +3019,10 @@ new MutationObserver(mutacoes => {
     if (pai) agendarProcessamento(pai);
   }
 }).observe(document.querySelector(".wrap"), { childList: true, subtree: true });
-document.querySelectorAll(".categoria .card").forEach(processarCard);
+document.querySelectorAll(".categoria .card").forEach(c => {
+  if (!podarCard(c)) processarCard(c);
+});
+limparSubsecoesVazias();
 
 /* ---------- navegação até um card (busca, favorito, atalho) ---------- */
 function irParaCard(titulo, aba) {
@@ -3155,15 +3169,13 @@ if ($("busca-resultados")) {
   });
 }
 
-/* ---------- atalhos do ícone (?atalho=busca|biblioteca|qr) ---------- */
+/* ---------- atalhos do ícone (?atalho=busca|qr) ---------- */
 function tratarAtalho() {
   try {
     const atalho = new URLSearchParams(location.search).get("atalho");
     if (!atalho) return;
     history.replaceState(null, "", location.pathname + location.hash);
     if (atalho === "busca") abrirBusca();
-    else if (atalho === "biblioteca")
-      irParaCard("Biblioteca do Ares", "biblioteca");
     else if (atalho === "qr" || atalho === "utilidades")
       irParaCard("Gerador de QR Code", "utilidades");
     else if (NOMES_ABAS[atalho]) abrirAba(atalho);
@@ -3184,35 +3196,12 @@ function ctxAba(categoria) {
     secao: document.querySelector('.categoria[data-categoria="' + categoria + '"]')
   };
 }
-/* módulos extra preguiçosos por aba (lotes 2-6): só baixam ao abrir
-   a aba, depois do módulo principal. Global de cada arquivo:
-   "AresExtra" + nome sem "extra-"/".js", cada parte capitalizada
-   (extra-lote2-ceu.js -> AresExtraLote2Ceu). Contrato no LOTE 1. */
-const MODULOS_EXTRA = {
-  agora: ["extra-lote2-agora.js", "extra-lote4-agora.js"],
-  dinheiro: ["extra-lote2-dinheiro.js", "extra-lote3-dinheiro.js",
-             "extra-lote4-dinheiro.js"],
-  brasil: ["extra-lote2-brasil.js", "extra-lote4-brasil.js",
-           "extra-lote5-brasil.js", "extra-lote6-brasil.js"],
-  ceu: ["extra-lote2-ceu.js", "extra-lote4-ceu.js", "extra-lote6-ceu.js"],
-  espaco: ["extra-lote2-espaco.js", "extra-lote4-espaco.js"],
-  cultura: ["extra-lote2-cultura.js", "extra-lote3-cultura.js",
-            "extra-lote4-cultura.js", "extra-lote5-cultura.js"],
-  curiosidades: ["extra-lote2-curiosidades.js", "extra-lote6-curiosidades.js"],
-  utilidades: ["extra-lote3-utilidades.js", "extra-lote6-utilidades.js"]
-};
-function globalExtra(arquivo) {
-  return "AresExtra" + arquivo.replace(/^extra-/, "").replace(/\.js$/, "")
-    .split("-").map(parte => parte.charAt(0).toUpperCase() + parte.slice(1))
-    .join("");
-}
 [["agora", "aba-agora.js", "AresAbaAgora"],
  ["dinheiro", "aba-dinheiro.js", "AresAbaDinheiro"],
  ["brasil", "aba-brasil.js", "AresAbaBrasil"],
  ["ceu", "aba-ceu.js", "AresAbaCeu"],
  ["espaco", "aba-espaco.js", "AresAbaEspaco"],
  ["cultura", "aba-cultura.js", "AresAbaCultura"],
- ["biblioteca", "aba-biblioteca.js", "AresAbaBiblioteca"],
  ["curiosidades", "aba-curiosidades.js", "AresAbaCuriosidades"],
  ["utilidades", "aba-utilidades.js", "AresAbaUtilidades"]
 ].forEach(([categoria, arquivo, global]) => {
@@ -3222,18 +3211,7 @@ function globalExtra(arquivo) {
         const r = window[global].iniciar(ctxAba(categoria));
         if (r && r.catch) r.catch(() => { /* módulo falha sozinho */ });
       }
-    } catch (e) { /* idem; os extras ainda tentam */ }
-    /* extras: depois do principal, em sequência, sem travar a
-       renderização; ausente/erro pula e a aba segue viva */
-    for (const extra of MODULOS_EXTRA[categoria] || []) {
-      try {
-        if (await carregarBiblioteca(extra) && window[globalExtra(extra)]) {
-          const r = window[globalExtra(extra)]
-            .iniciar(Object.assign(ctxAba(categoria), { categoria }));
-          if (r && r.catch) r.catch(() => { /* extra falha sozinho */ });
-        }
-      } catch (e) { /* idem */ }
-    }
+    } catch (e) { /* módulo falha sozinho */ }
   });
 });
 

@@ -203,8 +203,9 @@
   }
 
   function falharLua() {
-    el("ex-agora-lua-distancia").textContent = "—";
-    el("ex-agora-lua-detalhe").textContent =
+    var dist = el("ex-agora-lua-distancia"), det = el("ex-agora-lua-detalhe");
+    if (dist) dist.textContent = "—";
+    if (det) det.textContent =
       "Não consegui carregar o cálculo da Lua agora. Tente de novo mais tarde.";
     var caixa = el("ex-agora-lua-horarios");
     if (caixa) caixa.textContent = "";
@@ -538,7 +539,8 @@
       .catch(function () {
         try { desenharEstacoes(marcosAproximados(new Date()), true); }
         catch (e) {
-          el("ex-agora-estacao-detalhe").textContent =
+          var detEst = el("ex-agora-estacao-detalhe");
+          if (detEst) detEst.textContent =
             "Não consegui calcular a estação agora.";
         }
         falharLua();

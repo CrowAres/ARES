@@ -158,15 +158,12 @@ class TestaDadosJson(unittest.TestCase):
         cls.dados = json.loads((RAIZ / "dados.json").read_text("utf-8"))
 
     def test_chaves_e_tipos(self):
+        # enxugamento: só campos dos cards que ficaram
         esperado = {"atualizado_em": str, "fonte": str, "cotacoes": dict,
                     "noticias": list, "asteroides": list,
-                    "pessoas_espaco": dict, "megasena": dict, "co2": dict,
-                    "musicas": list, "animes": list, "formula1": dict,
+                    "megasena": dict, "musicas": list, "animes": list,
                     "palavra_dia": dict, "bolsas": list,
-                    "combustiveis": dict, "loterias": dict,
-                    "alertas_inmet": list, "queimadas": dict,
-                    "satelites": dict, "exoplaneta": dict,
-                    "cometas": list, "vulcoes": list,
+                    "combustiveis": dict, "alertas_inmet": list,
                     "populacao": dict, "jogos_gratis": list}
         for chave, tipo in esperado.items():
             self.assertIn(chave, self.dados)
@@ -271,10 +268,8 @@ class TestaFontesNovas(unittest.TestCase):
 
     # ---- formato gravado no dados.json (None/[] = fonte caiu no dia)
     def test_campos_novos_presentes(self):
-        for chave in ("palavra_dia", "bolsas", "combustiveis", "loterias",
-                      "alertas_inmet", "queimadas", "satelites",
-                      "exoplaneta", "cometas", "vulcoes", "populacao",
-                      "jogos_gratis"):
+        for chave in ("palavra_dia", "bolsas", "combustiveis",
+                      "alertas_inmet", "populacao", "jogos_gratis"):
             self.assertIn(chave, self.dados)
 
     def test_bolsas_e_combustiveis_faixas(self):

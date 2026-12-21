@@ -10,7 +10,7 @@
  *                                          tela de baixar (modo-site, zero
  *                                          busca de dados), o Hub abrindo
  *                                          sem baixar módulo e os 11 painéis
- *                                          (Hub, Olympus e 9 abas), sem erro.
+ *                                          (Hub, Olympus e 8 abas), sem erro.
  *   node scripts/testar.mjs --servir 4173  só serve a pasta (para o Lighthouse
  *                                          do workflow apontar para cá).
  *   node scripts/testar.mjs --lighthouse relatorio.json
@@ -35,7 +35,7 @@ import { gzipSync } from "node:zlib";
 
 const RAIZ = dirname(dirname(fileURLToPath(import.meta.url)));
 const CATEGORIAS = ["hub", "olympus", "agora", "dinheiro", "brasil", "ceu", "espaco",
-                    "cultura", "biblioteca", "curiosidades", "utilidades"];
+                    "cultura", "curiosidades", "utilidades"];
 
 let falhas = 0;
 function ok(condicao, mensagem) {
@@ -109,7 +109,7 @@ function testeSintaxe() {
 
   /* fonte das palavras do aplicativo: pilha do sistema (--fonte).
      Cinzel/Cormorant só na tela de baixar (#porta, design aprovado) —
-     a logo ARES é imagem; o leitor de livros mora em aba-biblioteca.js. */
+     a logo ARES é imagem. */
   ok(html.includes("--fonte: system-ui, -apple-system") &&
      html.includes("font-family: var(--fonte);"),
      "aplicativo usa a fonte do sistema (--fonte)");
@@ -119,10 +119,9 @@ function testeSintaxe() {
 
   const dados = JSON.parse(readFileSync(join(RAIZ, "dados.json"), "utf8"));
   for (const chave of ["atualizado_em", "cotacoes", "noticias", "asteroides",
-                       "pessoas_espaco", "megasena", "co2", "musicas",
-                       "animes", "formula1", "palavra_dia", "bolsas", "combustiveis",
-                       "loterias", "alertas_inmet", "queimadas", "satelites",
-                       "exoplaneta", "cometas", "vulcoes", "populacao",
+                       "megasena", "musicas",
+                       "animes", "palavra_dia", "bolsas", "combustiveis",
+                       "alertas_inmet", "populacao",
                        "jogos_gratis"]) {
     ok(chave in dados, `dados.json tem a chave "${chave}"`);
   }
@@ -132,9 +131,9 @@ function testeSintaxe() {
      manifesto.icons.length >= 2,
      "manifest.webmanifest: display standalone e ícones presentes");
   const atalhos = (manifesto.shortcuts || []).map(a => a.url).join(" ");
-  ok(atalhos.includes("atalho=busca") && atalhos.includes("atalho=biblioteca") &&
-     atalhos.includes("atalho=qr"),
-     "manifest: atalhos do ícone (busca, biblioteca, QR)");
+  ok(atalhos.includes("atalho=busca") && atalhos.includes("atalho=qr") &&
+     !atalhos.includes("biblioteca"),
+     "manifest: atalhos do ícone (busca, QR; sem Biblioteca)");
   ok(manifesto.icons.every(i => i.src.startsWith("data:image/png")),
      "manifest: ícones continuam data URI");
 
@@ -147,28 +146,16 @@ function testeSintaxe() {
      html.includes('carregarBiblioteca("catalogo-busca.js")') &&
      !html.includes('src="catalogo-busca.js"'),
      "prévia/catálogo expostos; catálogo só baixa ao abrir a busca");
-  const extrasEsperados = [
-    "extra-lote2-agora.js", "extra-lote4-agora.js",
-    "extra-lote2-dinheiro.js", "extra-lote3-dinheiro.js",
-    "extra-lote4-dinheiro.js", "extra-lote2-brasil.js",
-    "extra-lote4-brasil.js", "extra-lote5-brasil.js", "extra-lote6-brasil.js",
-    "extra-lote2-ceu.js", "extra-lote4-ceu.js", "extra-lote6-ceu.js",
-    "extra-lote2-espaco.js", "extra-lote4-espaco.js",
-    "extra-lote2-cultura.js", "extra-lote3-cultura.js",
-    "extra-lote4-cultura.js", "extra-lote5-cultura.js",
-    "extra-lote2-curiosidades.js", "extra-lote6-curiosidades.js",
-    "extra-lote3-utilidades.js", "extra-lote6-utilidades.js"];
-  const extrasFaltando = extrasEsperados.filter(n => !html.includes(n));
-  ok(extrasFaltando.length === 0,
-     "registro dos 22 módulos extra no index" +
-     (extrasFaltando.length ? ` — faltam: ${extrasFaltando.join(", ")}` : ""));
+  ok(!html.includes("extra-lote") && !html.includes("aba-biblioteca") &&
+     !html.includes('data-categoria="biblioteca"'),
+     "sem módulos dos lotes da tarde nem aba Biblioteca (enxugamento)");
   /* catálogo da busca: existe, parseia e cobre os cards atuais.
-     Módulos extra NÃO são exigidos aqui (podem ainda não existir). */
+     Só o essencial que ficou (54 cards). */
   const janelaCatalogo = {};
   new Function("window",
     readFileSync(join(RAIZ, "catalogo-busca.js"), "utf8"))(janelaCatalogo);
   const catalogo = janelaCatalogo.AresCatalogoBase || [];
-  ok(catalogo.length >= 100 &&
+  ok(catalogo.length === 54 &&
      catalogo.every(e => Array.isArray(e) && e[0] && e[1]),
      `catalogo-busca.js: ${catalogo.length} cards indexados`);
 
@@ -351,8 +338,8 @@ async function testeNavegador() {
           ? ` — ${vigiaSite.errosConsole.join(" | ")}` : ""));
     await contextoSite.close();
 
-    /* ---- 2) modo-app: app instalado, Hub + Olympus + 9 abas ---- */
-    console.log("== Navegador: app instalado (modo-app), Hub e os 11 painéis ==");
+    /* ---- 2) modo-app: app instalado, Hub + Olympus + 8 abas ---- */
+    console.log("== Navegador: app instalado (modo-app), Hub e os 10 painéis ==");
     const contextoApp = await navegador.newContext({
       viewport: { width: 390, height: 844 },
       locale: "pt-BR", timezoneId: "America/Sao_Paulo",
@@ -654,10 +641,11 @@ async function testeNavegador() {
     ok(await paginaApp.locator("#qr-texto").isVisible(),
        "Utilidades: Abrir mostra a ferramenta de QR");
 
-    /* extras: foram tentados ao abrir as abas; ausência não quebra */
-    const extrasPedidos = pedidos.filter(p => p.startsWith("/extra-"));
-    ok(extrasPedidos.length >= 3,
-       `módulos extra tentados ao abrir as abas (${extrasPedidos.length} pedidos)`);
+    /* enxugamento: nenhum módulo extra/Biblioteca é pedido */
+    const extrasPedidos = pedidos.filter(p => p.startsWith("/extra-") ||
+      p === "/aba-biblioteca.js");
+    ok(extrasPedidos.length === 0,
+       `nenhum módulo dos lotes/Biblioteca pedido (${extrasPedidos.length})`);
 
     /* ajustes: tema, fonte, movimento, alvos — e persistência */
     await irParaAba("hub");
