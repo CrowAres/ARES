@@ -457,8 +457,9 @@
     var lista = [];
     var custom = textoSeguro(inst.opcoes.fonteAvioes, 300);
     if (custom && urlPermitida(custom.replace(/\{lat\}|\{lon\}|\{raio\}/g, "0"),
-        ["api.airplanes.live", "opendata.adsb.fi", "api.adsb.lol", "opensky-network.org"])) {
-      lista.push({ nome: "fonte configurada", intervalo: 20000, tipo: "v2",
+        ["api.airplanes.live", "opendata.adsb.fi", "api.adsb.lol", "opensky-network.org",
+         "ares-relay.crowares.workers.dev"])) {
+      lista.push({ nome: "relay do Ares", intervalo: 30000, tipo: "v2",
         url: custom.replace("{lat}", lat).replace("{lon}", lon).replace("{raio}", raio) });
     }
     lista.push(

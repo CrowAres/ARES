@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org https://ares-relay.crowares.workers.dev https://gateway.umami.is wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Umami: contagem de visitas sem cookies nem rastrear pessoa.
+     data-domains evita contar testes locais. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="7eb9a7fc-fa56-4352-bbc0-cfdb2dbd46a5" data-domains="crowares.github.io"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Ares</title>
 <meta name="theme-color" content="#050505">
@@ -866,6 +869,8 @@ function pausarVivos(exceto) {
 }
 function abrirAba(categoria) {
   const primeiraVez = !categoriasAbertas.has(categoria);
+  /* Umami: só o nome da aba, nada pessoal. */
+  try { if (window.umami) window.umami.track("aba-" + categoria); } catch (e) {}
   pausarVivos(categoria);
   abaAtiva = categoria;
   document.querySelectorAll(".aba").forEach(botao => {
@@ -1970,11 +1975,17 @@ async function carregarDengue(lat, lon) {
     const normalizar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
     const achado = municipios.find(m => normalizar(m.nome) === normalizar(cidade));
     if (!achado) throw new Error("município não encontrado");
-    const url = "https://info.dengue.mat.br/api/alertcity?geocode=" + achado.codigo_ibge +
-      "&disease=dengue&format=json";
-    /* Sem proxy de terceiros: se a InfoDengue bloquear a leitura direta,
-       o card mostra o aviso com link (nada passa por intermediário). */
-    const dados = await buscarJSON(url, 20000);
+    /* Relay próprio na Cloudflare (a InfoDengue não libera CORS);
+       se o relay falhar, tenta direto e, por fim, o aviso com link. */
+    let dados;
+    try {
+      dados = await buscarJSON(
+        "https://ares-relay.crowares.workers.dev/dengue?geocode=" + achado.codigo_ibge, 20000);
+    } catch (eRelay) {
+      dados = await buscarJSON(
+        "https://info.dengue.mat.br/api/alertcity?geocode=" + achado.codigo_ibge +
+        "&disease=dengue&format=json", 20000);
+    }
     const ultimo = dados[dados.length - 1];
     const niveis = { 1: "verde · baixo", 2: "amarelo · atenção",
       3: "laranja · alerta", 4: "vermelho · epidemia" };
@@ -2079,7 +2090,8 @@ registrar("curiosidades", async () => {
   if (await carregarBiblioteca("mapa.js") && window.AresMapa) {
     const p = posicaoAtual || {};
     window.AresMapa.iniciarAvioes($("mapa-avioes"),
-      { lat: p.latitude, lon: p.longitude, listaEl: $("avioes-lista") });
+      { lat: p.latitude, lon: p.longitude, listaEl: $("avioes-lista"),
+        fonteAvioes: "https://ares-relay.crowares.workers.dev/avioes?lat={lat}&lon={lon}&raio={raio}" });
   }
 });
 registrar("espaco", async () => {

@@ -1,0 +1,254 @@
+/* Ares — relay próprio (Cloudflare Worker "ares-relay").
+   Busca server-side as fontes que o navegador não alcança:
+   - GET /avioes?lat=&lon=&raio=  (raio em milhas náuticas)
+     Fontes ADS-B gratuitas em cadeia: adsb.lol -> OpenSky -> adsb.fi.
+     Devolve { ac: [...] } no formato que o mapa.js já entende.
+   - GET /dengue?geocode=XXXXXXX  (código IBGE de 7 dígitos)
+     InfoDengue (Fiocruz), devolve a lista semanal enxuta.
+   Segurança: só GET, só rotas conhecidas, parâmetros validados,
+   destinos em lista fechada (nunca proxy aberto), CORS só para a
+   origem do Ares, cache curto para não martelar as fontes. */
+
+const ORIGEM_PERMITIDA = "https://crowares.github.io";
+const UA = "AresRelay/1.0 (+https://crowares.github.io/ARES/)";
+
+function cabecalhos(origem) {
+  const h = {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "public, max-age=30",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "no-referrer",
+  };
+  if (origem === ORIGEM_PERMITIDA) {
+    h["access-control-allow-origin"] = ORIGEM_PERMITIDA;
+    h["vary"] = "Origin";
+  }
+  return h;
+}
+
+function responder(origem, status, corpo, cacheSegundos) {
+  const h = cabecalhos(origem);
+  if (cacheSegundos !== undefined) {
+    h["cache-control"] = "public, max-age=" + cacheSegundos;
+  }
+  return new Response(JSON.stringify(corpo), { status, headers: h });
+}
+
+function numero(v) {
+  if (v === null || v === undefined || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+function texto(v, max) {
+  if (typeof v !== "string") return undefined;
+  const t = v.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
+  return t || undefined;
+}
+
+/* Limite básico por IP dentro do isolate (o cache faz o resto). */
+const janelas = new Map();
+function dentroDoLimite(ip) {
+  const agora = Date.now();
+  const chave = ip || "sem-ip";
+  let j = janelas.get(chave);
+  if (!j || agora - j.inicio > 60000) {
+    j = { inicio: agora, n: 0 };
+    janelas.set(chave, j);
+    if (janelas.size > 5000) janelas.clear();
+  }
+  j.n += 1;
+  return j.n <= 60;
+}
+
+async function buscarJSON(url, timeoutMs) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs || 9000);
+  try {
+    const r = await fetch(url, {
+      headers: { "user-agent": UA, accept: "application/json" },
+      signal: ctrl.signal,
+      cf: { cacheTtl: 0 },
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const textoCorpo = await r.text();
+    if (textoCorpo.length > 2000000) throw new Error("resposta grande demais");
+    return JSON.parse(textoCorpo);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ---------- aviões ---------- */
+
+function enxugarAviao(a) {
+  if (!a || typeof a !== "object") return null;
+  const lat = numero(a.lat), lon = numero(a.lon);
+  if (lat === null || lon === null || lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+  const saida = { lat, lon };
+  const hex = texto(a.hex, 8); if (hex) saida.hex = hex;
+  const voo = texto(a.flight, 12); if (voo) saida.flight = voo;
+  const matricula = texto(a.r, 12); if (matricula) saida.r = matricula;
+  const tipo = texto(a.t, 8); if (tipo) saida.t = tipo;
+  if (a.alt_baro === "ground") saida.alt_baro = "ground";
+  else { const alt = numero(a.alt_baro); if (alt !== null) saida.alt_baro = alt; }
+  const gs = numero(a.gs); if (gs !== null) saida.gs = gs;
+  const rumo = numero(a.track); if (rumo !== null) saida.track = rumo;
+  return saida;
+}
+
+async function avioesAdsbLol(lat, lon, raio) {
+  const d = await buscarJSON(
+    "https://api.adsb.lol/v2/point/" + lat + "/" + lon + "/" + raio);
+  if (!d || !Array.isArray(d.ac)) throw new Error("formato inesperado");
+  return { fonte: "adsb.lol", ac: d.ac.map(enxugarAviao).filter(Boolean).slice(0, 300) };
+}
+
+async function avioesOpenSky(lat, lon, raio) {
+  const graus = Math.min(3, raio / 60);
+  const d = await buscarJSON(
+    "https://opensky-network.org/api/states/all?lamin=" + (lat - graus).toFixed(3) +
+    "&lomin=" + (lon - graus).toFixed(3) +
+    "&lamax=" + (lat + graus).toFixed(3) +
+    "&lomax=" + (lon + graus).toFixed(3), 12000);
+  if (!d || !Array.isArray(d.states)) throw new Error("formato inesperado");
+  const ac = d.states.map((s) => {
+    if (!Array.isArray(s)) return null;
+    return enxugarAviao({
+      hex: s[0], flight: s[1], lon: s[5], lat: s[6],
+      alt_baro: numero(s[7]) === null ? undefined : numero(s[7]) / 0.3048,
+      gs: numero(s[9]) === null ? undefined : numero(s[9]) / 0.514444,
+      track: s[10],
+    });
+  }).filter(Boolean).slice(0, 300);
+  return { fonte: "OpenSky Network", ac };
+}
+
+async function avioesAdsbFi(lat, lon, raio) {
+  const d = await buscarJSON(
+    "https://opendata.adsb.fi/api/v3/lat/" + lat + "/lon/" + lon + "/dist/" + raio);
+  if (!d || !Array.isArray(d.ac)) throw new Error("formato inesperado");
+  return { fonte: "adsb.fi", ac: d.ac.map(enxugarAviao).filter(Boolean).slice(0, 300) };
+}
+
+async function rotaAvioes(url, origem, ctx) {
+  const latBruto = numero(url.searchParams.get("lat"));
+  const lonBruto = numero(url.searchParams.get("lon"));
+  const raioBruto = numero(url.searchParams.get("raio"));
+  if (latBruto === null || lonBruto === null ||
+      latBruto < -90 || latBruto > 90 || lonBruto < -180 || lonBruto > 180) {
+    return responder(origem, 400, { erro: "lat/lon inválidos" }, 0);
+  }
+  const lat = Math.round(latBruto * 100) / 100;
+  const lon = Math.round(lonBruto * 100) / 100;
+  const raio = Math.min(250, Math.max(10, Math.round(raioBruto === null ? 100 : raioBruto)));
+
+  const chaveCache = new Request(
+    "https://ares-relay.cache/avioes?lat=" + lat + "&lon=" + lon + "&raio=" + raio);
+  const cache = caches.default;
+  const guardado = await cache.match(chaveCache);
+  if (guardado) {
+    const corpo = await guardado.text();
+    return new Response(corpo, { status: 200, headers: cabecalhos(origem) });
+  }
+
+  const tentativas = [avioesAdsbLol, avioesOpenSky, avioesAdsbFi];
+  for (const tentar of tentativas) {
+    try {
+      const resultado = await tentar(lat, lon, raio);
+      const corpo = JSON.stringify(resultado);
+      ctx.waitUntil(cache.put(chaveCache, new Response(corpo, {
+        headers: { "content-type": "application/json", "cache-control": "public, max-age=45" },
+      })));
+      return new Response(corpo, { status: 200, headers: cabecalhos(origem) });
+    } catch (e) { /* próxima fonte */ }
+  }
+  return responder(origem, 502, { erro: "fontes de aviões indisponíveis agora" }, 0);
+}
+
+/* ---------- dengue ---------- */
+
+async function rotaDengue(url, origem, ctx) {
+  const geocode = url.searchParams.get("geocode") || "";
+  if (!/^\d{7}$/.test(geocode)) {
+    return responder(origem, 400, { erro: "geocode inválido" }, 0);
+  }
+  const chaveCache = new Request("https://ares-relay.cache/dengue?geocode=" + geocode);
+  const cache = caches.default;
+  const guardado = await cache.match(chaveCache);
+  if (guardado) {
+    const corpo = await guardado.text();
+    const h = cabecalhos(origem);
+    h["cache-control"] = "public, max-age=3600";
+    return new Response(corpo, { status: 200, headers: h });
+  }
+  let dados;
+  try {
+    dados = await buscarJSON(
+      "https://info.dengue.mat.br/api/alertcity?geocode=" + geocode +
+      "&disease=dengue&format=json", 15000);
+  } catch (e) {
+    return responder(origem, 502, { erro: "InfoDengue indisponível agora" }, 0);
+  }
+  if (!Array.isArray(dados) || !dados.length) {
+    return responder(origem, 502, { erro: "InfoDengue sem dados para o município" }, 0);
+  }
+  /* A InfoDengue devolve da semana mais nova para a mais velha;
+     ordenamos crescente para o card ler a última como a atual. */
+  const ordenado = dados.slice().sort((a, b) =>
+    (numero(a && a.data_iniSE) || 0) - (numero(b && b.data_iniSE) || 0));
+  const enxuto = ordenado.slice(-8).map((s) => {
+    const item = {};
+    const nivel = numero(s && s.nivel); if (nivel !== null) item.nivel = nivel;
+    const casos = numero(s && s.casos_est); if (casos !== null) item.casos_est = casos;
+    const inc = numero(s && s.p_inc100k); if (inc !== null) item.p_inc100k = inc;
+    const se = numero(s && s.SE); if (se !== null) item.SE = se;
+    const ini = numero(s && s.data_iniSE); if (ini !== null) item.data_iniSE = ini;
+    return item;
+  }).filter((item) => item.nivel !== undefined);
+  if (!enxuto.length) {
+    return responder(origem, 502, { erro: "InfoDengue sem dados para o município" }, 0);
+  }
+  const corpo = JSON.stringify(enxuto);
+  ctx.waitUntil(cache.put(chaveCache, new Response(corpo, {
+    headers: { "content-type": "application/json", "cache-control": "public, max-age=21600" },
+  })));
+  const h = cabecalhos(origem);
+  h["cache-control"] = "public, max-age=3600";
+  return new Response(corpo, { status: 200, headers: h });
+}
+
+/* ---------- entrada ---------- */
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const origem = request.headers.get("Origin");
+
+    if (request.method === "OPTIONS") {
+      if (origem !== ORIGEM_PERMITIDA) {
+        return responder(origem, 403, { erro: "origem não permitida" }, 0);
+      }
+      const h = cabecalhos(origem);
+      h["access-control-allow-methods"] = "GET, OPTIONS";
+      h["access-control-allow-headers"] = "content-type";
+      h["access-control-max-age"] = "86400";
+      return new Response(null, { status: 204, headers: h });
+    }
+    if (request.method !== "GET") {
+      return responder(origem, 405, { erro: "só GET" }, 0);
+    }
+    if (origem !== null && origem !== ORIGEM_PERMITIDA) {
+      return responder(origem, 403, { erro: "origem não permitida" }, 0);
+    }
+    if (!dentroDoLimite(request.headers.get("CF-Connecting-IP"))) {
+      return responder(origem, 429, { erro: "muitas consultas; tente em instantes" }, 0);
+    }
+    if (url.pathname === "/avioes") return rotaAvioes(url, origem, ctx);
+    if (url.pathname === "/dengue") return rotaDengue(url, origem, ctx);
+    if (url.pathname === "/") {
+      return responder(origem, 200, { servico: "ares-relay", rotas: ["/avioes", "/dengue"] }, 0);
+    }
+    return responder(origem, 404, { erro: "rota desconhecida" }, 0);
+  },
+};
