@@ -8,8 +8,9 @@
  *   node scripts/testar.mjs --navegador    abre a página servida localmente num
  *                                          Chromium de verdade (Playwright):
  *                                          tela de baixar (modo-site, zero
- *                                          busca de dados) e as 9 abas no
- *                                          modo-app, sem erro de JS.
+ *                                          busca de dados), o hub Olympus
+ *                                          abrindo sem baixar módulo e as
+ *                                          10 abas no modo-app, sem erro.
  *   node scripts/testar.mjs --servir 4173  só serve a pasta (para o Lighthouse
  *                                          do workflow apontar para cá).
  *   node scripts/testar.mjs --lighthouse relatorio.json
@@ -32,7 +33,7 @@ import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const RAIZ = dirname(dirname(fileURLToPath(import.meta.url)));
-const CATEGORIAS = ["agora", "dinheiro", "brasil", "ceu", "espaco",
+const CATEGORIAS = ["olympus", "agora", "dinheiro", "brasil", "ceu", "espaco",
                     "cultura", "biblioteca", "curiosidades", "utilidades"];
 
 let falhas = 0;
@@ -210,6 +211,8 @@ async function testeNavegador() {
        "tela de baixar (#porta) visível");
     ok(!(await paginaSite.locator(".wrap").isVisible()),
        "conteúdo do painel (.wrap) escondido");
+    ok(!(await paginaSite.locator(".hub-barra").isVisible()),
+       "barra do hub escondida na tela de baixar");
     ok((await paginaSite.locator("#porta .chamada").innerText())
          .toLowerCase().includes("vive no aplicativo"),
        "frase da porta presente");
@@ -262,7 +265,7 @@ async function testeNavegador() {
     await contextoSite.close();
 
     /* ---- 2) modo-app: app instalado, as 9 abas ---- */
-    console.log("== Navegador: app instalado (modo-app) e as 9 abas ==");
+    console.log("== Navegador: app instalado (modo-app), hub e as 10 abas ==");
     const contextoApp = await navegador.newContext({
       viewport: { width: 390, height: 844 },
       locale: "pt-BR", timezoneId: "America/Sao_Paulo",
@@ -306,9 +309,32 @@ async function testeNavegador() {
     ok(await paginaApp.locator(".wrap").isVisible(),
        "conteúdo do painel visível no app");
 
+    /* hub Olympus é a tela inicial e não baixa módulo nenhum */
+    ok(await paginaApp.locator("#painel-olympus").isVisible(),
+       "hub Olympus visível ao abrir o app");
+    ok((await paginaApp.locator("#hub-atual").innerText()).toLowerCase().includes("olympus"),
+       "indicador da barra inferior mostra Olympus");
+    const modulosNaAbertura = pedidos.filter(p => p.startsWith("/aba-"));
+    ok(modulosNaAbertura.length === 0 && !pedidos.includes("/dados.json"),
+       "abrir no hub não baixa módulo de aba nem dados.json" +
+       (modulosNaAbertura.length ? ` — baixou: ${modulosNaAbertura.join(", ")}` : ""));
+
     for (const categoria of CATEGORIAS) {
-      if (categoria !== "agora") {
+      if (categoria !== "olympus") {
+        /* navegação pelo hub: abre a gaveta e escolhe a aba */
+        await paginaApp.locator("#hub-abrir").click();
+        await paginaApp.waitForTimeout(350);
+        ok(await paginaApp.locator("#hub-gaveta").isVisible() &&
+           (await paginaApp.locator("#hub-abrir")
+              .getAttribute("aria-expanded")) === "true",
+           `gaveta do hub abre antes de ir para ${categoria}`);
         await paginaApp.locator(`#aba-${categoria}`).click();
+        /* Espaço pinta os planetas e segura a thread: espera a gaveta
+           sumir de verdade, com folga, em vez de tempo fixo */
+        const fechou = await paginaApp.locator("#hub-gaveta")
+          .waitFor({ state: "hidden", timeout: 8000 })
+          .then(() => true, () => false);
+        ok(fechou, `gaveta fecha ao escolher ${categoria}`);
       }
       /* Espaço carrega three.js + cena 3D: dá mais tempo para assentar. */
       await paginaApp.waitForTimeout(categoria === "espaco" ? 3000 : 700);
@@ -330,12 +356,19 @@ async function testeNavegador() {
     const buscasDados = pedidos.filter(p => p === "/dados.json").length;
     ok(buscasDados === 1,
        `dados.json buscado uma única vez no passeio pelas abas (${buscasDados})`);
+    await paginaApp.locator("#hub-abrir").click();
+    await paginaApp.waitForTimeout(350);
     await paginaApp.locator("#aba-agora").click();
     await paginaApp.waitForTimeout(500);
     ok(pedidos.filter(p => p === "/dados.json").length === buscasDados,
        "voltar à aba Agora não busca dados.json de novo");
+    ok((await paginaApp.locator("#hub-atual").innerText()).toLowerCase().includes("agora"),
+       "indicador da barra inferior mostra a aba atual (Agora)");
 
-    /* teclado: seta direita anda de aba (acessibilidade das abas) */
+    /* teclado: seta direita anda de aba dentro da gaveta; Esc fecha
+       e devolve o foco ao botão que abriu */
+    await paginaApp.locator("#hub-abrir").click();
+    await paginaApp.waitForTimeout(350);
     await paginaApp.locator("#aba-agora").focus();
     await paginaApp.keyboard.press("ArrowRight");
     await paginaApp.waitForTimeout(300);
@@ -343,6 +376,20 @@ async function testeNavegador() {
          document.getElementById("aba-dinheiro")
            .getAttribute("aria-selected") === "true"),
        "seta direita no teclado troca de aba");
+    await paginaApp.keyboard.press("Escape");
+    await paginaApp.waitForTimeout(450);
+    ok(!(await paginaApp.locator("#hub-gaveta").isVisible()) &&
+       (await paginaApp.locator("#hub-abrir")
+          .getAttribute("aria-expanded")) === "false" &&
+       await paginaApp.evaluate(() =>
+         document.activeElement && document.activeElement.id === "hub-abrir"),
+       "Esc fecha a gaveta e devolve o foco ao botão Abas");
+
+    /* voltar ao hub pelo botão Olympus da barra inferior */
+    await paginaApp.locator("#hub-inicio").click();
+    await paginaApp.waitForTimeout(400);
+    ok(await paginaApp.locator("#painel-olympus").isVisible(),
+       "botão Olympus da barra volta ao hub");
 
     console.log(`  pedidos externos cortados de propósito: ${externosCortados}`);
     vigiaApp.conferir();

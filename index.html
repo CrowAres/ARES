@@ -253,20 +253,10 @@ window.sentryOnLoad = function () {
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-  /* abas por categoria: barra fixa no topo, rolável no celular */
-  .abas { position: sticky; top: 0; z-index: 50; display: flex; gap: 2px;
-    overflow-x: auto; scrollbar-width: none; margin-top: 6px; padding: 6px 2px 0;
-    background: rgba(5,5,5,.92); backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--borda); }
-  .abas::-webkit-scrollbar { display: none; }
-  .aba { margin: 0; padding: 10px 12px; background: transparent; box-shadow: none;
-    border: 0; border-bottom: 2px solid transparent; border-radius: 0;
-    color: var(--suave); font-family: Cinzel, Georgia, serif; font-weight: 700;
-    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
-    white-space: nowrap; flex: none; }
-  .aba:hover { color: var(--branco); filter: none; box-shadow: none; }
-  .aba[aria-selected="true"] { color: var(--branco); border-bottom-color: var(--vermelho); }
-  .aba:focus-visible { outline: 2px solid var(--vermelho); outline-offset: -2px; }
+  /* ===== hub: aba principal Olympus + gaveta com todas as abas =====
+     A barra horizontal saiu; a navegação vive numa barra inferior fixa
+     (polegar) e numa gaveta que sobe com a grade de abas. */
+  html.modo-app body { padding-bottom: 118px; }
   .categoria[hidden] { display: none; }
   .categoria h2 { margin-top: 26px; }
   /* subseções dentro das abas: subtítulo discreto, vermelho só no losango */
@@ -329,6 +319,119 @@ window.sentryOnLoad = function () {
     margin-top: 10px; }
   #e3d-fase2d { flex: none; }
 
+
+
+  /* barra inferior do hub */
+  .hub-barra { position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 90;
+    width: min(560px, calc(100% - 24px));
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    gap: 6px; padding: 7px;
+    background: rgba(10,10,10,.94); backdrop-filter: blur(10px);
+    border: 1px solid var(--borda); border-radius: 999px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.6); }
+  .hub-botao { margin: 0; padding: 10px 14px; background: transparent;
+    box-shadow: none; border: 1px solid transparent; border-radius: 999px;
+    color: var(--suave); font-family: Cinzel, Georgia, serif; font-weight: 700;
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .hub-botao:hover { color: var(--branco); filter: none; box-shadow: none; }
+  .hub-botao:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
+  #hub-inicio { justify-self: start; }
+  #hub-inicio .simbolo { color: var(--vermelho); font-size: 16px; line-height: 1; }
+  #hub-inicio.ativo { color: var(--branco); border-color: rgba(255,255,255,.22); }
+  #hub-abrir { justify-self: end; color: var(--branco);
+    border-color: rgba(255,255,255,.22); }
+  #hub-abrir svg { width: 15px; height: 15px; flex: none; }
+  .hub-atual { text-align: center; min-width: 0; padding: 0 4px;
+    font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 11px;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--suave);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hub-atual::before { content: ""; display: inline-block; width: 5px; height: 5px;
+    margin-right: 8px; vertical-align: 2px; background: var(--vermelho);
+    transform: rotate(45deg); }
+  @media (max-width: 420px) {
+    .hub-botao { padding: 10px 11px; letter-spacing: .08em; }
+    .hub-atual { font-size: 10px; letter-spacing: .1em; }
+  }
+
+  /* gaveta de abas (sobe de baixo) */
+  .hub-fundo { position: fixed; inset: 0; z-index: 95;
+    background: rgba(0,0,0,.72); opacity: 0; transition: opacity .25s ease; }
+  .hub-fundo[hidden] { display: none; }
+  .hub-fundo.visivel { opacity: 1; }
+  .hub-gaveta { position: fixed; left: 50%; bottom: 0; z-index: 96;
+    width: min(640px, 100%); max-height: 86dvh; overflow-y: auto;
+    transform: translate(-50%, 105%); visibility: hidden;
+    transition: transform .3s ease, visibility 0s linear .3s;
+    background: linear-gradient(180deg, #101010, #050505 30%);
+    border: 1px solid var(--borda); border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+    padding: 10px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -18px 50px rgba(0,0,0,.65); }
+  .hub-gaveta.aberta { transform: translate(-50%, 0); visibility: visible;
+    transition: transform .3s ease; }
+  .hub-alca { width: 44px; height: 4px; border-radius: 999px;
+    background: rgba(255,255,255,.25); margin: 2px auto 14px; }
+  .hub-gaveta-topo { display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px; }
+  .hub-gaveta-topo h2 { margin: 0; font-size: 14px; }
+  .hub-fechar { margin: 0 0 0 auto; padding: 7px 13px; background: transparent;
+    box-shadow: none; border: 1px solid rgba(255,255,255,.25);
+    color: var(--suave); font-size: 12px; letter-spacing: .1em;
+    text-transform: uppercase; }
+  .hub-fechar:hover { color: var(--branco); filter: none; box-shadow: none;
+    border-color: var(--vermelho); }
+  .hub-fechar:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
+  .abas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .aba { margin: 0; padding: 16px 8px 13px; background: rgba(255,255,255,.035);
+    box-shadow: none; border: 1px solid var(--borda); border-radius: 16px;
+    color: var(--suave); font-family: Cinzel, Georgia, serif; font-weight: 700;
+    font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 9px;
+    text-align: center; line-height: 1.35; min-height: 92px;
+    justify-content: center; }
+  .aba svg { width: 24px; height: 24px; flex: none; }
+  .aba:hover { color: var(--branco); filter: none; box-shadow: none;
+    border-color: rgba(255,255,255,.35); }
+  .aba[aria-selected="true"] { color: var(--branco);
+    border-color: rgba(225,29,46,.65);
+    background: linear-gradient(180deg, rgba(225,29,46,.10), rgba(255,255,255,.03)); }
+  .aba[aria-selected="true"] svg { color: var(--vermelho); }
+  .aba:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
+  .aba-principal { grid-column: 1 / -1; min-height: 0; padding: 15px 8px;
+    flex-direction: row; gap: 12px; font-size: 14px; letter-spacing: .22em; }
+  .aba-principal .simbolo { color: var(--vermelho); font-size: 22px; line-height: 1; }
+  @media (max-width: 380px) {
+    .abas { gap: 8px; }
+    .aba { font-size: 10.5px; padding: 13px 4px 11px; min-height: 84px; }
+  }
+
+  /* aba principal Olympus: espaço reservado, honesto */
+  .olympus-hero { text-align: center; padding: 26px 10px 8px; }
+  .olympus-simbolo { color: var(--vermelho); font-size: 44px; line-height: 1; }
+  .olympus-nome { font-family: Cinzel, Georgia, serif; font-weight: 900;
+    font-size: clamp(34px, 9vw, 54px); letter-spacing: .22em; padding-left: .22em;
+    margin-top: 12px; color: var(--branco); }
+  .olympus-frase { color: var(--suave); font-size: 15px; line-height: 1.6;
+    max-width: 430px; margin: 14px auto 0; }
+  .olympus-frase em { font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 19px; color: #d8d8d8; }
+  .hub-blocos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px; margin-top: 30px; }
+  .hub-bloco { border: 1px dashed rgba(255,255,255,.22); border-radius: 18px;
+    padding: 20px; background: rgba(255,255,255,.02); min-height: 128px; }
+  .hub-bloco h3 { font-family: Cinzel, Georgia, serif; font-weight: 700;
+    font-size: 13px; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--branco); display: flex; align-items: center; gap: 10px; }
+  .hub-bloco h3::before { content: ""; width: 6px; height: 6px; flex: none;
+    background: var(--vermelho); transform: rotate(45deg); }
+  .hub-bloco p { color: var(--suave); font-size: 14px; line-height: 1.55;
+    margin-top: 10px; }
+  .hub-em-breve { display: inline-block; margin-top: 14px; padding: 4px 11px;
+    border: 1px solid rgba(255,255,255,.25); border-radius: 999px;
+    color: var(--apagado); font-size: 11px; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase; }
 
   /* porta de entrada: no navegador só baixar; conteúdo só no app instalado */
   html.modo-site .wrap { display: none; }
@@ -397,19 +500,67 @@ window.sentryOnLoad = function () {
     <span class="logo-viva"><img class="logo" src="data:image/png;base64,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" alt="Ares" width="700" height="360"><span class="pontos atras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="pontos frente" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
   </header>
 
-  <nav class="abas" role="tablist" aria-label="Categorias do Ares">
-    <button class="aba" type="button" role="tab" id="aba-agora" data-categoria="agora" aria-controls="painel-agora" aria-selected="true" tabindex="0">Agora</button>
-    <button class="aba" type="button" role="tab" id="aba-dinheiro" data-categoria="dinheiro" aria-controls="painel-dinheiro" aria-selected="false" tabindex="-1">Dinheiro</button>
-    <button class="aba" type="button" role="tab" id="aba-brasil" data-categoria="brasil" aria-controls="painel-brasil" aria-selected="false" tabindex="-1">Brasil</button>
-    <button class="aba" type="button" role="tab" id="aba-ceu" data-categoria="ceu" aria-controls="painel-ceu" aria-selected="false" tabindex="-1">Céu e clima</button>
-    <button class="aba" type="button" role="tab" id="aba-espaco" data-categoria="espaco" aria-controls="painel-espaco" aria-selected="false" tabindex="-1">Espaço</button>
-    <button class="aba" type="button" role="tab" id="aba-cultura" data-categoria="cultura" aria-controls="painel-cultura" aria-selected="false" tabindex="-1">Cultura</button>
-    <button class="aba" type="button" role="tab" id="aba-biblioteca" data-categoria="biblioteca" aria-controls="painel-biblioteca" aria-selected="false" tabindex="-1">Biblioteca</button>
-    <button class="aba" type="button" role="tab" id="aba-curiosidades" data-categoria="curiosidades" aria-controls="painel-curiosidades" aria-selected="false" tabindex="-1">Curiosidades ao vivo</button>
-    <button class="aba" type="button" role="tab" id="aba-utilidades" data-categoria="utilidades" aria-controls="painel-utilidades" aria-selected="false" tabindex="-1">Utilidades</button>
-  </nav>
+  <!-- hub: barra inferior fixa + gaveta com todas as abas -->
+  <div class="hub-barra">
+    <button class="hub-botao ativo" type="button" id="hub-inicio" aria-label="Voltar à aba principal Olympus"><span class="simbolo" aria-hidden="true">⛧</span>Olympus</button>
+    <div class="hub-atual" id="hub-atual" aria-live="polite">Olympus</div>
+    <button class="hub-botao" type="button" id="hub-abrir" aria-expanded="false" aria-controls="hub-gaveta" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Abas</button>
+  </div>
+  <div class="hub-fundo" id="hub-fundo" hidden></div>
+  <div class="hub-gaveta" id="hub-gaveta" role="dialog" aria-modal="true" aria-labelledby="hub-gaveta-titulo" hidden>
+    <div class="hub-alca" aria-hidden="true"></div>
+    <div class="hub-gaveta-topo">
+      <h2 id="hub-gaveta-titulo">Abas do Ares</h2>
+      <button class="hub-fechar" type="button" id="hub-fechar">Fechar</button>
+    </div>
+    <nav class="abas" role="tablist" aria-label="Categorias do Ares">
+      <button class="aba aba-principal" type="button" role="tab" id="aba-olympus" data-categoria="olympus" data-nome="Olympus" aria-controls="painel-olympus" aria-selected="true" tabindex="0"><span class="simbolo" aria-hidden="true">⛧</span>Olympus</button>
+      <button class="aba" type="button" role="tab" id="aba-agora" data-categoria="agora" data-nome="Agora" aria-controls="painel-agora" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Agora</span></button>
+      <button class="aba" type="button" role="tab" id="aba-dinheiro" data-categoria="dinheiro" data-nome="Dinheiro" aria-controls="painel-dinheiro" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.5v11M15 8.6c-.6-.8-1.7-1.2-3-1.2-1.9 0-3.2 1-3.2 2.4 0 3.2 6.4 1.7 6.4 4.3 0 1.4-1.4 2.4-3.2 2.4-1.3 0-2.5-.5-3.1-1.3"/></svg><span>Dinheiro</span></button>
+      <button class="aba" type="button" role="tab" id="aba-brasil" data-categoria="brasil" data-nome="Brasil" aria-controls="painel-brasil" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 20.5 12 12 20.5 3.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><span>Brasil</span></button>
+      <button class="aba" type="button" role="tab" id="aba-ceu" data-categoria="ceu" data-nome="Céu e clima" aria-controls="painel-ceu" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 18.5h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 6.7 12 3.6 3.6 0 0 0 6.5 18.5Z"/><path d="M17.5 4.5v2M20.5 6l-1.4 1.4"/></svg><span>Céu e clima</span></button>
+      <button class="aba" type="button" role="tab" id="aba-espaco" data-categoria="espaco" data-nome="Espaço" aria-controls="painel-espaco" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-18 12 12)"/></svg><span>Espaço</span></button>
+      <button class="aba" type="button" role="tab" id="aba-cultura" data-categoria="cultura" data-nome="Cultura" aria-controls="painel-cultura" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 18V5.5M20 18H6.5"/></svg><span>Cultura</span></button>
+      <button class="aba" type="button" role="tab" id="aba-biblioteca" data-categoria="biblioteca" data-nome="Biblioteca" aria-controls="painel-biblioteca" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16M9.5 4v16M5 4h4.5M5 20h4.5M13.5 5l4.6 14.4M12 6.2l4.6-1.4M16.4 20.6 12 22"/></svg><span>Biblioteca</span></button>
+      <button class="aba" type="button" role="tab" id="aba-curiosidades" data-categoria="curiosidades" data-nome="Curiosidades ao vivo" aria-controls="painel-curiosidades" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Curiosidades ao vivo</span></button>
+      <button class="aba" type="button" role="tab" id="aba-utilidades" data-categoria="utilidades" data-nome="Utilidades" aria-controls="painel-utilidades" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Utilidades</span></button>
+    </nav>
+  </div>
 
-  <section class="categoria" data-categoria="agora" role="tabpanel" id="painel-agora" aria-labelledby="aba-agora">
+  <section class="categoria" data-categoria="olympus" role="tabpanel" id="painel-olympus" aria-labelledby="aba-olympus">
+    <div class="olympus-hero">
+      <div class="olympus-simbolo" aria-hidden="true">⛧</div>
+      <div class="olympus-nome">OLYMPUS</div>
+      <p class="olympus-frase"><em>O hub do Ares.</em><br>
+      Em construção — você decide o que vive aqui. As abas do painel
+      ficam no botão <b>Abas</b>, aqui embaixo.</p>
+    </div>
+    <!-- espaços reservados do hub: preencher um a um, sem dados falsos -->
+    <div class="hub-blocos">
+      <section class="hub-bloco" id="hub-conversa">
+        <h3>Conversa</h3>
+        <p>Espaço reservado para conversar com o Olympus por aqui.</p>
+        <span class="hub-em-breve">Em breve</span>
+      </section>
+      <section class="hub-bloco" id="hub-conexoes">
+        <h3>Conexões</h3>
+        <p>Espaço reservado para as contas e serviços conectados.</p>
+        <span class="hub-em-breve">Em breve</span>
+      </section>
+      <section class="hub-bloco" id="hub-memorias">
+        <h3>Memórias</h3>
+        <p>Espaço reservado para o que o Olympus guarda de você.</p>
+        <span class="hub-em-breve">Em breve</span>
+      </section>
+      <section class="hub-bloco" id="hub-configuracoes">
+        <h3>Configurações</h3>
+        <p>Espaço reservado para os ajustes do aplicativo.</p>
+        <span class="hub-em-breve">Em breve</span>
+      </section>
+    </div>
+  </section>
+
+  <section class="categoria" data-categoria="agora" role="tabpanel" id="painel-agora" aria-labelledby="aba-agora" hidden>
   <h2>Agora</h2>
   <div class="grid">
     <section class="card">
@@ -859,7 +1010,7 @@ const taxas = { BRL: 1, USD: null, EUR: null, GBP: null };
    inicializadores com registrar(); eles só rodam na primeira
    abertura da aba. Trocar de aba e voltar não refaz nenhuma busca.
    ================================================================ */
-let abaAtiva = "agora";
+let abaAtiva = "olympus";
 const categoriasAbertas = new Set();
 const inicializadores = {};
 function registrar(categoria, fn) {
@@ -925,6 +1076,12 @@ function abrirAba(categoria) {
   document.querySelectorAll(".categoria").forEach(secao => {
     secao.hidden = secao.dataset.categoria !== categoria;
   });
+  /* hub: nome da aba atual na barra inferior + estado do botão Olympus */
+  const botaoAtual = document.querySelector('.aba[data-categoria="' + categoria + '"]');
+  const indicador = document.getElementById("hub-atual");
+  if (indicador && botaoAtual) indicador.textContent = botaoAtual.dataset.nome || categoria;
+  const inicio = document.getElementById("hub-inicio");
+  if (inicio) inicio.classList.toggle("ativo", categoria === "olympus");
   if (primeiraVez) {
     categoriasAbertas.add(categoria);
     (inicializadores[categoria] || []).forEach(fn => {
@@ -953,8 +1110,74 @@ function abrirAba(categoria) {
     if (window.AresMapa) window.AresMapa.retomar("avioes");
   }
 }
+/* ---------- hub: gaveta de abas ----------
+   Abre pela barra inferior, fecha ao escolher, no fundo, no Fechar
+   ou com Esc; o foco entra na gaveta e volta para quem abriu. */
+const hubGaveta = document.getElementById("hub-gaveta");
+const hubFundo = document.getElementById("hub-fundo");
+const hubAbrir = document.getElementById("hub-abrir");
+let hubQuemAbriu = null;
+function hubEstaAberta() { return hubGaveta && !hubGaveta.hidden; }
+function abrirHub() {
+  if (!hubGaveta || hubEstaAberta()) return;
+  hubQuemAbriu = document.activeElement;
+  hubGaveta.hidden = false;
+  hubFundo.hidden = false;
+  requestAnimationFrame(() => {
+    hubGaveta.classList.add("aberta");
+    hubFundo.classList.add("visivel");
+  });
+  hubAbrir.setAttribute("aria-expanded", "true");
+  const atual = hubGaveta.querySelector('.aba[aria-selected="true"]');
+  (atual || document.getElementById("hub-fechar")).focus();
+}
+function fecharHub(devolverFoco = true) {
+  if (!hubGaveta || !hubEstaAberta()) return;
+  hubGaveta.classList.remove("aberta");
+  hubFundo.classList.remove("visivel");
+  hubAbrir.setAttribute("aria-expanded", "false");
+  const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(() => { hubGaveta.hidden = true; hubFundo.hidden = true; },
+             reduz ? 0 : 300);
+  if (devolverFoco) (hubQuemAbriu && hubQuemAbriu.focus ? hubQuemAbriu : hubAbrir).focus();
+}
+if (hubAbrir) hubAbrir.addEventListener("click", abrirHub);
+const hubFechar = document.getElementById("hub-fechar");
+if (hubFechar) hubFechar.addEventListener("click", () => fecharHub());
+if (hubFundo) hubFundo.addEventListener("click", () => fecharHub());
+const hubInicio = document.getElementById("hub-inicio");
+if (hubInicio) hubInicio.addEventListener("click", () => {
+  fecharHub(false);
+  abrirAba("olympus");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.addEventListener("keydown", evento => {
+  if (evento.key === "Escape" && hubEstaAberta()) {
+    evento.preventDefault();
+    fecharHub();
+  }
+});
+if (hubGaveta) hubGaveta.addEventListener("keydown", evento => {
+  if (evento.key !== "Tab") return;
+  /* foco preso na gaveta enquanto ela está aberta */
+  const focaveis = Array.from(
+    hubGaveta.querySelectorAll("button:not([disabled])"))
+    .filter(el => el.tabIndex >= 0);
+  if (!focaveis.length) return;
+  const primeiro = focaveis[0], ultimo = focaveis[focaveis.length - 1];
+  if (evento.shiftKey && document.activeElement === primeiro) {
+    evento.preventDefault(); ultimo.focus();
+  } else if (!evento.shiftKey && document.activeElement === ultimo) {
+    evento.preventDefault(); primeiro.focus();
+  }
+});
 document.querySelectorAll(".aba").forEach(botao => {
-  botao.addEventListener("click", () => abrirAba(botao.dataset.categoria));
+  botao.addEventListener("click", () => {
+    abrirAba(botao.dataset.categoria);
+    fecharHub(false);
+    hubAbrir.focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 });
 document.querySelector(".abas").addEventListener("keydown", evento => {
   const botoes = Array.from(document.querySelectorAll(".aba"));
@@ -963,9 +1186,13 @@ document.querySelector(".abas").addEventListener("keydown", evento => {
   let alvo = null;
   if (evento.key === "ArrowRight") alvo = botoes[(atual + 1) % botoes.length];
   else if (evento.key === "ArrowLeft") alvo = botoes[(atual - 1 + botoes.length) % botoes.length];
+  else if (evento.key === "ArrowDown") alvo = botoes[Math.min(atual + 3, botoes.length - 1)];
+  else if (evento.key === "ArrowUp") alvo = botoes[Math.max(atual - 3, 0)];
   else if (evento.key === "Home") alvo = botoes[0];
   else if (evento.key === "End") alvo = botoes[botoes.length - 1];
-  if (alvo) { evento.preventDefault(); alvo.focus(); abrirAba(alvo.dataset.categoria); }
+  if (alvo && alvo !== botoes[atual]) {
+    evento.preventDefault(); alvo.focus(); abrirAba(alvo.dataset.categoria);
+  }
 });
 
 /* ---------- relógio e frase ---------- */
@@ -2151,7 +2378,7 @@ registrar("espaco", async () => {
 
 /* ---------- expansão das 50 ideias (módulos por aba) ----------
    Cada aba-*.js só baixa ao abrir a aba dele e anexa seus cards
-   na seção; abrir o app carrega só o módulo da aba Agora. */
+   na seção; abrir o app (hub) não carrega módulo nenhum. */
 function ctxAba(categoria) {
   return {
     esc, urlSegura, brl, buscarJSON, buscarRobo, carregarBiblioteca,
@@ -2178,8 +2405,9 @@ function ctxAba(categoria) {
   });
 });
 
-/* abre sempre na aba Agora; as outras só carregam quando abertas */
-abrirAba("agora");
+/* abre sempre no hub Olympus, sem baixar módulo nenhum;
+   cada aba só carrega quando aberta pela gaveta */
+abrirAba("olympus");
 } /* fim do modo-app */
 
 </script>
