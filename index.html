@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
 <title>Ares</title>
 <meta name="theme-color" content="#050505">
 <meta name="description" content="Ares — hora, dinheiro, céu, notícias e curiosidades ao vivo.">
@@ -534,10 +537,27 @@
   <footer id="rodape">Cotações buscadas ao vivo toda vez que você abre o painel.</footer>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2/astronomy.browser.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
+/* Segurança: o conteúdo (e todas as chamadas de API) só inicia dentro
+   do app instalado. Na tela de baixar, nada é buscado. */
+if (document.documentElement.classList.contains("modo-app")) {
+/* Bibliotecas embutidas no próprio repositório (sem CDN de terceiros):
+   Astronomy Engine 2.1.19 e QRCode.js 1.0.0, carregadas localmente. */
+["astronomy.browser.min.js", "qrcode.min.js"].forEach(src => {
+  const el = document.createElement("script");
+  el.src = src; el.async = false;
+  document.head.appendChild(el);
+});
 const $ = id => document.getElementById(id);
+/* esc(): neutraliza HTML vindo de fora. urlSegura(): só http/https. */
+const esc = s => String(s ?? "").replace(/[&<>"']/g,
+  c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const urlSegura = u => {
+  try {
+    const x = new URL(String(u ?? ""), location.href);
+    return (x.protocol === "http:" || x.protocol === "https:") ? x.href : "#";
+  } catch (e) { return "#"; }
+};
 const brl = v => v == null || isNaN(v) ? "—" :
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const taxas = { BRL: 1, USD: null, EUR: null, GBP: null };
@@ -686,12 +706,13 @@ const descricoesClima = {
   80: "pancadas de chuva", 81: "pancadas de chuva", 82: "pancadas fortes",
   95: "tempestade", 96: "tempestade com granizo", 99: "tempestade com granizo"
 };
-$("btn-clima").addEventListener("click", () => {
+/* Coordenadas sempre arredondadas (~1 km) antes de sair do aparelho. */
+const arredondarPos = (lat, lon) => ({
+  latitude: Math.round(lat * 100) / 100,
+  longitude: Math.round(lon * 100) / 100
+});
+async function carregarClima(latitude, longitude) {
   const detalhe = $("clima-detalhe");
-  if (!navigator.geolocation) { detalhe.textContent = "Este aparelho não oferece localização."; return; }
-  detalhe.textContent = "Buscando sua localização…";
-  navigator.geolocation.getCurrentPosition(async pos => {
-    const { latitude, longitude } = pos.coords;
     try {
       const url = "https://api.open-meteo.com/v1/forecast?latitude=" + latitude + "&longitude=" + longitude +
         "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m" +
@@ -731,14 +752,23 @@ $("btn-clima").addEventListener("click", () => {
       $("ar-detalhe").textContent = "Índice de qualidade do ar (AQI) · partículas finas PM2.5: " +
         Math.round(ar.current.pm2_5) + " µg/m³";
     } catch (e) { $("ar-detalhe").textContent = "Não consegui medir o ar agora."; }
+}
+window.__aresCarregarClima = carregarClima;
+$("btn-clima").addEventListener("click", () => {
+  const detalhe = $("clima-detalhe");
+  if (!navigator.geolocation) { detalhe.textContent = "Este aparelho não oferece localização."; return; }
+  detalhe.textContent = "Buscando sua localização…";
+  navigator.geolocation.getCurrentPosition(pos => {
+    const { latitude, longitude } = arredondarPos(pos.coords.latitude, pos.coords.longitude);
+    carregarClima(latitude, longitude);
   }, () => { detalhe.textContent = "Localização não permitida. O resto do painel funciona normalmente."; });
 });
 
 /* ---------- notícias ---------- */
 function mostrarNoticias(lista) {
   $("noticias").innerHTML = lista.slice(0, 6).map(n =>
-    '<li><a href="' + n.link + '" target="_blank" rel="noopener">' + n.titulo + "</a>" +
-    (n.fonte ? ' <span class="fonte">· ' + n.fonte + "</span>" : "") + "</li>").join("");
+    '<li><a href="' + esc(urlSegura(n.link)) + '" target="_blank" rel="noopener">' + esc(n.titulo) + "</a>" +
+    (n.fonte ? ' <span class="fonte">· ' + esc(n.fonte) + "</span>" : "") + "</li>").join("");
 }
 async function carregarNoticias() {
   if (noticiasDoRobo) { mostrarNoticias(noticiasDoRobo); return; }
@@ -758,7 +788,9 @@ async function carregarNoticias() {
 }
 
 /* ---------- estação espacial ---------- */
+let issFalhas = 0, issTimer = null;
 async function iss() {
+  if (document.hidden) { agendarIss(10000); return; }
   try {
     const d = await (await fetch("https://api.wheretheiss.at/v1/satellites/25544")).json();
     const ponto = $("ponto-iss");
@@ -768,9 +800,22 @@ async function iss() {
     $("iss-detalhe").textContent = "Agora sobre latitude " + d.latitude.toFixed(1) + "°, longitude " +
       d.longitude.toFixed(1) + "° · " + Math.round(d.altitude) + " km de altura · voando a " +
       Math.round(d.velocity).toLocaleString("pt-BR") + " km/h. Atualiza a cada 10 segundos.";
-  } catch (e) { $("iss-detalhe").textContent = "Não consegui localizar a estação agora."; }
+    issFalhas = 0;
+    agendarIss(10000);
+  } catch (e) {
+    $("iss-detalhe").textContent = "Não consegui localizar a estação agora.";
+    issFalhas++;
+    agendarIss(Math.min(60000, 10000 * Math.pow(2, issFalhas)));
+  }
 }
-iss(); setInterval(iss, 10000);
+function agendarIss(ms) {
+  clearTimeout(issTimer);
+  issTimer = setTimeout(iss, ms);
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) { clearTimeout(issTimer); iss(); }
+});
+iss();
 
 /* ---------- terremotos ---------- */
 (async () => {
@@ -782,8 +827,8 @@ iss(); setInterval(iss, 10000);
       const p = f.properties;
       const quando = new Date(p.time).toLocaleString("pt-BR",
         { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-      return '<li><a href="' + p.url + '" target="_blank" rel="noopener">Magnitude ' +
-        p.mag.toFixed(1).replace(".", ",") + " — " + p.place + '</a> <span class="fonte">· ' + quando + "</span></li>";
+      return '<li><a href="' + esc(urlSegura(p.url)) + '" target="_blank" rel="noopener">Magnitude ' +
+        Number(p.mag).toFixed(1).replace(".", ",") + " — " + esc(p.place) + '</a> <span class="fonte">· ' + quando + "</span></li>";
     }).join("") : '<li class="detail">Nenhum terremoto forte nas últimas 24h. Que bom.</li>';
   } catch (e) { $("terremotos").innerHTML = '<li class="detail">Não consegui buscar os registros agora.</li>'; }
 })();
@@ -791,8 +836,9 @@ iss(); setInterval(iss, 10000);
 /* ---------- foto da NASA ---------- */
 (async () => {
   const mostrarFoto = (titulo, url, credito) => {
+    if (urlSegura(url) === "#") throw new Error("url inválida");
     $("nasa-titulo").textContent = titulo;
-    $("nasa-foto").src = url;
+    $("nasa-foto").src = urlSegura(url);
     $("nasa-foto").style.display = "block";
     $("nasa-detalhe").textContent = credito;
   };
@@ -825,7 +871,7 @@ iss(); setInterval(iss, 10000);
     $("foguetes").innerHTML = d.results.map(l => {
       const quando = new Date(l.net);
       const dias = Math.ceil((quando - Date.now()) / 864e5);
-      return "<li><strong>" + l.name + '</strong> <span class="fonte">· ' +
+      return "<li><strong>" + esc(l.name) + '</strong> <span class="fonte">· ' +
         quando.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) +
         (dias > 0 ? " · em " + dias + (dias === 1 ? " dia" : " dias") : " · hoje!") + "</span></li>";
     }).join("");
@@ -836,8 +882,6 @@ iss(); setInterval(iss, 10000);
    Expansão: 30 novidades. Cada card falha sozinho, sem quebrar
    o resto da página. Sem nenhuma chave de API no código.
    ================================================================ */
-const esc = s => String(s ?? "").replace(/[&<>"']/g,
-  c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pct = (v, casas = 2) => Number(v).toFixed(casas).replace(".", ",") + "%";
 const numBR = v => Number(v).toLocaleString("pt-BR");
 
@@ -1005,10 +1049,10 @@ function renderizarRobo(robo) {
     const lista = robo.musicas || [];
     if (!lista.length) throw new Error("sem dados");
     $("musicas").innerHTML = lista.map((m, i) =>
-      "<li>" + (m.capa ? '<img src="' + esc(m.capa) + '" alt="">' : "") +
-      '<span class="texto-item"><a href="' + esc(m.link || "#") + '" target="_blank" rel="noopener">' +
+      "<li>" + (m.capa ? '<img src="' + esc(urlSegura(m.capa)) + '" alt="">' : "") +
+      '<span class="texto-item"><a href="' + esc(urlSegura(m.link)) + '" target="_blank" rel="noopener">' +
       (i + 1) + ". " + esc(m.titulo) + '</a> <span class="fonte">· ' + esc(m.artista) + "</span></span>" +
-      (m.previa ? '<audio controls preload="none" src="' + esc(m.previa) + '"></audio>' : "") +
+      (m.previa ? '<audio controls preload="none" src="' + esc(urlSegura(m.previa)) + '"></audio>' : "") +
       "</li>").join("");
   } catch (e) { $("musicas").innerHTML = '<li class="detail">Ranking chega com o robô das 9h.</li>'; }
   // 23 · animes (robô; se vazio, tenta direto no navegador)
@@ -1039,8 +1083,8 @@ function renderizarRobo(robo) {
 }
 function mostrarAnimes(lista) {
   $("animes").innerHTML = lista.slice(0, 8).map(a =>
-    "<li>" + (a.capa ? '<img src="' + esc(a.capa) + '" alt="">' : "") +
-    '<span class="texto-item"><a href="' + esc(a.link || "#") + '" target="_blank" rel="noopener">' +
+    "<li>" + (a.capa ? '<img src="' + esc(urlSegura(a.capa)) + '" alt="">' : "") +
+    '<span class="texto-item"><a href="' + esc(urlSegura(a.link)) + '" target="_blank" rel="noopener">' +
     esc(a.titulo) + "</a>" +
     (a.nota ? ' <span class="fonte">· nota ' + String(a.nota).replace(".", ",") + "</span>" : "") +
     "</span></li>").join("");
@@ -1203,8 +1247,8 @@ $("cep-input").addEventListener("keydown", e => { if (e.key === "Enter") consult
     $("historia").innerHTML = eventos.map(ev => {
       const pagina = ev.pages && ev.pages[0];
       const link = pagina && pagina.content_urls && pagina.content_urls.desktop.page;
-      return "<li><strong>" + (ev.year || "") + "</strong> · " +
-        (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(ev.text) + "</a>"
+      return "<li><strong>" + (parseInt(ev.year, 10) || "") + "</strong> · " +
+        (link ? '<a href="' + esc(urlSegura(link)) + '" target="_blank" rel="noopener">' + esc(ev.text) + "</a>"
               : esc(ev.text)) + "</li>";
     }).join("") + (idioma === "en"
       ? '<li class="detail">Fatos em inglês hoje — a Wikipédia em português tinha poucos para esta data.</li>' : "");
@@ -1234,12 +1278,12 @@ $("cep-input").addEventListener("keydown", e => { if (e.key === "Enter") consult
     }
     if (!obra) throw new Error("sem imagem");
     $("obra-titulo").textContent = obra.title || "Obra sem título";
-    $("obra-foto").src = obra.primaryImageSmall || obra.primaryImage;
+    $("obra-foto").src = urlSegura(obra.primaryImageSmall || obra.primaryImage);
     $("obra-foto").style.display = "block";
     $("obra-detalhe").innerHTML = esc([obra.artistDisplayName, obra.objectDate,
       obra.culture, obra.medium].filter(Boolean).join(" · ")) +
       '<br><span class="fonte">Acervo do Met Museum, imagem em domínio público. ' +
-      '<a href="' + esc(obra.objectURL || "https://www.metmuseum.org") +
+      '<a href="' + esc(urlSegura(obra.objectURL || "https://www.metmuseum.org")) +
       '" target="_blank" rel="noopener" style="color:#a8a8a8">Ver no museu</a></span>';
   } catch (e) { falhou("obra-titulo", "A obra de hoje não carregou — tente mais tarde."); }
 })();
@@ -1257,11 +1301,11 @@ $("cep-input").addEventListener("keydown", e => { if (e.key === "Enter") consult
     $("series").innerHTML = comNota.map(e => {
       const show = e._embedded.show;
       const capa = show.image && show.image.medium;
-      return "<li>" + (capa ? '<img src="' + esc(capa) + '" alt="">' : "") +
-        '<span class="texto-item"><a href="' + esc(show.url || "#") +
+      return "<li>" + (capa ? '<img src="' + esc(urlSegura(capa)) + '" alt="">' : "") +
+        '<span class="texto-item"><a href="' + esc(urlSegura(show.url)) +
         '" target="_blank" rel="noopener">' + esc(show.name) + "</a>" +
-        ' <span class="fonte">· T' + e.season + "E" + e.number +
-        ((show.rating || {}).average ? " · nota " + show.rating.average : "") +
+        ' <span class="fonte">· T' + parseInt(e.season, 10) + "E" + parseInt(e.number, 10) +
+        ((show.rating || {}).average ? " · nota " + Number(show.rating.average) : "") +
         (show.webChannel ? " · " + esc(show.webChannel.name) : "") + "</span></span></li>";
     }).join("");
   } catch (e) {
@@ -1280,9 +1324,9 @@ $("cep-input").addEventListener("keydown", e => { if (e.key === "Enter") consult
     const validos = itens.filter(Boolean);
     if (!validos.length) throw new Error("vazio");
     $("hackernews").innerHTML = validos.map(i =>
-      '<li><a href="' + esc(i.url || "https://news.ycombinator.com/item?id=" + i.id) +
+      '<li><a href="' + esc(urlSegura(i.url || "https://news.ycombinator.com/item?id=" + parseInt(i.id, 10))) +
       '" target="_blank" rel="noopener">' + esc(i.title) + '</a> <span class="fonte">· ' +
-      i.score + " pontos · " + (i.descendants || 0) + " comentários</span></li>").join("");
+      parseInt(i.score, 10) + " pontos · " + (parseInt(i.descendants, 10) || 0) + " comentários</span></li>").join("");
   } catch (e) {
     $("hackernews").innerHTML = '<li class="detail">Não consegui buscar os destaques agora.</li>';
   }
@@ -1483,8 +1527,8 @@ async function carregarEspecies(lat, lon) {
     if (!lista.length) throw new Error("sem observações");
     $("especies").innerHTML = lista.map(o => {
       const nome = o.taxon.preferred_common_name || o.taxon.name;
-      return '<li><img src="' + esc(o.photos[0].url) + '" alt="">' +
-        '<span class="texto-item"><a href="' + esc(o.uri || "#") +
+      return '<li><img src="' + esc(urlSegura(o.photos[0].url)) + '" alt="">' +
+        '<span class="texto-item"><a href="' + esc(urlSegura(o.uri)) +
         '" target="_blank" rel="noopener">' + esc(nome) + "</a>" +
         ' <span class="fonte">· ' + esc(o.taxon.name) + " · visto em " +
         esc(o.observed_on || "") + "</span></span></li>";
@@ -1514,20 +1558,17 @@ async function carregarDengue(lat, lon) {
     if (!achado) throw new Error("município não encontrado");
     const url = "https://info.dengue.mat.br/api/alertcity?geocode=" + achado.codigo_ibge +
       "&disease=dengue&format=json";
-    let dados;
-    try { dados = await buscarJSON(url, 20000); }
-    catch (e) { // a InfoDengue nem sempre libera leitura direta do navegador
-      dados = await buscarJSON("https://api.allorigins.win/raw?url=" +
-        encodeURIComponent(url), 25000);
-    }
+    /* Sem proxy de terceiros: se a InfoDengue bloquear a leitura direta,
+       o card mostra o aviso com link (nada passa por intermediário). */
+    const dados = await buscarJSON(url, 20000);
     const ultimo = dados[dados.length - 1];
     const niveis = { 1: "verde · baixo", 2: "amarelo · atenção",
       3: "laranja · alerta", 4: "vermelho · epidemia" };
-    $("dengue").textContent = niveis[ultimo.nivel] || "nível " + ultimo.nivel;
+    $("dengue").textContent = niveis[ultimo.nivel] || "nível " + parseInt(ultimo.nivel, 10);
     if (ultimo.nivel >= 3) $("dengue").style.color = "#e11d2e";
-    $("dengue-detalhe").innerHTML = esc(cidade) + "/" + uf + " · cerca de " +
-      numBR(Math.round(ultimo.casos_est)) + " casos estimados na semana · " +
-      "incidência de " + String(Math.round(ultimo.p_inc100k * 10) / 10).replace(".", ",") +
+    $("dengue-detalhe").innerHTML = esc(cidade) + "/" + esc(uf) + " · cerca de " +
+      numBR(Math.round(Number(ultimo.casos_est) || 0)) + " casos estimados na semana · " +
+      "incidência de " + String(Math.round((Number(ultimo.p_inc100k) || 0) * 10) / 10).replace(".", ",") +
       " por 100 mil habitantes. Fonte: InfoDengue (Fiocruz).";
   } catch (e) {
     $("dengue").textContent = "—";
@@ -1538,30 +1579,43 @@ async function carregarDengue(lat, lon) {
 
 /* dispara os cards de localização junto do botão do clima e lembra
    a posição (só neste aparelho) para já carregar na próxima visita */
+function dispararCardsLocalizacao(latitude, longitude) {
+  carregarPlanetas(latitude, longitude);
+  carregarUvChuva(latitude, longitude);
+  carregarEspecies(latitude, longitude);
+  carregarDengue(latitude, longitude);
+}
 $("btn-clima").addEventListener("click", () => {
   if (!navigator.geolocation) return;
   navigator.geolocation.getCurrentPosition(pos => {
-    const { latitude, longitude } = pos.coords;
+    const { latitude, longitude } = arredondarPos(pos.coords.latitude, pos.coords.longitude);
     try {
-      localStorage.setItem("ares-posicao", JSON.stringify(
-        { lat: Math.round(latitude * 100) / 100, lon: Math.round(longitude * 100) / 100 }));
+      localStorage.setItem("ares-posicao", JSON.stringify({ lat: latitude, lon: longitude }));
     } catch (e) { /* sem armazenamento, sem problema */ }
-    carregarPlanetas(latitude, longitude);
-    carregarUvChuva(latitude, longitude);
-    carregarEspecies(latitude, longitude);
-    carregarDengue(latitude, longitude);
+    dispararCardsLocalizacao(latitude, longitude);
   }, () => { /* localização negada: cards ficam no aviso padrão */ });
 });
+/* Posição salva: carrega os cards com ela, SEM pedir localização de novo.
+   Localização fresca só quando a pessoa toca no botão. */
 try {
-  if (localStorage.getItem("ares-posicao")) {
-    setTimeout(() => $("btn-clima").click(), 600);
+  const salva = JSON.parse(localStorage.getItem("ares-posicao") || "null");
+  if (salva && isFinite(salva.lat) && isFinite(salva.lon)) {
+    const { latitude, longitude } = arredondarPos(salva.lat, salva.lon);
+    window.__aresCarregarClima(latitude, longitude);
+    dispararCardsLocalizacao(latitude, longitude);
   }
 } catch (e) { /* idem */ }
+} /* fim do modo-app */
 
 </script>
 <script>
 /* porta de entrada: botão baixar usa o convite de instalação do navegador */
 (function () {
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () { /* offline é bônus */ });
+    });
+  }
   var convite = null;
   window.addEventListener("beforeinstallprompt", function (evento) {
     evento.preventDefault();

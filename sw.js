@@ -1,6 +1,9 @@
-/* Ares — service worker: abre offline com os últimos dados salvos. */
-const CACHE = "ares-v2";
-const ESSENCIAIS = ["./", "index.html", "dados.json", "manifest.webmanifest"];
+/* Ares — service worker: abre offline com os últimos dados salvos.
+   Segurança: só guarda respostas OK; nada de terceiros em
+   "cache primeiro" eterno (fontes são rede primeiro). */
+const CACHE = "ares-v3";
+const ESSENCIAIS = ["./", "index.html", "dados.json", "manifest.webmanifest",
+  "astronomy.browser.min.js", "qrcode.min.js"];
 
 self.addEventListener("install", evento => {
   evento.waitUntil(
@@ -16,34 +19,36 @@ self.addEventListener("activate", evento => {
   );
 });
 
+function guardarSeOk(pedido, resposta) {
+  if (resposta && resposta.ok) {
+    const copia = resposta.clone();
+    caches.open(CACHE).then(cache => cache.put(pedido, copia));
+  }
+  return resposta;
+}
+
 self.addEventListener("fetch", evento => {
   const url = new URL(evento.request.url);
   if (evento.request.method !== "GET") return;
 
-  // Página e dados do robô: rede primeiro, cache como reserva offline.
+  // Página, dados do robô e bibliotecas locais: rede primeiro,
+  // cache como reserva offline. Erro (404/500) nunca é guardado.
   if (url.origin === self.location.origin) {
     evento.respondWith(
       fetch(evento.request)
-        .then(resposta => {
-          const copia = resposta.clone();
-          caches.open(CACHE).then(cache => cache.put(evento.request, copia));
-          return resposta;
-        })
+        .then(resposta => guardarSeOk(evento.request, resposta))
         .catch(() => caches.match(evento.request, { ignoreSearch: true })
           .then(salvo => salvo || caches.match("index.html")))
     );
     return;
   }
 
-  // Fontes e bibliotecas de CDN: cache primeiro (mudam raramente).
-  if (url.hostname.endsWith("gstatic.com") || url.hostname.endsWith("googleapis.com") ||
-      url.hostname.endsWith("jsdelivr.net")) {
+  // Fontes do Google: rede primeiro, cache só como reserva offline.
+  if (url.hostname.endsWith("gstatic.com") || url.hostname.endsWith("googleapis.com")) {
     evento.respondWith(
-      caches.match(evento.request).then(salvo => salvo || fetch(evento.request).then(resposta => {
-        const copia = resposta.clone();
-        caches.open(CACHE).then(cache => cache.put(evento.request, copia));
-        return resposta;
-      }))
+      fetch(evento.request)
+        .then(resposta => guardarSeOk(evento.request, resposta))
+        .catch(() => caches.match(evento.request))
     );
   }
   // APIs ao vivo: direto na rede, sem cache (dado velho não serve).
