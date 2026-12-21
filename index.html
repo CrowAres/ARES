@@ -1672,7 +1672,7 @@ try {
   var logos = document.querySelectorAll(".logo-viva");
   if (!logos.length) return;
   var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var INCLINA = -0.12; /* inclinação do anel, radianos */
+  var INCLINA = 0; /* inclinação do anel, radianos */
   function desenha(giro) {
     logos.forEach(function (logo) {
       var W = logo.clientWidth, H = logo.clientHeight;
@@ -1685,8 +1685,8 @@ try {
         var dy = prof * H * 0.40;
         var x = W / 2 + dx * Math.cos(INCLINA) - dy * Math.sin(INCLINA);
         var y = H / 2 + dx * Math.sin(INCLINA) + dy * Math.cos(INCLINA);
-        var esc = 0.62 + 0.58 * ((prof + 1) / 2);
-        var op = 0.38 + 0.62 * ((prof + 1) / 2);
+        var esc = 1;
+        var op = 1;
         var alvo = frente[k];
         var outro = atras[k];
         alvo.style.left = x + "px"; alvo.style.top = y + "px";
