@@ -3,8 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org https://ares-relay.crowares.workers.dev https://gateway.umami.is wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://js.sentry-cdn.com https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src https:; connect-src 'self' https://api.frankfurter.dev https://api.coingecko.com https://brasilapi.com.br https://api.gdeltproject.org https://api.wheretheiss.at https://earthquake.usgs.gov https://api.nasa.gov https://images-api.nasa.gov https://ll.thespacedevs.com https://api.bcb.gov.br https://api.alternative.me https://api.gold-api.com https://api.jikan.moe https://site.api.espn.com https://viacep.com.br https://services.swpc.noaa.gov https://api.wikimedia.org https://collectionapi.metmuseum.org https://api.tvmaze.com https://hacker-news.firebaseio.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://api.inaturalist.org https://nominatim.openstreetmap.org https://info.dengue.mat.br https://tiles.openfreemap.org https://api.rainviewer.com https://tilecache.rainviewer.com https://api.airplanes.live https://opendata.adsb.fi https://api.adsb.lol https://opensky-network.org https://ares-relay.crowares.workers.dev https://gateway.umami.is https://o4512640332201984.ingest.us.sentry.io wss://stream.binance.com:9443 wss://ws-feed.exchange.coinbase.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Sentry: só monitoramento de erro. O loader é preguiçoso (o SDK
+     completo só baixa se um erro acontecer) e assíncrono, para não travar
+     a abertura — inclusive na tela de baixar. Replay, tracing, logs e
+     métricas desligados à força aqui, mesmo que o projeto os tenha
+     marcados; sem PII e sem query string nas URLs enviadas. -->
+<script>
+window.sentryOnLoad = function () {
+  Sentry.init({
+    tracesSampleRate: 0,
+    replaysSessionSampleRate: 0,
+    replaysOnErrorSampleRate: 0,
+    sendDefaultPii: false,
+    enableLogs: false,
+    integrations: function (padrao) {
+      return padrao.filter(function (i) {
+        return ["Replay", "BrowserTracing", "Feedback", "BrowserSession"].indexOf(i.name) === -1;
+      });
+    },
+    beforeSend: function (evento) {
+      try {
+        if (evento.request && evento.request.url) {
+          evento.request.url = evento.request.url.split("?")[0].split("#")[0];
+          delete evento.request.query_string;
+          delete evento.request.cookies;
+          delete evento.request.headers;
+        }
+        if (evento.breadcrumbs) {
+          evento.breadcrumbs.forEach(function (b) {
+            if (b.data && b.data.url) b.data.url = String(b.data.url).split("?")[0].split("#")[0];
+          });
+        }
+        delete evento.user;
+      } catch (e) {}
+      return evento;
+    }
+  });
+};
+</script>
+<script async src="https://js.sentry-cdn.com/d3f658a75fc1d10b83831933dc259cc3.min.js" crossorigin="anonymous"></script>
 <!-- Umami: contagem de visitas sem cookies nem rastrear pessoa.
      data-domains evita contar testes locais. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="7eb9a7fc-fa56-4352-bbc0-cfdb2dbd46a5" data-domains="crowares.github.io"></script>
