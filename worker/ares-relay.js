@@ -42,10 +42,11 @@ function cabecalhos(origem) {
     "cache-control": "public, max-age=30",
     "x-content-type-options": "nosniff",
     "referrer-policy": "no-referrer",
+    "content-security-policy": "default-src 'none'; sandbox",
+    "vary": "Origin",
   };
   if (origem === ORIGEM_PERMITIDA) {
     h["access-control-allow-origin"] = ORIGEM_PERMITIDA;
-    h["vary"] = "Origin";
   }
   return h;
 }
@@ -72,9 +73,11 @@ function texto(v, max) {
 
 /* Limite básico por IP dentro do isolate (o cache faz o resto). */
 const janelas = new Map();
-function dentroDoLimite(ip) {
+const ROTAS_CARAS = new Set(["/texto-wiki", "/catalogo", "/livro", "/texto-ia"]);
+function dentroDoLimite(ip, caminho) {
   const agora = Date.now();
-  const chave = ip || "sem-ip";
+  const cara = ROTAS_CARAS.has(caminho);
+  const chave = (ip || "sem-ip") + (cara ? ":cara" : "");
   let j = janelas.get(chave);
   if (!j || agora - j.inicio > 60000) {
     j = { inicio: agora, n: 0 };
@@ -82,7 +85,7 @@ function dentroDoLimite(ip) {
     if (janelas.size > 5000) janelas.clear();
   }
   j.n += 1;
-  return j.n <= 60;
+  return j.n <= (cara ? 12 : 60);
 }
 
 async function buscarJSON(url, timeoutMs, ua) {
@@ -768,7 +771,7 @@ function responderTexto(origem, corpo) {
 
 async function rotaTextoIA(url, origem, ctx) {
   const id = url.searchParams.get("id") || "";
-  if (!/^[A-Za-z0-9._-]{1,100}$/.test(id)) {
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(id) || id.includes("..")) {
     return responder(origem, 400, { erro: "id inválido" }, 0);
   }
   const chaveCache = new Request("https://ares-relay.cache/texto-ia?id=" + id);
@@ -959,7 +962,7 @@ export default {
     if (origem !== null && origem !== ORIGEM_PERMITIDA) {
       return responder(origem, 403, { erro: "origem não permitida" }, 0);
     }
-    if (!dentroDoLimite(request.headers.get("CF-Connecting-IP"))) {
+    if (!dentroDoLimite(request.headers.get("CF-Connecting-IP"), url.pathname)) {
       return responder(origem, 429, { erro: "muitas consultas; tente em instantes" }, 0);
     }
     if (url.pathname === "/avioes") return rotaAvioes(url, origem, ctx);

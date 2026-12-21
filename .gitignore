@@ -1,0 +1,6 @@
+# nunca publicar: previas, caches locais e qualquer arquivo privado
+previa-*.png
+__pycache__/
+*.pyc
+privado/
+*.local
