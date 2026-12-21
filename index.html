@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do Cifra</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #2b2150 0%, #0d0d14 55%);
+    color: #f2f2f7; min-height: 100vh; padding: 28px 18px 48px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header { margin-bottom: 22px; }
+  h1 { font-size: clamp(28px, 6vw, 42px); letter-spacing: -.02em; }
+  .sub { color: #a7a7bd; margin-top: 6px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .card {
+    background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.09);
+    border-radius: 18px; padding: 18px; backdrop-filter: blur(6px);
+  }
+  .label { color: #a7a7bd; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+  .big { font-size: 34px; font-weight: 700; margin-top: 8px; letter-spacing: -.02em; }
+  .detail { color: #c9c9da; font-size: 14px; margin-top: 6px; line-height: 1.45; }
+  .wide { grid-column: 1 / -1; }
+  button {
+    margin-top: 12px; background: #7c5cff; color: #fff; border: 0; cursor: pointer;
+    padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  }
+  button:active { transform: scale(.98); }
+  footer { color: #7d7d94; font-size: 13px; margin-top: 22px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Painel do Cifra</h1>
+    <p class="sub">Se atualiza sozinho — cotações ao abrir, clima da sua localização e um robô do GitHub que renova os dados todo dia.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <div class="label">Agora</div>
+      <div class="big" id="hora">--:--</div>
+      <div class="detail" id="data">carregando…</div>
+    </section>
+
+    <section class="card">
+      <div class="label">Dólar</div>
+      <div class="big" id="usd">—</div>
+      <div class="detail">1 USD em reais</div>
+    </section>
+
+    <section class="card">
+      <div class="label">Euro</div>
+      <div class="big" id="eur">—</div>
+      <div class="detail">1 EUR em reais</div>
+    </section>
+
+    <section class="card">
+      <div class="label">Libra</div>
+      <div class="big" id="gbp">—</div>
+      <div class="detail">1 GBP em reais</div>
+    </section>
+
+    <section class="card wide">
+      <div class="label">Clima onde você está</div>
+      <div class="big" id="clima">—</div>
+      <div class="detail" id="clima-detalhe">Toque no botão e permita a localização. Ela fica só no seu aparelho, não é enviada pra nenhum servidor nosso.</div>
+      <button id="btn-clima" type="button">Ver meu clima</button>
+    </section>
+
+    <section class="card wide">
+      <div class="label">Frase do dia</div>
+      <div class="detail" id="frase" style="font-size:18px;color:#f2f2f7"></div>
+    </section>
+  </div>
+
+  <footer id="rodape">Dados automáticos: aguardando a primeira atualização do robô do GitHub.</footer>
+</div>
+
+<script>
+const brl = v => v == null || isNaN(v) ? "—" :
+  v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+function relogio() {
+  const agora = new Date();
+  document.getElementById("hora").textContent =
+    agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  const texto = agora.toLocaleDateString("pt-BR",
+    { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("data").textContent =
+    texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+relogio();
+setInterval(relogio, 30000);
+
+const frases = [
+  "Comece onde você está. Use o que você tem. Faça o que você pode.",
+  "Disciplina é escolher entre o que você quer agora e o que você quer de verdade.",
+  "Pequenos progressos todos os dias viram grandes resultados.",
+  "Quem tem um porquê enfrenta quase qualquer como.",
+  "A melhor hora de começar foi ontem. A segunda melhor é agora.",
+  "Não conte os dias. Faça os dias contarem.",
+  "Feito é melhor que perfeito — mas feito com capricho é melhor ainda."
+];
+const diaDoAno = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+document.getElementById("frase").textContent = frases[diaDoAno % frases.length];
+
+async function cotacoesAoVivo() {
+  const r = await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=BRL,EUR,GBP");
+  if (!r.ok) throw new Error("cotação indisponível");
+  const d = await r.json();
+  return {
+    usd: d.rates.BRL,
+    eur: d.rates.BRL / d.rates.EUR,
+    gbp: d.rates.BRL / d.rates.GBP
+  };
+}
+
+async function dadosDoRobo() {
+  const r = await fetch("dados.json", { cache: "no-store" });
+  if (!r.ok) throw new Error("sem dados do robô");
+  return r.json();
+}
+
+function mostrarCotacoes(c) {
+  document.getElementById("usd").textContent = brl(c.usd);
+  document.getElementById("eur").textContent = brl(c.eur);
+  document.getElementById("gbp").textContent = brl(c.gbp);
+}
+
+(async () => {
+  let robo = null;
+  try {
+    robo = await dadosDoRobo();
+    if (robo.cotacoes) mostrarCotacoes(robo.cotacoes);
+    if (robo.atualizado_em) {
+      const quando = new Date(robo.atualizado_em).toLocaleString("pt-BR");
+      document.getElementById("rodape").textContent =
+        "Última atualização automática do robô do GitHub: " + quando + ".";
+    }
+  } catch (e) { /* segue para a cotação ao vivo */ }
+
+  try {
+    mostrarCotacoes(await cotacoesAoVivo());
+  } catch (e) {
+    if (!robo) {
+      document.getElementById("rodape").textContent =
+        "Não consegui buscar as cotações agora. Tente recarregar a página.";
+    }
+  }
+})();
+
+const descricoesClima = {
+  0: "céu limpo", 1: "quase limpo", 2: "parcialmente nublado", 3: "nublado",
+  45: "neblina", 48: "neblina", 51: "garoa fraca", 53: "garoa", 55: "garoa forte",
+  61: "chuva fraca", 63: "chuva", 65: "chuva forte",
+  80: "pancadas de chuva", 81: "pancadas de chuva", 82: "pancadas fortes",
+  95: "tempestade", 96: "tempestade com granizo", 99: "tempestade com granizo"
+};
+
+document.getElementById("btn-clima").addEventListener("click", () => {
+  const detalhe = document.getElementById("clima-detalhe");
+  if (!navigator.geolocation) {
+    detalhe.textContent = "Este aparelho não oferece localização para o navegador.";
+    return;
+  }
+  detalhe.textContent = "Buscando sua localização…";
+  navigator.geolocation.getCurrentPosition(async pos => {
+    try {
+      const { latitude, longitude } = pos.coords;
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=" + latitude +
+        "&longitude=" + longitude +
+        "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto";
+      const r = await fetch(url);
+      if (!r.ok) throw new Error("clima indisponível");
+      const d = await r.json();
+      const atual = d.current;
+      document.getElementById("clima").textContent =
+        Math.round(atual.temperature_2m) + "°C";
+      detalhe.textContent =
+        (descricoesClima[atual.weather_code] || "tempo variável") +
+        " · umidade " + Math.round(atual.relative_humidity_2m) + "%" +
+        " · vento " + Math.round(atual.wind_speed_10m) + " km/h";
+    } catch (e) {
+      detalhe.textContent = "Não consegui buscar o clima agora. Tente de novo em instantes.";
+    }
+  }, () => {
+    detalhe.textContent = "Localização não permitida. Sem problema — o resto do painel funciona normalmente.";
+  });
+});
+</script>
+</body>
+</html>
