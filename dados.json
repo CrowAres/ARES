@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-21T05:51:51.253192+00:00",
+  "atualizado_em": "2026-12-21T12:46:38.719250+00:00",
   "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1)",
   "cotacoes": {
     "usd": 5.6756,
@@ -8,23 +8,23 @@
   },
   "noticias": [
     {
-      "titulo": "As empresas chinesas que estão contratando jovens africanos para jogar videogames",
-      "link": "https://www.bbc.com/portuguese/articles/cme8772re8jdo?at_medium=RSS&at_campaign=rss",
+      "titulo": "Como uma pequena cidade rica em terras raras no interior de Goiás virou peça-chave da disputa global entre EUA e China",
+      "link": "https://www.bbc.com/portuguese/articles/cr742el3xw87o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "A estratégia de pressão máxima de Trump contra Cuba (e por que é diferente do que fez com a Venezuela)",
-      "link": "https://www.bbc.com/portuguese/articles/ck7v22lr0zy1o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Dois padres assassinados e um bispo sequestrado: a carta em que a CNBB criticou a ditadura militar",
+      "link": "https://www.bbc.com/portuguese/articles/ck5yn0n9580no?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Lula 4: quem são os ministros confirmados para novo mandato do presidente",
-      "link": "https://www.bbc.com/portuguese/articles/cm1dvvqzze1qo?at_medium=RSS&at_campaign=rss",
+      "titulo": "OpenAI desativa modelo de IA após ele criar um mundo virtual para um 'casamento'",
+      "link": "https://www.bbc.com/portuguese/articles/c6gqq2pv18pgo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "A morte do estudante sul-coreano, que virou referência em provas, após suspeitas de fraude com IA",
-      "link": "https://www.bbc.com/portuguese/articles/cv5yy85gw8p1o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Comer e beber demais nas festas de fim de ano faz tão mal quanto parece?",
+      "link": "https://www.bbc.com/portuguese/articles/c9333njmp2xmo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
@@ -33,8 +33,8 @@
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "O mistério dos esqueletos de mais de 600 anos achados na Torre de Londres",
-      "link": "https://www.bbc.com/portuguese/articles/c680828eye8zo?at_medium=RSS&at_campaign=rss",
+      "titulo": "As empresas chinesas que estão contratando jovens africanos para jogar videogames",
+      "link": "https://www.bbc.com/portuguese/articles/cme8772re8jdo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     }
   ],
@@ -163,7 +163,64 @@
     "mes": 11,
     "ppm_10_anos_atras": 403.72
   },
-  "musicas": [],
+  "musicas": [
+    {
+      "titulo": "Christmas Time Is Here",
+      "artista": "Vince Guaraldi Trio",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/5cc3c1cd98a322e406935358894a64f8/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1797858110~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=7a2d303f97303bbcaee8d289aa581ae9a8bd6625121a181ab973f9f2143a228c",
+      "link": "https://www.deezer.com/track/104271104"
+    },
+    {
+      "titulo": "All I Want for Christmas Is You",
+      "artista": "Mariah Carey",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1797858110~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=11f68792ae30e24c8b1a3f30dc8ff74beed90b7cfdd3ee7dfb0dce061ee7a586",
+      "link": "https://www.deezer.com/track/62710442"
+    },
+    {
+      "titulo": "Dracula (with JENNIE)",
+      "artista": "Tame Impala",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1797858110~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=a918a74828068027090a8280854d954a22195a10f9f6f943809d9201c9d60031",
+      "link": "https://www.deezer.com/track/3818963601"
+    },
+    {
+      "titulo": "Rockin' Around The Christmas Tree",
+      "artista": "Brenda Lee",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/521a754b5db13dc14c0e28dc3734b3a9/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/b/0/33be6ae82196c3004474e5d76e4179d5.mp3?hdnea=exp=1797858110~acl=/api/1/1/3/3/b/0/33be6ae82196c3004474e5d76e4179d5.mp3*~data=user_id=0,application_id=42~hmac=06c6ee0557c34b2ea7c683b4588ac3163d946cc54044e08a13d1848bf91b81f9",
+      "link": "https://www.deezer.com/track/593706102"
+    },
+    {
+      "titulo": "Underneath the Tree",
+      "artista": "Kelly Clarkson",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/221bebf384710c85bfc2eb6b6255f241/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3?hdnea=exp=1797858110~acl=/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3*~data=user_id=0,application_id=42~hmac=9fdc306d48a0d4456bfd05413313d328eb290f887da3d8a0fe7af65efdf921f3",
+      "link": "https://www.deezer.com/track/1119181232"
+    },
+    {
+      "titulo": "Carol of the Bells (From \"Home Alone\" Soundtrack)",
+      "artista": "John Williams",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/4149242a41a6ed4390bfa9819c72949d/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3?hdnea=exp=1797858110~acl=/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3*~data=user_id=0,application_id=42~hmac=0b4b7820c0e99f5381fbff6cb0ef8a7ec1875fe567c1908fdee40740177f6589",
+      "link": "https://www.deezer.com/track/110148756"
+    },
+    {
+      "titulo": "take me home (4 christmas)",
+      "artista": "Olivia Rodrigo",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/3b4f7d0741014db241921ca018093b30/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/5/a/0/0/5a051a3097dd5973abb0202d1e060a33.mp3?hdnea=exp=1797858110~acl=/api/1/1/5/a/0/0/5a051a3097dd5973abb0202d1e060a33.mp3*~data=user_id=0,application_id=42~hmac=78bcac4fa65d6d5b907d1ec8a067b13577799e6859c63a63fb8b38ea624c305e",
+      "link": "https://www.deezer.com/track/4389891511"
+    },
+    {
+      "titulo": "Mele Kalikimaka (Merry Christmas)",
+      "artista": "The Andrews Sisters",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/b5f3dbb02bc908eadd430249e59c5c2b/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/c/b/0/4cb329d53af29daa8c85804a2c417a94.mp3?hdnea=exp=1797858110~acl=/api/1/1/4/c/b/0/4cb329d53af29daa8c85804a2c417a94.mp3*~data=user_id=0,application_id=42~hmac=d417704a833d223f9a56547bf119d4b810f98c24c148ed6d367c720d6e629b8a",
+      "link": "https://www.deezer.com/track/15171018"
+    }
+  ],
   "animes": [],
   "formula1": {
     "proxima": null,
