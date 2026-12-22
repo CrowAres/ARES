@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-21T18:50:56.069225+00:00",
+  "atualizado_em": "2026-12-22T12:44:54.863489+00:00",
   "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1) + Dicionário Aberto (palavra do dia) + Yahoo Finance (bolsas) + ANP (combustíveis) + loterias (API pública) + INMET (alertas) + INPE (queimadas) + CelesTrak/AMSAT (satélites) + NASA Exoplanet Archive (exoplaneta) + NASA/JPL SBDB (cometas) + Smithsonian GVP (vulcões) + ONU WPP 2024 (população, estimativa) + FreeToGame (jogos grátis)",
   "cotacoes": {
     "usd": 5.6755,
@@ -8,49 +8,37 @@
   },
   "noticias": [
     {
-      "titulo": "O que a reforma em casas de Kim Jong-un revela sobre a Coreia do Norte",
+      "titulo": "Por que Brasil entrou na mira dos EUA por importação de chips de IA da Nvidia",
+      "link": "https://www.bbc.com/portuguese/articles/crpdw6p74zlyo?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "PF mira Flávio Bolsonaro e Willer Tomaz em operação contra lavagem de dinheiro",
+      "link": "https://www.bbc.com/portuguese/articles/crgqq830yglqo?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "Invasão dos EUA em Cuba seria 'convite ao desastre', diz líder democrata à BBC",
+      "link": "https://www.bbc.com/portuguese/articles/cwvgglegvx02o?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "Os rejeitados da Berghain: por que é tão difícil entrar na boate mais famosa da Alemanha?",
+      "link": "https://www.bbc.com/portuguese/articles/c69w90ryyjw7o?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "O missionário que virou ateu ao viver com indígenas brasileiros e fez surpreendente 'descoberta' sobre história da linguagem",
+      "link": "https://www.bbc.com/portuguese/articles/cmd66qyndl83o?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "O que as recentes reformas em casas de Kim Jong-un revelam sobre o regime da Coreia do Norte",
       "link": "https://www.bbc.com/portuguese/articles/ckq66rq6zzv2o?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "Philip Young, empresário e ex-vereador britânico que dopava e abusava da esposa, é condenado à prisão perpétua",
-      "link": "https://www.bbc.com/portuguese/articles/cqr77rk3dyzro?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "É possível impedir que alunos 'colem' na era da inteligência artificial?",
-      "link": "https://www.bbc.com/portuguese/articles/cwe880p7xkyro?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "Como uma pequena cidade rica em terras raras no interior de Goiás virou peça-chave da disputa global entre EUA e China",
-      "link": "https://www.bbc.com/portuguese/articles/cr742el3xw87o?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "Dois padres assassinados e um bispo sequestrado: a carta em que a CNBB criticou a ditadura militar",
-      "link": "https://www.bbc.com/portuguese/articles/ck5yn0n9580no?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "Quem foi Lance Henriksen, ator de 'Aliens' e 'O Exterminador do Futuro', que morreu aos 86 anos",
-      "link": "https://www.bbc.com/portuguese/articles/cmvggd7qzkvjo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     }
   ],
   "asteroides": [
-    {
-      "nome": "2026 YF",
-      "quando": "2026-Dec-21 09:21",
-      "distancias_lua": 8.3,
-      "velocidade_km_s": 9.4
-    },
-    {
-      "nome": "2026 YV",
-      "quando": "2026-Dec-21 10:02",
-      "distancias_lua": 2.7,
-      "velocidade_km_s": 8.8
-    },
     {
       "nome": "2026 XB3",
       "quando": "2026-Dec-22 14:56",
@@ -86,6 +74,18 @@
       "quando": "2026-Dec-24 00:22",
       "distancias_lua": 15.3,
       "velocidade_km_s": 7.5
+    },
+    {
+      "nome": "2026 YO",
+      "quando": "2026-Dec-24 08:15",
+      "distancias_lua": 19.2,
+      "velocidade_km_s": 20.0
+    },
+    {
+      "nome": "2026 XF3",
+      "quando": "2026-Dec-25 19:07",
+      "distancias_lua": 13.6,
+      "velocidade_km_s": 6.2
     }
   ],
   "megasena": {
@@ -104,48 +104,105 @@
     "data_proximo": "01/01/2027",
     "premio_estimado": 1000000000.0
   },
-  "musicas": [],
+  "musicas": [
+    {
+      "titulo": "Christmas Time Is Here",
+      "artista": "Vince Guaraldi Trio",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/5cc3c1cd98a322e406935358894a64f8/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1797944396~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=269df472518c88b60a83115b83480432677024cb683db7979ba9ec2d1ca325c8",
+      "link": "https://www.deezer.com/track/104271104"
+    },
+    {
+      "titulo": "All I Want for Christmas Is You",
+      "artista": "Mariah Carey",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1797944396~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=798579eb97a2941cc355b477b4739377346ddfd91873f9ff6b1865c0a83f4ba3",
+      "link": "https://www.deezer.com/track/62710442"
+    },
+    {
+      "titulo": "Hey Skinny Santa!",
+      "artista": "JD McPherson",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/d71ac8d253ab1f0fbd14689ea7b4af7f/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/f/3/6/0/f3624fa93f3d79cf8ab21c0cc652f37a.mp3?hdnea=exp=1797944396~acl=/api/1/1/f/3/6/0/f3624fa93f3d79cf8ab21c0cc652f37a.mp3*~data=user_id=0,application_id=42~hmac=383109c48ac96763cc9f3fb0b8a9cd8910c1db02085d93ebb5a16521953203c3",
+      "link": "https://www.deezer.com/track/555327612"
+    },
+    {
+      "titulo": "Dracula (with JENNIE)",
+      "artista": "Tame Impala",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1797944396~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=9a94e40b8c1bac59e85669195048c2d4e54a60e6c82736de46653415bab6d287",
+      "link": "https://www.deezer.com/track/3818963601"
+    },
+    {
+      "titulo": "Please Come Home for Christmas (2013 Remaster)",
+      "artista": "Eagles",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/8865ea11feb44503b118ea4c2021b321/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/a/b/0/3ab3adf66e9a9c983bd13fc1b0f7f54d.mp3?hdnea=exp=1797944396~acl=/api/1/1/3/a/b/0/3ab3adf66e9a9c983bd13fc1b0f7f54d.mp3*~data=user_id=0,application_id=42~hmac=55816dbdafce49ead401e626ebcde5088538c69d79142503064ab816c765d885",
+      "link": "https://www.deezer.com/track/68099545"
+    },
+    {
+      "titulo": "Feliz Navidad",
+      "artista": "José Feliciano",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/0eb398ac6e1195c3812f45f45aae178c/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/7/e/d/0/7ed906a1a2a4d03047c38a45e03cb3c2.mp3?hdnea=exp=1797944396~acl=/api/1/1/7/e/d/0/7ed906a1a2a4d03047c38a45e03cb3c2.mp3*~data=user_id=0,application_id=42~hmac=bb5566c05e3e43f19fa51f0b1add2da98b6e494ef880e4942729997438b56a0e",
+      "link": "https://www.deezer.com/track/991049"
+    },
+    {
+      "titulo": "Mele Kalikimaka (Single Version)",
+      "artista": "Bing Crosby",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/8d2d75f86b64a0bc0b2a81e364a0cb3e/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/7/d/5/0/7d59eba933382be634788d088264aecb.mp3?hdnea=exp=1797944396~acl=/api/1/1/7/d/5/0/7d59eba933382be634788d088264aecb.mp3*~data=user_id=0,application_id=42~hmac=fcef1a5636da553c10664098a5bf4a4610606634fbe432e8de86974f2e4c43e9",
+      "link": "https://www.deezer.com/track/548662722"
+    },
+    {
+      "titulo": "Little Drummer Boy",
+      "artista": "Low",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/88453519806816c324caff0b5f29f455/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3?hdnea=exp=1797944396~acl=/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3*~data=user_id=0,application_id=42~hmac=1192e7447076ffdeda89f1a83dbb2fdd3e71b65d7cc4779014bd7d50b8457114",
+      "link": "https://www.deezer.com/track/62319715"
+    }
+  ],
   "animes": [],
   "palavra_dia": {
-    "palavra": "anectasia",
-    "definicao": "Deficiência de extensão de um órgão.",
+    "palavra": "coicão",
+    "definicao": "Cova, em que a perdiz faz o ninho.",
     "fonte": "Dicionário Aberto"
   },
   "bolsas": [
     {
       "nome": "Ibovespa",
       "simbolo": "^BVSP",
-      "valor": 166446.3,
-      "variacao_pct": 0.84,
+      "valor": 167388.4,
+      "variacao_pct": 1.41,
       "data": "2026-12-21"
     },
     {
       "nome": "S&P 500",
       "simbolo": "^GSPC",
-      "valor": 7340.04,
-      "variacao_pct": 0.53,
+      "valor": 7349.16,
+      "variacao_pct": 0.66,
       "data": "2026-12-21"
     },
     {
       "nome": "Nasdaq",
       "simbolo": "^IXIC",
-      "valor": 24968.42,
-      "variacao_pct": 0.32,
+      "valor": 25017.28,
+      "variacao_pct": 0.52,
       "data": "2026-12-21"
     },
     {
       "nome": "Dow Jones",
       "simbolo": "^DJI",
-      "valor": 49758.06,
-      "variacao_pct": 0.37,
+      "valor": 49799.8,
+      "variacao_pct": 0.45,
       "data": "2026-12-21"
     },
     {
       "nome": "Euro Stoxx 50",
       "simbolo": "^STOXX50E",
-      "valor": 6160.26,
-      "variacao_pct": 0.65,
-      "data": "2026-12-21"
+      "valor": 6171.55,
+      "variacao_pct": 0.18,
+      "data": "2026-12-22"
     }
   ],
   "combustiveis": {
@@ -163,67 +220,39 @@
   },
   "alertas_inmet": [
     {
-      "titulo": "Baixa Umidade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-18 09:28",
-      "fim": "2026-12-21 22:00",
-      "regioes": "Ceará,Bahia,Rio Grande do Norte,Piauí,Pernambuco,Alagoas,Paraíba,Maranhão,Minas Gerais,Sergipe"
-    },
-    {
       "titulo": "Chuvas Intensas",
       "severidade": "Perigo Potencial",
-      "inicio": "2026-12-21 09:03",
-      "fim": "2026-12-21 23:59",
-      "regioes": "Amapá,Pará"
-    },
-    {
-      "titulo": "Tempestade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-21 10:03",
-      "fim": "2026-12-21 23:59",
-      "regioes": "Goiás,Minas Gerais,Tocantins,Mato Grosso,Acre,São Paulo,Mato Grosso do Sul,Espírito Santo,Rondônia,Pará,Amazonas,Rio de Janeiro,Bahia,Distrito Federal"
-    },
-    {
-      "titulo": "Tempestade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-21 18:00",
-      "fim": "2026-12-21 23:59",
-      "regioes": "Rio Grande do Sul"
+      "inicio": "2026-12-22 00:00",
+      "fim": "2026-12-23 23:59",
+      "regioes": "Amapá"
     },
     {
       "titulo": "Chuvas Intensas",
       "severidade": "Perigo Potencial",
       "inicio": "2026-12-22 00:00",
-      "fim": "2026-12-22 23:59",
+      "fim": "2026-12-23 23:59",
       "regioes": "Amapá"
     },
     {
       "titulo": "Tempestade",
       "severidade": "Perigo Potencial",
-      "inicio": "2026-12-22 00:00",
+      "inicio": "2026-12-22 09:00",
       "fim": "2026-12-22 23:59",
-      "regioes": "Goiás,Minas Gerais,Paraná,Santa Catarina,Rio Grande do Sul,Mato Grosso,Acre,São Paulo,Mato Grosso do Sul,Tocantins,Rondônia,Pará,Amazonas,Rio de Janeiro,Espírito Santo"
+      "regioes": "Acre,Mato Grosso,Pará,Rondônia,Amazonas"
     },
     {
       "titulo": "Tempestade",
       "severidade": "Perigo Potencial",
       "inicio": "2026-12-23 00:00",
       "fim": "2026-12-23 23:59",
-      "regioes": "Paraná,Santa Catarina,Tocantins,Rio Grande do Sul,Mato Grosso,Acre,Goiás,São Paulo,Mato Grosso do Sul,Minas Gerais,Rondônia,Pará,Amazonas,Rio de Janeiro"
+      "regioes": "Acre,Rondônia,Amazonas,Mato Grosso,Pará"
     },
     {
-      "titulo": "Tempestade",
-      "severidade": "Perigo",
-      "inicio": "2026-12-21 12:00",
-      "fim": "2026-12-21 23:59",
-      "regioes": "Minas Gerais,São Paulo,Rio de Janeiro"
-    },
-    {
-      "titulo": "Tempestade",
-      "severidade": "Perigo",
-      "inicio": "2026-12-22 00:00",
-      "fim": "2026-12-22 23:59",
-      "regioes": "Santa Catarina,Rio Grande do Sul,Paraná,Mato Grosso do Sul"
+      "titulo": "Baixa Umidade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-23 10:00",
+      "fim": "2026-12-23 22:00",
+      "regioes": "Ceará,Bahia,Rio Grande do Norte,Piauí,Pernambuco,Maranhão,Alagoas,Paraíba,Minas Gerais,Goiás,Sergipe,Tocantins"
     }
   ],
   "populacao": {
