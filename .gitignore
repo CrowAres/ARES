@@ -5,3 +5,8 @@ __pycache__/
 privado/
 *.local
 arquivo-lotes/
+# APK Android e chave de assinatura: nunca publicar
+apk-build/
+ares.apk
+*.keystore
+.keystore-pass

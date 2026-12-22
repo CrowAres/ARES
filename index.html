@@ -754,7 +754,8 @@ window.sentryOnLoad = function () {
             window.matchMedia("(display-mode: fullscreen)").matches ||
             window.matchMedia("(display-mode: minimal-ui)").matches ||
             window.navigator.standalone === true ||
-            document.referrer.indexOf("android-app://") === 0;
+            document.referrer.indexOf("android-app://") === 0 ||
+            navigator.userAgent.indexOf("AresApp/") >= 0;
   document.documentElement.className += app ? " modo-app" : " modo-site";
   /* ajustes salvos (tema/fonte/movimento/alvos) valem so no modo-app;
      a tela de baixar nunca muda. Aplicados aqui para nao piscar. */
