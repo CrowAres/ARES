@@ -427,14 +427,7 @@
 
     var bloco = document.createElement("div");
     bloco.innerHTML =
-      /* textareas não têm estilo no index: estilo escopado, sem brilho */
-      "<style>" +
-        ".ex-util-textarea{background:rgba(0,0,0,.45);color:inherit;" +
-        "border:1px solid rgba(255,255,255,.22);border-radius:12px;" +
-        "padding:11px 12px;font-size:16px;width:100%;font-family:inherit;" +
-        "line-height:1.5;resize:vertical;margin-top:14px}" +
-        ".ex-util-textarea:focus{outline:none;border-color:#e11d2e}" +
-      "</style>" +
+      /* estilo da textarea mora no estilo.css (.ex-util-textarea) */
 
       '<h3 class="sub">Conversões e contas</h3>' +
       '<div class="grid">' +

@@ -3,8 +3,9 @@
  *
  * Modos:
  *   node scripts/testar.mjs --sintaxe      sintaxe de todos os JS do painel
- *                                          (arquivos .js + scripts inline do
- *                                          index.html) e sanidade dos JSON.
+ *                                          (arquivos .js; o index.html não
+ *                                          tem script inline desde 22/12/2026)
+ *                                          e sanidade dos JSON/CSP/peso.
  *   node scripts/testar.mjs --navegador    abre a página servida localmente num
  *                                          Chromium de verdade (Playwright):
  *                                          tela de baixar (modo-site, zero
@@ -80,7 +81,56 @@ function testeSintaxe() {
     conferirSintaxe(arquivo,
       `index.html script inline nº ${indice} (a partir da linha ${linhaInicial})`);
   }
-  ok(indice >= 3, `scripts inline encontrados no index.html (${indice})`);
+  ok(indice === 0,
+     `index.html sem script inline (${indice}): CSP sem 'unsafe-inline'`);
+  const estilo = readFileSync(join(RAIZ, "estilo.css"), "utf8");
+  const inicio = readFileSync(join(RAIZ, "inicio.js"), "utf8");
+  const porta = readFileSync(join(RAIZ, "porta.js"), "utf8");
+  const aplicativo = readFileSync(join(RAIZ, "app.js"), "utf8");
+  ok(html.includes('href="estilo.css"') && html.includes('src="inicio.js"') &&
+     html.includes('src="porta.js"') && !html.includes('src="app.js"') &&
+     porta.includes('"app.js"'),
+     "estilo/inicio/porta são arquivos; app.js só é buscado no modo-app");
+  ok(!/script-src[^";]*'unsafe-inline'/.test(html) &&
+     !/style-src(?!-attr)[^";]*'unsafe-inline'/.test(html),
+     "CSP: script-src e style-src sem 'unsafe-inline'");
+  ok(!html.includes("family=Cinzel") && inicio.includes("family=Cinzel:wght@500") &&
+     inicio.includes("if (!app)"),
+     "fontes da porta só no modo-site e só nos pesos usados");
+  ok((estilo.match(/data:image\/webp;base64/g) || []).length === 1 &&
+     !html.includes("data:image/png;base64"),
+     "logo embutida uma única vez (WebP no estilo.css)");
+  /* todo host buscado pelos módulos tem de estar no connect-src:
+     host fora da CSP = card quebrado ao vivo (achado 22/12/2026:
+     16 hosts de aba fora da lista). Links/imagens ficam de fora. */
+  const cspConnect = (html.match(/connect-src ([^;]+);/) || [])[1] || "";
+  const naoConnect = new Set([
+    "alertas2.inmet.gov.br", "covers.openlibrary.org",
+    "epic.gsfc.nasa.gov", "scryfall.com", "www.camara.leg.br",
+    "www.gutenberg.org", "www.rainviewer.com", "www25.senado.leg.br",
+    "volcano.si.edu", "fonts.googleapis.com", "fonts.gstatic.com",
+    "cloud.umami.is", "js.sentry-cdn.com", "browser.sentry-cdn.com",
+    "olympus-admin.crowares.workers.dev", "crowares.github.io",
+    "github.com", "ares-relay.cache",
+  ]);
+  const hostsBuscados = new Set();
+  for (const nome of readdirSync(RAIZ).filter(n =>
+       /^(aba-|app\.js|epic\.js|mapa\.js|cripto-vivo\.js|espaco3d\.js)/.test(n))) {
+    const codigo = readFileSync(join(RAIZ, nome), "utf8");
+    for (const m of codigo.matchAll(/https:\/\/([a-z0-9.-]+\.[a-z]{2,})/g)) {
+      if (!naoConnect.has(m[1])) hostsBuscados.add(m[1]);
+    }
+  }
+  const foraDaCsp = [...hostsBuscados].filter(h =>
+    !cspConnect.includes("https://" + h) &&
+    !cspConnect.includes("wss://" + h));
+  ok(foraDaCsp.length === 0,
+     "todo host buscado está no connect-src da CSP" +
+     (foraDaCsp.length ? ` — fora: ${foraDaCsp.join(", ")}` : ""));
+  ok(!aplicativo.includes("DEMO_KEY") &&
+     !readFileSync(join(RAIZ, "epic.js"), "utf8").includes("DEMO_KEY") &&
+     aplicativo.includes("ares-relay.crowares.workers.dev/nasa-foto"),
+     "sem chave NASA no aparelho: APOD/EPIC pelo relay com cache");
 
   console.log("== Estrutura mínima e JSON ==");
   for (const categoria of CATEGORIAS) {
@@ -100,7 +150,7 @@ function testeSintaxe() {
      "porta do admin (na aba Olympus): link p/ Worker privado, aba nova, noopener");
   ok(!html.includes('id="hub-admin"') && !html.includes("aba-principal") &&
      html.split("olympus-admin.crowares.workers.dev").length === 2 &&
-     html.includes('abrirAba("hub")'),
+     aplicativo.includes('abrirAba("hub")'),
      "Hub abre o app; Olympus é aba comum na gaveta, porta sem duplicar");
   ok(!/connect-src[^"]*olympus-admin/.test(html),
      "porta do admin não busca nada: domínio fora do connect-src da CSP");
@@ -110,10 +160,10 @@ function testeSintaxe() {
   /* fonte das palavras do aplicativo: pilha do sistema (--fonte).
      Cinzel/Cormorant só na tela de baixar (#porta, design aprovado) —
      a logo ARES é imagem. */
-  ok(html.includes("--fonte: system-ui, -apple-system") &&
-     html.includes("font-family: var(--fonte);"),
+  ok(estilo.includes("--fonte: system-ui, -apple-system") &&
+     estilo.includes("font-family: var(--fonte);"),
      "aplicativo usa a fonte do sistema (--fonte)");
-  const cssAplicativo = html.split("/* porta de entrada")[0];
+  const cssAplicativo = estilo.split("/* porta de entrada")[0];
   ok(!/font-family:\s*(Cinzel|"Cormorant|Inter)/.test(cssAplicativo),
      "hub/abas/cards sem Cinzel, Cormorant ou Inter (só --fonte)");
 
@@ -134,16 +184,22 @@ function testeSintaxe() {
   ok(atalhos.includes("atalho=busca") && atalhos.includes("atalho=qr") &&
      !atalhos.includes("biblioteca"),
      "manifest: atalhos do ícone (busca, QR; sem Biblioteca)");
-  ok(manifesto.icons.every(i => i.src.startsWith("data:image/png")),
-     "manifest: ícones continuam data URI");
+  ok(manifesto.icons.every(i => i.src.startsWith("data:image/webp")),
+     "manifest: ícones em WebP data URI (binário não sobe pelo conector)");
+  const icone192 = manifesto.icons.find(i =>
+    i.sizes === "192x192" && i.purpose === "any");
+  ok((manifesto.shortcuts || []).every(a =>
+       a.icons && a.icons[0] && a.icons[0].src === icone192.src),
+     "manifest: atalhos usam o ícone atual do app (não arte antiga)");
 
   /* lote 1: busca preguiçosa, prévia, favoritos, ajustes, extras */
   ok(html.includes('id="hub-busca"') && html.includes('id="busca-entrada"') &&
      html.includes('id="hub-favoritos"') && html.includes('id="hub-ajustes"') &&
      html.includes('id="ajuste-fonte"') && html.includes("data-tema-opcao"),
      "hub tem busca, Meus cards e ajustes");
-  ok(html.includes("window.AresPrevia") && html.includes("window.AresCatalogo") &&
-     html.includes('carregarBiblioteca("catalogo-busca.js")') &&
+  ok(aplicativo.includes("window.AresPrevia") &&
+     aplicativo.includes("window.AresCatalogo") &&
+     aplicativo.includes('carregarBiblioteca("catalogo-busca.js")') &&
      !html.includes('src="catalogo-busca.js"'),
      "prévia/catálogo expostos; catálogo só baixa ao abrir a busca");
   ok(!html.includes("extra-lote") && !html.includes("aba-biblioteca") &&
@@ -163,9 +219,17 @@ function testeSintaxe() {
      aba/extra enxuto, dados do robô sob controle */
   console.log("== Orçamentos de peso (gzip) ==");
   const pesoGzip = nome => gzipSync(readFileSync(join(RAIZ, nome))).length;
-  const abertura = pesoGzip("index.html");
-  ok(abertura <= 60 * 1024,
-     `abertura index.html gzip: ${abertura} bytes (≤ ${60 * 1024})`);
+  /* abertura da tela de baixar: HTML + estilo + inicio + porta
+     (app.js NÃO entra: só baixa dentro do app instalado) */
+  const abertura = pesoGzip("index.html") + pesoGzip("estilo.css") +
+    pesoGzip("inicio.js") + pesoGzip("porta.js");
+  ok(abertura <= 35 * 1024,
+     `abertura da porta gzip: ${abertura} bytes (≤ ${35 * 1024})`);
+  const pesoApp = pesoGzip("app.js");
+  ok(pesoApp <= 40 * 1024, `app.js gzip: ${pesoApp} bytes (≤ ${40 * 1024})`);
+  const pesoManifesto = pesoGzip("manifest.webmanifest");
+  ok(pesoManifesto <= 16 * 1024,
+     `manifest gzip: ${pesoManifesto} bytes (≤ ${16 * 1024})`);
   for (const nome of readdirSync(RAIZ)
          .filter(n => /^(aba|extra)-.*\.js$/.test(n)).sort()) {
     const peso = pesoGzip(nome);
@@ -293,7 +357,7 @@ async function testeNavegador() {
 
     const buscados = pedidos.slice();
     console.log(`  pedidos ao servidor local: ${buscados.join(", ")}`);
-    for (const proibido of ["/dados.json", "/astronomy.browser.min.js",
+    for (const proibido of ["/app.js", "/dados.json", "/astronomy.browser.min.js",
                             "/qrcode.min.js", "/three.min.js",
                             "/estrelas.js", "/espaco3d.js", "/aba-agora.js",
                             "/aba-dinheiro.js", "/aba-brasil.js", "/aba-ceu.js",
@@ -387,6 +451,9 @@ async function testeNavegador() {
     ok(await paginaApp.locator("#painel-hub").isVisible() &&
        !(await paginaApp.locator("#painel-olympus").isVisible()),
        "Hub visível ao abrir o app; aba Olympus escondida");
+    ok(pedidos.includes("/app.js") &&
+       !vigiaApp.pedidos.some(u => u.includes("fonts.googleapis.com")),
+       "modo-app busca app.js e NÃO busca as fontes da tela de baixar");
     ok((await paginaApp.locator("#hub-atual").innerText()).trim().toLowerCase() === "hub",
        "indicador da barra inferior mostra Hub");
     const modulosNaAbertura = pedidos.filter(p =>

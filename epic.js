@@ -1,13 +1,13 @@
 /* ================================================================
    Ares — Terra hoje: foto mais recente da câmera EPIC (DSCOVR),
-   via API pública da NASA com DEMO_KEY, imagem do arquivo oficial
+   via relay próprio do Ares (a chave da NASA fica no servidor, com
+   cache; nada de chave no aparelho), imagem do arquivo oficial
    epic.gsfc.nasa.gov. Crédito NASA/NOAA exibido no cartão.
 
    Carregar preguiçosamente (só ao abrir a aba que usa). O módulo
    monta o próprio conteúdo dentro do recipiente recebido, com
    estilos embutidos na paleta preto/branco/vermelho, sem brilho.
-   A DEMO_KEY tem cota baixa (30/hora, 50/dia por IP), por isso o
-   resultado fica em cache por 30 minutos: alternar de aba não
+   O resultado fica em cache por 30 minutos: alternar de aba não
    refaz a busca. Só busca com a página visível; pausar cancela a
    busca em andamento e mantém a foto já exibida.
 
@@ -19,7 +19,6 @@
      AresEpic.iniciar({
        recipiente: elementoOuId,  // obrigatório na 1ª chamada
        formato: "jpg",            // opcional: "jpg" (leve) ou "png"
-       chaveApi: "DEMO_KEY",      // opcional: chave própria da NASA
        aoCarregar: function (foto) {} // opcional: {url, dataUtc, ...}
      }) -> true/false
      AresEpic.atualizar(forcar) // busca de novo (respeita o cache,
@@ -31,7 +30,7 @@
                                 //   ultimaBuscaOkEm }
 
    CSP necessária no index.html:
-     connect-src: https://api.nasa.gov   (já presente)
+     connect-src: https://ares-relay.crowares.workers.dev (já presente)
      img-src:     https://epic.gsfc.nasa.gov
                   (o img-src atual, https:, já cobre)
    ================================================================ */
@@ -39,7 +38,7 @@
   "use strict";
   if (window.AresEpic) return;
 
-  var API = "https://api.nasa.gov/EPIC/api/natural";
+  var API = "https://ares-relay.crowares.workers.dev/epic";
   var ARQUIVO = "https://epic.gsfc.nasa.gov/archive/natural/";
   var CACHE_MS = 30 * 60 * 1000;
   var TEMPO_MAX_MS = 15000;
@@ -58,7 +57,7 @@
   var buscaPendente = false;    // iniciar/atualizar com página oculta
   var foto = null;              // última foto válida carregada
   var ultimaBuscaOkEm = 0;
-  var opcoes = { formato: "jpg", chaveApi: "DEMO_KEY", aoCarregar: null };
+  var opcoes = { formato: "jpg", aoCarregar: null };
   var raiz = null;
   var els = {};
 
@@ -234,13 +233,12 @@
       motivoAbort = "tempo";
       if (controlador) controlador.abort();
     }, TEMPO_MAX_MS);
-    var url = API + "?api_key=" + encodeURIComponent(opcoes.chaveApi);
+    var url = API;
 
     fetch(url, controlador ? { signal: controlador.signal } : undefined)
       .then(function (resposta) {
         if (resposta.status === 429) {
-          throw new Error("limite da chave de demonstração atingido; " +
-                          "tente mais tarde.");
+          throw new Error("muitas consultas agora; tente mais tarde.");
         }
         if (!resposta.ok) throw new Error("a NASA respondeu " +
                                           resposta.status + ".");
@@ -316,10 +314,6 @@
     novasOpcoes = novasOpcoes || {};
     if (novasOpcoes.formato === "jpg" || novasOpcoes.formato === "png") {
       opcoes.formato = novasOpcoes.formato;
-    }
-    if (typeof novasOpcoes.chaveApi === "string" &&
-        /^[A-Za-z0-9_-]{1,80}$/.test(novasOpcoes.chaveApi)) {
-      opcoes.chaveApi = novasOpcoes.chaveApi;
     }
     if (novasOpcoes.aoCarregar !== undefined) {
       opcoes.aoCarregar = typeof novasOpcoes.aoCarregar === "function"

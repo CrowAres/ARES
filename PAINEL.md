@@ -6,13 +6,19 @@ completo aparece dentro do aplicativo instalado (PWA).
 
 ## O que tem aqui
 
-- `index.html` — a página do Ares, organizada em categorias (Agora,
+- `index.html` — a estrutura da página do Ares (categorias Agora,
   Dinheiro, Brasil, Céu e clima, Espaço, Cultura, Curiosidades ao vivo
-  e Utilidades). Quase tudo é buscado ao vivo quando o app abre.
-  Traz proteções no código: dados de fora são "limpos" antes de
-  aparecer (anti-XSS), links só http/https, política de segurança
-  (CSP) com lista fechada de serviços, e nada é buscado enquanto a
-  pessoa está na tela de baixar.
+  e Utilidades), sem script nem estilo embutidos: `estilo.css` é o
+  visual, `inicio.js` decide app/site e pede as fontes só na tela de
+  baixar, `porta.js` cuida da tela de baixar e só busca o `app.js`
+  dentro do app instalado. Quase tudo é buscado ao vivo quando o app
+  abre. Proteções: dados de fora são "limpos" antes de aparecer
+  (anti-XSS), links só http/https, política de segurança (CSP) com
+  lista fechada de serviços e sem `'unsafe-inline'` de script/estilo,
+  e nada de dados é buscado na tela de baixar. A foto da NASA e a
+  câmera EPIC vêm pelo relay próprio (`worker/ares-relay.js`, rotas
+  `/nasa-foto` e `/epic`, com cache) — nenhuma chave de API no
+  aparelho.
 - `astronomy.browser.min.js` (Astronomy Engine 2.1.19) e
   `qrcode.min.js` (QRCode.js 1.0.0) — bibliotecas embutidas no
   próprio repositório, sem depender de CDN de terceiros.

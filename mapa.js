@@ -224,25 +224,8 @@
     }
   }
 
-  var cssProprioInjetado = false;
-  function injetarCssProprio() {
-    if (cssProprioInjetado) return;
-    cssProprioInjetado = true;
-    var estilo = document.createElement("style");
-    estilo.textContent =
-      ".ares-mapa .maplibregl-map .maplibregl-ctrl-attrib{background-color:rgba(0,0,0,.82);color:#bdbdbd;" +
-      "font-size:10.5px;padding:2px 7px}" +
-      ".ares-mapa .maplibregl-ctrl-attrib a{color:#e8e8e8}" +
-      ".ares-mapa .maplibregl-map .maplibregl-ctrl-group{background-color:#111;border:1px solid #333}" +
-      ".ares-mapa .maplibregl-ctrl-group button{filter:invert(1)}" +
-      ".ares-mapa .maplibregl-popup-content{background:#111;color:#eee;" +
-      "border:1px solid #333;border-radius:10px}" +
-      ".ares-mapa .maplibregl-popup-close-button{color:#eee}";
-    document.head.appendChild(estilo);
-  }
-
+  /* CSS próprio do mapa mora no estilo.css (.ares-mapa ...) */
   function montarEstrutura(inst) {
-    injetarCssProprio();
     var el = inst.el;
     el.textContent = "";
     el.classList.add("ares-mapa");

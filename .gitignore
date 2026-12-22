@@ -10,3 +10,5 @@ apk-build/
 ares.apk
 *.keystore
 .keystore-pass
+backup-*/
+DIARIO-DE-OBRA.md

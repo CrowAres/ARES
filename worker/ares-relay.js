@@ -5,6 +5,11 @@
      Devolve { ac: [...] } no formato que o mapa.js já entende.
    - GET /dengue?geocode=XXXXXXX  (código IBGE de 7 dígitos)
      InfoDengue (Fiocruz), devolve a lista semanal enxuta.
+   - GET /nasa-foto  foto do dia da NASA (APOD), cache de 6h
+   - GET /epic       metadados da câmera EPIC/DSCOVR, cache de 30min
+     (a chave da NASA fica só aqui no servidor — DEMO_KEY com cache
+     longo consome quase nada da cota compartilhada; se um dia houver
+     chave própria, basta o secret NASA_API_KEY neste Worker)
    - GET /cotacao?simbolo=PETR4  (ticker B3: 4 letras + 1–2 dígitos)
      Yahoo Finance (sem CORS no navegador) com reserva brapi.dev
      (sem token ela só libera PETR4/MGLU3/VALE3/ITUB4). Cotação
@@ -318,6 +323,100 @@ async function rotaCotacao(url, origem, ctx) {
   return responder(origem, 502, { erro: "cotação indisponível agora" }, 0);
 }
 
+/* ---------- NASA (APOD + EPIC) ---------- */
+
+function chaveNasa(env) {
+  return (env && env.NASA_API_KEY) || "DEMO_KEY";
+}
+
+async function rotaNasaFoto(origem, ctx, env) {
+  const chaveCache = new Request("https://ares-relay.cache/nasa-foto");
+  const cache = caches.default;
+  const guardado = await cache.match(chaveCache);
+  if (guardado) {
+    const h = cabecalhos(origem);
+    h["cache-control"] = "public, max-age=3600";
+    return new Response(await guardado.text(), { status: 200, headers: h });
+  }
+  let d;
+  try {
+    d = await buscarJSON(
+      "https://api.nasa.gov/planetary/apod?api_key=" +
+      encodeURIComponent(chaveNasa(env)), 15000);
+  } catch (e) {
+    return responder(origem, 502, { erro: "NASA indisponível agora" }, 0);
+  }
+  const titulo = texto(d && d.title, 200);
+  let urlFoto = null;
+  try {
+    const u = new URL(d && d.url);
+    if (u.protocol === "https:" &&
+        (u.hostname === "nasa.gov" || u.hostname.endsWith(".nasa.gov"))) {
+      urlFoto = u.href;
+    }
+  } catch (e) { /* url inválida cai no 502 abaixo */ }
+  if (!titulo || !urlFoto || d.media_type !== "image") {
+    return responder(origem, 502, { erro: "foto do dia indisponível" }, 0);
+  }
+  const corpo = JSON.stringify({
+    title: titulo, url: urlFoto, media_type: "image",
+    copyright: texto(d.copyright, 120) || null,
+  });
+  ctx.waitUntil(cache.put(chaveCache, new Response(corpo, {
+    headers: { "content-type": "application/json", "cache-control": "public, max-age=21600" },
+  })));
+  const h = cabecalhos(origem);
+  h["cache-control"] = "public, max-age=3600";
+  return new Response(corpo, { status: 200, headers: h });
+}
+
+async function rotaEpic(origem, ctx, env) {
+  const chaveCache = new Request("https://ares-relay.cache/epic");
+  const cache = caches.default;
+  const guardado = await cache.match(chaveCache);
+  if (guardado) {
+    const h = cabecalhos(origem);
+    h["cache-control"] = "public, max-age=900";
+    return new Response(await guardado.text(), { status: 200, headers: h });
+  }
+  let d;
+  try {
+    d = await buscarJSON(
+      "https://api.nasa.gov/EPIC/api/natural?api_key=" +
+      encodeURIComponent(chaveNasa(env)), 15000);
+  } catch (e) {
+    return responder(origem, 502, { erro: "NASA EPIC indisponível agora" }, 0);
+  }
+  if (!Array.isArray(d)) {
+    return responder(origem, 502, { erro: "NASA EPIC sem dados" }, 0);
+  }
+  const enxuto = d.slice(0, 30).map((item) => {
+    if (!item || typeof item.image !== "string" ||
+        !/^epic_[A-Za-z0-9_]{1,60}$/.test(item.image) ||
+        typeof item.date !== "string" ||
+        !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(item.date)) return null;
+    const saida = { image: item.image, date: item.date };
+    const c = item.centroid_coordinates;
+    const lat = numero(c && c.lat), lon = numero(c && c.lon);
+    if (lat !== null && lon !== null && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+      saida.centroid_coordinates = { lat, lon };
+    }
+    const legenda = texto(item.caption, 300);
+    if (legenda) saida.caption = legenda;
+    return saida;
+  }).filter(Boolean);
+  if (!enxuto.length) {
+    return responder(origem, 502, { erro: "NASA EPIC sem foto válida" }, 0);
+  }
+  const corpo = JSON.stringify(enxuto);
+  ctx.waitUntil(cache.put(chaveCache, new Response(corpo, {
+    headers: { "content-type": "application/json", "cache-control": "public, max-age=1800" },
+  })));
+  const h = cabecalhos(origem);
+  h["cache-control"] = "public, max-age=900";
+  return new Response(corpo, { status: 200, headers: h });
+}
+
 /* ---------- entrada ---------- */
 
 export default {
@@ -347,10 +446,12 @@ export default {
     if (url.pathname === "/avioes") return rotaAvioes(url, origem, ctx);
     if (url.pathname === "/dengue") return rotaDengue(url, origem, ctx);
     if (url.pathname === "/cotacao") return rotaCotacao(url, origem, ctx);
+    if (url.pathname === "/nasa-foto") return rotaNasaFoto(origem, ctx, env);
+    if (url.pathname === "/epic") return rotaEpic(origem, ctx, env);
     if (url.pathname === "/") {
       return responder(origem, 200, {
         servico: "ares-relay",
-        rotas: ["/avioes", "/dengue", "/cotacao"],
+        rotas: ["/avioes", "/dengue", "/cotacao", "/nasa-foto", "/epic"],
       }, 0);
     }
     return responder(origem, 404, { erro: "rota desconhecida" }, 0);
