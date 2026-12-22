@@ -153,19 +153,17 @@
         (autores ? '<div class="detail">' + esc(autores) + "</div>" : "") +
         (livro.assuntos && livro.assuntos.length
           ? '<div class="detail">' + esc(livro.assuntos.slice(0, 3).join(" · ")) + "</div>" : "") +
-        '<div class="detail" style="clear:both">Clássico em domínio público, título no ' +
-        "idioma original" +
+        '<div class="detail" style="clear:both">Domínio público' +
         (livro.idiomas && livro.idiomas.length
-          ? " (" + esc(livro.idiomas.join(", ").toUpperCase()) + ")" : "") +
+          ? " · " + esc(livro.idiomas.join(", ").toUpperCase()) : "") +
         (livro.baixados ? " · " + Number(livro.baixados).toLocaleString("pt-BR") +
-          " downloads no Gutenberg" : "") + ".</div>" +
+          " downloads" : "") + "</div>" +
         '<div class="detail">' + linkHTML(livro.link, "Ver no Project Gutenberg") +
         (livro.lerOnline ? " · " + linkHTML(livro.lerOnline, "Ler online") : "") + "</div>" +
         (livro.reserva
-          ? '<div class="detail">O Gutendex não respondeu agora; este clássico ' +
-            "veio da lista embutida do Ares (mesmo livro o dia todo).</div>" : "") +
+          ? '<div class="detail">Gutendex fora do ar — lista embutida.</div>' : "") +
         '<div class="detail">Fonte: ' + linkHTML("https://gutendex.com", "Gutendex") +
-        " / Project Gutenberg.</div>";
+        " / Project Gutenberg</div>";
       corpo.innerHTML = html;
     }
 
@@ -219,7 +217,7 @@
     function carregarLivroDoDia(corpo) {
       var cache = lerCache("ares-ex-livro-dia");
       if (cache) { desenharLivro(corpo, cache); return; }
-      corpo.innerHTML = '<div class="detail">buscando o clássico de hoje…</div>';
+      corpo.innerHTML = '<div class="detail">buscando…</div>';
       var pagina = (semente("livro-pagina") % 25) + 1;
       buscarJSON("https://gutendex.com/books/?sort=popular&page=" + pagina, 15000)
         .then(function (d) {
@@ -267,9 +265,7 @@
         '<input id="ex-busca-livros-texto" type="search" ' +
         'placeholder="Ex.: Dom Casmurro, Clarice Lispector…"></label></div>' +
         '<button type="button" id="ex-busca-livros-botao">Buscar</button>' +
-        '<div id="ex-busca-livros-resultado">' +
-        '<div class="detail">Catálogo da Open Library (Internet Archive), ' +
-        "com capas e ano da primeira edição.</div></div>";
+        '<div id="ex-busca-livros-resultado"></div>';
       var entrada = corpo.querySelector("#ex-busca-livros-texto");
       var botao = corpo.querySelector("#ex-busca-livros-botao");
       var resultado = corpo.querySelector("#ex-busca-livros-resultado");
@@ -291,7 +287,7 @@
           var docs = (d && d.docs) || [];
           if (!docs.length) {
             resultado.innerHTML = '<div class="detail">Nada encontrado para “' +
-              esc(termo) + "”. Tente outro título ou autor.</div>";
+              esc(termo) + "”.</div>";
             return;
           }
           var itens = docs.map(function (doc) {
@@ -311,7 +307,7 @@
           }).join("");
           resultado.innerHTML = '<ul class="lista com-capa">' + itens + "</ul>" +
             '<div class="detail">Fonte: ' +
-            linkHTML("https://openlibrary.org", "Open Library") + ".</div>";
+            linkHTML("https://openlibrary.org", "Open Library") + "</div>";
         }).catch(function () {
           buscando = false;
           resultado.innerHTML = '<div class="detail">A busca falhou agora. ' +
@@ -345,15 +341,14 @@
           "</span></li>";
       }).join("");
       corpo.innerHTML = '<ul class="lista com-capa">' + itens + "</ul>" +
-        '<div class="detail">Descrições em inglês. Fonte: ' +
-        linkHTML("https://www.freetogame.com", "FreeToGame") +
-        (origem === "robo" ? " (via robô diário)" : "") + ".</div>";
+        '<div class="detail">Fonte: ' +
+        linkHTML("https://www.freetogame.com", "FreeToGame") + "</div>";
     }
 
     function carregarJogos(corpo) {
       var cache = lerCache("ares-ex-jogos-dia");
       if (cache && cache.length) { desenharJogos(corpo, cache, "cache"); return; }
-      corpo.innerHTML = '<div class="detail">buscando jogos grátis recentes…</div>';
+      corpo.innerHTML = '<div class="detail">buscando…</div>';
       buscarJSON("https://www.freetogame.com/api/games?sort-by=release-date", 20000)
         .then(function (lista) {
           if (!Array.isArray(lista) || !lista.length) throw new Error("vazio");
@@ -390,7 +385,7 @@
               }), "robo");
             } else {
               mostrarErro(corpo,
-                "Não deu para buscar os jogos grátis agora. A lista completa fica em:",
+                "Não deu para buscar agora:",
                 "https://www.freetogame.com", "FreeToGame",
                 function () { carregarJogos(corpo); });
             }
@@ -454,10 +449,9 @@
               .filter(Boolean).join(" · ")) + "</div>" +
             (habilidades ? '<div class="detail">Habilidades (em inglês): ' +
               esc(habilidades) + "</div>" : "") +
-            '<div class="detail">Nome em inglês — a PokéAPI não tem português; ' +
-            "tipos traduzidos. Fonte: " +
+            '<div class="detail">Fonte: ' +
             linkHTML("https://pokeapi.co", "PokéAPI") +
-            ". Pokémon é marca da Nintendo / Creatures / GAME FREAK.</div>";
+            ". Pokémon © Nintendo / Creatures / GAME FREAK.</div>";
         })
         .catch(function () {
           mostrarErro(corpo, "Não deu para buscar o Pokémon de hoje.",
@@ -603,7 +597,7 @@
     }
 
     function carregarXadrez(corpo) {
-      corpo.innerHTML = '<div class="detail">buscando o puzzle de hoje no Lichess…</div>';
+      corpo.innerHTML = '<div class="detail">buscando…</div>';
       buscarJSON("https://lichess.org/api/puzzle/daily", 20000)
         .then(function (d) {
           var puzzle = (d && d.puzzle) || {};
@@ -616,7 +610,7 @@
             corpo.innerHTML = '<div class="detail">O puzzle de hoje está no Lichess: ' +
               linkHTML(linkPuzzle, "resolver no Lichess") + ".</div>" +
               '<div class="detail">Fonte: ' + linkHTML("https://lichess.org", "Lichess") +
-              " (projeto aberto e gratuito).</div>";
+              "</div>";
             return;
           }
           var temas = (puzzle.themes || []).map(function (t) {
@@ -634,7 +628,7 @@
             '<div id="ex-xadrez-solucao"></div>' +
             '<div class="detail">' + linkHTML(linkPuzzle, "Resolver jogando no Lichess") +
             " · Fonte: " + linkHTML("https://lichess.org", "Lichess") +
-            " (projeto aberto e gratuito).</div>";
+            "</div>";
           var botao = corpo.querySelector("#ex-xadrez-revelar");
           var caixa = corpo.querySelector("#ex-xadrez-solucao");
           botao.addEventListener("click", function () {
@@ -697,18 +691,17 @@
              raridades[carta.raridade] || carta.raridade,
              carta.precoUsd ? "US$ " + carta.precoUsd.replace(".", ",") : ""]
             .filter(Boolean).join(" · ")) + "</div>" +
-        '<div class="detail">Texto da carta em inglês. ' +
+        '<div class="detail">' +
         linkHTML(carta.link, "Ver no Scryfall") + "</div>" +
-        '<div class="detail">Dados e imagem: ' +
+        '<div class="detail">Fonte: ' +
         linkHTML("https://scryfall.com", "Scryfall") +
-        ". Magic: The Gathering é marca da Wizards of the Coast; " +
-        "conteúdo de fã, sem endosso oficial.</div>";
+        ". Magic © Wizards of the Coast; conteúdo de fã, sem endosso.</div>";
     }
 
     function carregarCarta(corpo) {
       var cache = lerCache("ares-ex-magic-dia");
       if (cache) { desenharCarta(corpo, cache); return; }
-      corpo.innerHTML = '<div class="detail">embaralhando o grimório de hoje…</div>';
+      corpo.innerHTML = '<div class="detail">buscando…</div>';
       var base = "https://api.scryfall.com/cards/search?q=game%3Apaper" +
         "&unique=cards&order=released&dir=asc&page=";
       buscarJSON(base + "1", 20000).then(function (d1) {
@@ -781,24 +774,24 @@
         esc(receita.nome) + "</div>" +
         '<div class="detail">' +
         esc([receita.categoria, receita.origem].filter(Boolean).join(" · ")) +
-        " (em inglês)</div>" +
+        "</div>" +
         (mostrados.length
           ? '<ul class="lista">' + mostrados.map(function (ing) {
               return "<li>" + esc(ing) + "</li>";
             }).join("") + "</ul>" +
-            (resto > 0 ? '<div class="detail">…e mais ' + resto +
-              " ingrediente" + (resto > 1 ? "s" : "") + " na receita completa.</div>" : "")
+            (resto > 0 ? '<div class="detail">…+' + resto +
+              " ingrediente" + (resto > 1 ? "s" : "") + "</div>" : "")
           : "") +
         '<div class="detail">' +
         (receita.video ? linkHTML(receita.video, "Vídeo do preparo") + " · " : "") +
         (receita.fonte ? linkHTML(receita.fonte, "Receita completa") + " · " : "") +
-        "Fonte: " + linkHTML("https://www.themealdb.com", "TheMealDB") + ".</div>";
+        "Fonte: " + linkHTML("https://www.themealdb.com", "TheMealDB") + "</div>";
     }
 
     function carregarReceita(corpo) {
       var cache = lerCache("ares-ex-receita-dia");
       if (cache) { desenharReceita(corpo, cache); return; }
-      corpo.innerHTML = '<div class="detail">escolhendo a receita de hoje…</div>';
+      corpo.innerHTML = '<div class="detail">buscando…</div>';
       var categoria = CATEGORIAS_RECEITA[semente("receita-categoria") %
         CATEGORIAS_RECEITA.length];
       var api = "https://www.themealdb.com/api/json/v1/1/";

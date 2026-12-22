@@ -112,16 +112,13 @@
        aviso honesto em vez de lista inventada.
        ============================================================ */
     function carregarVulcoes(corpo) {
-      corpo.innerHTML = '<div class="detail">consultando o robô diário…</div>';
+      corpo.innerHTML = '<div class="detail">buscando…</div>';
       robo().then(function (dados) {
         var lista = dados && Array.isArray(dados.vulcoes) ? dados.vulcoes : null;
         if (!lista || !lista.length) {
           corpo.innerHTML =
-            '<div class="detail">O robô diário ainda não traz os vulcões em ' +
-            "atividade. O boletim oficial fica no " +
-            linkHTML("https://volcano.si.edu", "Smithsonian GVP") + ".</div>" +
-            '<div class="detail">Fonte prevista: Smithsonian Global ' +
-            "Volcanism Program.</div>";
+            '<div class="detail">Ainda sem dados. Boletim: ' +
+            linkHTML("https://volcano.si.edu", "Smithsonian GVP") + "</div>";
           return;
         }
         var ordenados = lista.slice().sort(function (a, b) {
@@ -134,10 +131,9 @@
           return "<li><strong>" + esc(v.nome || "Vulcão sem nome") + "</strong>" +
             (meta ? '<div class="fonte">' + esc(meta) + "</div>" : "") + "</li>";
         }).join("") + "</ul>" +
-          '<div class="detail">Erupções recentes registradas pelo ' +
-          linkHTML("https://volcano.si.edu",
-            "Smithsonian Global Volcanism Program (GVP)") +
-          ", via robô diário.</div>";
+          '<div class="detail">Fonte: ' +
+          linkHTML("https://volcano.si.edu", "Smithsonian GVP") +
+          "</div>";
       });
     }
 
@@ -164,7 +160,7 @@
     };
 
     function montarPopulacao(corpo) {
-      corpo.innerHTML = '<div class="detail">consultando o robô diário…</div>';
+      corpo.innerHTML = '<div class="detail">buscando…</div>';
       robo().then(function (dados) {
         var p = dados && dados.populacao ? dados.populacao : null;
         var usandoRobo = !!(p && isFinite(Number(p.base)) &&
@@ -186,13 +182,12 @@
           '<div class="big" id="ex-populacao-numero" ' +
           'style="font-size:clamp(26px,6vw,38px)">—</div>' +
           '<div class="numero-destaque" data-previa="visivel" id="ex-populacao-hoje"></div>' +
-          '<div class="detail">Crescimento líquido estimado de ' +
+          '<div class="detail">≈ ' +
           esc(crescimento.toLocaleString("pt-BR",
             { minimumFractionDigits: 2, maximumFractionDigits: 2 })) +
-          " pessoas por segundo. Ninguém conta todo mundo em tempo real: " +
-          "é a estimativa levada adiante segundo a segundo.</div>" +
+          "/s de crescimento líquido (estimativa).</div>" +
           '<div class="detail">Fonte: ' + esc(p.fonte || "robô diário") +
-          (usandoRobo ? " (via robô diário)" : "") + ".</div>";
+          "</div>";
 
         var numeroEl = corpo.querySelector("#ex-populacao-numero");
         var hojeEl = corpo.querySelector("#ex-populacao-hoje");
@@ -252,26 +247,24 @@
       var ultimaBusca = 0;
 
       corpo.innerHTML =
-        '<div id="ex-quiz-area"><div class="detail">preparando a pergunta…</div></div>' +
+        '<div id="ex-quiz-area"><div class="detail">buscando…</div></div>' +
         '<div class="detail" id="ex-quiz-placar"></div>' +
-        '<div class="detail">Perguntas em inglês. Fonte: ' +
+        '<div class="detail">Fonte: ' +
         linkHTML("https://opentdb.com", "Open Trivia DB") +
-        " (CC BY-SA 4.0).</div>";
+        " (CC BY-SA 4.0)</div>";
       var area = corpo.querySelector("#ex-quiz-area");
       var placarEl = corpo.querySelector("#ex-quiz-placar");
 
       function mostrarPlacar() {
         placarEl.textContent = placar.total
-          ? "Placar desta visita: " + placar.acertos + " de " + placar.total +
-            (placar.total === 1 ? " pergunta." : " perguntas.")
+          ? "Placar: " + placar.acertos + "/" + placar.total
           : "";
       }
 
       function buscarPergunta() {
         var espera = 5000 - (Date.now() - ultimaBusca);
         if (espera > 0) {
-          area.innerHTML = '<div class="detail">Um instante — a fonte pede ' +
-            "uma pausa curta entre perguntas…</div>";
+          area.innerHTML = '<div class="detail">Um instante…</div>';
           setTimeout(buscarPergunta, espera + 100);
           return;
         }
@@ -364,16 +357,15 @@
       corpo.innerHTML =
         '<div class="detail" style="font-size:17px;color:#ffffff;line-height:1.55">' +
         esc(fato.texto) + "</div>" +
-        '<div class="detail">' + (doDia ? "Fato do dia" : "Fato sorteado agora") +
-        ", em inglês." +
-        (fato.fonteUrl ? " " + linkHTML(fato.fonteUrl, "Fonte original") + "." : "") +
+        '<div class="detail">' + (doDia ? "Fato do dia" : "Fato sorteado") +
+        (fato.fonteUrl ? " · " + linkHTML(fato.fonteUrl, "Fonte original") : "") +
         "</div>" +
         '<button type="button" class="secundario" id="ex-fato-outro" ' +
         'style="margin-left:0">Outro fato</button>' +
         (doDia ? "" : '<button type="button" class="secundario" ' +
           'id="ex-fato-voltar">Voltar ao fato do dia</button>') +
         '<div class="detail">Fonte: ' +
-        linkHTML("https://uselessfacts.jsph.pl", "Useless Facts") + ".</div>";
+        linkHTML("https://uselessfacts.jsph.pl", "Useless Facts") + "</div>";
       var outro = corpo.querySelector("#ex-fato-outro");
       if (outro) outro.addEventListener("click", function () {
         buscarFato(corpo, false);
@@ -387,7 +379,7 @@
     }
 
     function buscarFato(corpo, doDia) {
-      corpo.innerHTML = '<div class="detail">buscando um fato inútil…</div>';
+      corpo.innerHTML = '<div class="detail">buscando…</div>';
       var url = "https://uselessfacts.jsph.pl/api/v2/facts/" +
         (doDia ? "today" : "random") + "?language=en";
       buscarJSON(url, 20000).then(function (d) {

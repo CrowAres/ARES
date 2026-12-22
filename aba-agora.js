@@ -117,10 +117,8 @@
       "Próximo marco: " + esc(proximo.nome.toLowerCase()) + " em " +
       esc(fmtData(proximo.data)) + " — " + esc(quandoFuturo(proximo.data)) +
       ", começa " + (proximo.estacao === "Primavera" ? "a " : "o ") +
-      esc(proximo.estacao.toLowerCase()) + ".<br>" +
-      (aproximado
-        ? "Datas aproximadas (a biblioteca de astronomia não carregou) · hemisfério sul."
-        : "Cálculo local com Astronomy Engine · hemisfério sul.");
+      esc(proximo.estacao.toLowerCase()) + "." +
+      (aproximado ? "<br>Datas aproximadas." : "");
   }
 
   /* ================================================================
@@ -163,7 +161,7 @@
     if (!luaPronta) return; /* o aviso de falha já está no card */
     if (!posicaoLua) {
       caixa.textContent =
-        "Nascer e pôr da Lua dependem de onde você está.";
+        "Nascer/pôr da Lua: requer localização.";
       if (botao) botao.hidden = false;
       return;
     }
@@ -172,8 +170,7 @@
       var nasce = horaDoEventoLua(A, +1, posicaoLua);
       var poe = horaDoEventoLua(A, -1, posicaoLua);
       caixa.textContent =
-        "Nasce hoje às " + (nasce || "—") + " · põe-se às " + (poe || "—") +
-        " (na sua localização salva).";
+        "Nasce hoje às " + (nasce || "—") + " · põe-se às " + (poe || "—") + ".";
       if (botao) botao.hidden = true;
     } catch (e) {
       caixa.textContent = "Não consegui calcular o nascer e o pôr da Lua agora.";
@@ -191,13 +188,13 @@
     var nova = A.SearchMoonPhase(0, agora, 40);
 
     el("ex-agora-lua-distancia").textContent = numBR(Math.round(distanciaKm)) + " km";
-    el("ex-agora-lua-detalhe").innerHTML =
-      esc(nomeDaFase(fase)) + " · " + iluminada + "% iluminada<br>" +
-      (cheia ? "Próxima lua cheia: " + esc(fmtData(cheia.date)) +
-               " (" + esc(quandoFuturo(cheia.date)) + ")<br>" : "") +
-      (nova ? "Próxima lua nova: " + esc(fmtData(nova.date)) +
-              " (" + esc(quandoFuturo(nova.date)) + ")<br>" : "") +
-      "Distância da Terra agora · cálculo local com Astronomy Engine.";
+    el("ex-agora-lua-detalhe").innerHTML = [
+      esc(nomeDaFase(fase)) + " · " + iluminada + "% iluminada",
+      cheia ? "Próxima lua cheia: " + esc(fmtData(cheia.date)) +
+              " (" + esc(quandoFuturo(cheia.date)) + ")" : "",
+      nova ? "Próxima lua nova: " + esc(fmtData(nova.date)) +
+             " (" + esc(quandoFuturo(nova.date)) + ")" : ""
+    ].filter(Boolean).join("<br>");
     luaPronta = true;
     desenharNascerPorLua();
   }
@@ -206,7 +203,7 @@
     var dist = el("ex-agora-lua-distancia"), det = el("ex-agora-lua-detalhe");
     if (dist) dist.textContent = "—";
     if (det) det.textContent =
-      "Não consegui carregar o cálculo da Lua agora. Tente de novo mais tarde.";
+      "Não consegui calcular a Lua agora.";
     var caixa = el("ex-agora-lua-horarios");
     if (caixa) caixa.textContent = "";
     var botao = el("ex-agora-lua-localizar");
@@ -238,7 +235,7 @@
       (fracao * 100).toFixed(1).replace(".", ",") + "%";
     el("ex-agora-ano-barra").style.width = (fracao * 100).toFixed(2) + "%";
     el("ex-agora-ano-detalhe").textContent =
-      "de " + ano + " já passou · dia " + dia + " de " + totalDias +
+      ano + " · dia " + dia + " de " + totalDias +
       " · semana " + semanaISO(agora) + " · " +
       (restantes === 0 ? "hoje é o último dia do ano."
         : restantes === 1 ? "falta 1 dia para " + (ano + 1) + "."
@@ -269,7 +266,7 @@
     el("ex-agora-palavra").textContent =
       titulo.charAt(0).toUpperCase() + titulo.slice(1);
     el("ex-agora-palavra-detalhe").innerHTML =
-      esc(definicao) + "<br>Fonte: " + esc(fonte || "Dicionário Aberto") + ".";
+      esc(definicao) + "<br>Fonte: " + esc(fonte || "Dicionário Aberto");
   }
 
   function definicaoDoXml(xml) {
@@ -344,7 +341,7 @@
       return doDicionario().catch(function () {
         el("ex-agora-palavra").textContent = "—";
         el("ex-agora-palavra-detalhe").textContent =
-          "Não consegui buscar a palavra de hoje. Tente de novo mais tarde.";
+          "Não consegui buscar a palavra de hoje.";
       });
     });
   }
@@ -414,10 +411,9 @@
       el("ex-agora-aniversarios-mortes").innerHTML =
         amostraEspalhada(mortes.itens, 3).map(itemAniversario).join("");
       el("ex-agora-aniversarios-fonte").textContent =
-        "Fonte: Wikipédia (Wikimedia)" +
+        "Fonte: Wikipédia" +
         (nasc.idioma === "en" || mortes.idioma === "en"
-          ? " · parte em inglês hoje, a Wikipédia em português tinha poucos itens para esta data."
-          : ".");
+          ? " · parte em inglês" : "");
     }).catch(function () {
       el("ex-agora-aniversarios-nasc").innerHTML =
         '<li class="detail">Não consegui buscar os aniversários de hoje.</li>';
@@ -441,7 +437,7 @@
 
       /* 1 · estações */
       '<section class="card">' +
-        '<div class="label">Estação do ano</div>' +
+        '<div class="label">Estação do ano · hemisfério sul</div>' +
         '<div class="big" id="ex-agora-estacao" style="font-size:26px">—</div>' +
         '<div class="detail" id="ex-agora-estacao-detalhe">calculando…</div>' +
       '</section>' +
@@ -461,7 +457,7 @@
 
       /* 2 · Lua detalhada */
       '<section class="card wide">' +
-        '<div class="label">Lua detalhada — distância da Terra</div>' +
+        '<div class="label">Lua · distância da Terra</div>' +
         '<div class="big" id="ex-agora-lua-distancia" style="font-size:26px">—</div>' +
         '<div class="detail" id="ex-agora-lua-detalhe">calculando…</div>' +
         '<div class="detail" id="ex-agora-lua-horarios"></div>' +
@@ -473,7 +469,7 @@
       '<section class="card">' +
         '<div class="label">Palavra do dia</div>' +
         '<div class="big" id="ex-agora-palavra" style="font-size:26px">—</div>' +
-        '<div class="detail" id="ex-agora-palavra-detalhe">buscando a palavra de hoje…</div>' +
+        '<div class="detail" id="ex-agora-palavra-detalhe">buscando…</div>' +
       '</section>' +
 
       /* 5 · aniversários de hoje */
@@ -481,7 +477,7 @@
         '<div class="label">Aniversários de hoje</div>' +
         '<div class="detail" style="margin-top:12px">Nasceram neste dia</div>' +
         '<ul class="lista" id="ex-agora-aniversarios-nasc">' +
-          '<li class="detail">buscando aniversários…</li></ul>' +
+          '<li class="detail">buscando…</li></ul>' +
         '<div class="detail" style="margin-top:12px">Morreram neste dia</div>' +
         '<ul class="lista" id="ex-agora-aniversarios-mortes"></ul>' +
         '<div class="detail" id="ex-agora-aniversarios-fonte"></div>' +

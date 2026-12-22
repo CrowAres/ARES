@@ -225,9 +225,8 @@
       carregar(p);
       return;
     }
-    corpo.innerHTML = '<div class="detail">Este card usa a sua ' +
-      "localização (arredondada a ~1 km) para calcular os passos " +
-      "sobre você. Nada é pedido sem o seu toque.</div>";
+    corpo.innerHTML = '<div class="detail">Usa sua localização ' +
+      "(~1 km). Nada é pedido sem seu toque.</div>";
     var b = elemento("button", "secundario", "usar minha localização");
     b.type = "button";
     b.addEventListener("click", function () {
@@ -492,23 +491,21 @@
   }
 
   function carregarSatelites(corpo, p, forcar) {
-    carregando(corpo, "calculando os passos…");
+    carregando(corpo, "carregando…");
     robo(forcar).then(function (dados) {
       var bloco = dados ? dados.satelites : null;
       var lista = bloco && Array.isArray(bloco.tle) ? bloco.tle : null;
       if (!lista || !lista.length) {
-        corpo.innerHTML = '<div class="detail">Os satélites ainda ' +
-          "não chegam pelo robô diário do Ares (faltam os TLE).</div>" +
-          credito("CelesTrak · elementos orbitais TLE.");
+        corpo.innerHTML = '<div class="detail">Ainda sem dados ' +
+          "de satélites.</div>" + credito("CelesTrak");
         return;
       }
       var satelites = lista.slice(0, 12)
         .map(analisarTLE)
         .filter(Boolean);
       if (!satelites.length) {
-        corpo.innerHTML = '<div class="detail">Os TLE que o robô ' +
-          "trouxe não puderam ser lidos.</div>" +
-          credito("CelesTrak · elementos orbitais TLE.");
+        corpo.innerHTML = '<div class="detail">Dados orbitais ' +
+          "ilegíveis.</div>" + credito("CelesTrak");
         return;
       }
       var idadeMaxDias = Math.max.apply(null, satelites.map(
@@ -517,58 +514,50 @@
       var visiveis = passos.filter(function (x) { return x.visivel; });
       var html = "";
       if (visiveis.length) {
-        html += '<div class="detail">Passos <strong>visíveis a olho ' +
-          "nu</strong> nas próximas 24 h (elevação acima de 20°, céu " +
-          "escuro e satélite iluminado pelo Sol):</div>" +
+        html += '<div class="detail"><strong>Visíveis a olho nu</strong>' +
+          " — próximas 24 h:</div>" +
           '<ul class="lista">' +
           visiveis.slice(0, 6).map(function (x) {
             return linhaPasso(x, false);
           }).join("") + "</ul>";
       } else if (passos.length) {
-        html += '<div class="detail">Nenhum passo visível a olho nu ' +
-          "nas próximas 24 h. Os próximos passos altos, mas não " +
-          "visíveis:</div>" +
+        html += '<div class="detail">Nenhum visível a olho nu nas ' +
+          "próximas 24 h. Próximos altos:</div>" +
           '<ul class="lista">' +
           passos.slice(0, 3).map(function (x) {
             return linhaPasso(x, true);
           }).join("") + "</ul>";
       } else {
-        html += '<div class="detail">Nenhum dos satélites ' +
-          "acompanhados passa acima de 20° de elevação sobre você " +
+        html += '<div class="detail">Nenhum passa acima de 20° ' +
           "nas próximas 24 h.</div>";
       }
       if (idadeMaxDias > 7) {
-        html += '<div class="detail">Atenção: o TLE mais velho tem ' +
-          fmt(idadeMaxDias, 0) + " dias — os horários podem errar " +
-          "por vários minutos.</div>";
+        html += '<div class="detail">Atenção: dados com ' +
+          fmt(idadeMaxDias, 0) + " dias — horários podem errar " +
+          "por minutos.</div>";
       }
       if (lista.length > 12) {
-        html += '<div class="detail">Calculando só os 12 primeiros ' +
-          "satélites da lista do robô.</div>";
+        html += '<div class="detail">Só os 12 primeiros.</div>';
       }
-      html += '<div class="detail">Horários estimados por propagação ' +
-        "kepleriana com correção J2 no aparelho (não é SGP4 " +
-        "completo): com TLE fresco, erro de segundos a poucos " +
-        "minutos. Chegue uns minutos antes e olhe na direção " +
-        "indicada.</div>" +
-        credito("CelesTrak · TLE via robô diário do Ares" +
+      html += '<div class="detail">Horários estimados ' +
+        "(±minutos). Chegue antes.</div>" +
+        credito("CelesTrak" +
           (bloco.atualizado
-            ? " · atualizado em " + fmtData(bloco.atualizado) : "") +
-          ".");
+            ? " · " + fmtData(bloco.atualizado) : ""));
       corpo.innerHTML = html;
     }).catch(function () {
       falha(corpo, "Não consegui calcular os passos agora.",
         function () {
           carregarSatelites(corpo, posicaoAtual() || p, true);
         },
-        "CelesTrak · elementos orbitais TLE.");
+        "CelesTrak");
     });
   }
 
   /* ---------- 28 · Aurora agora (NOAA SWPC) ---------- */
 
   function carregarAurora(corpo) {
-    carregando(corpo, "medindo o vento solar…");
+    carregando(corpo, "carregando…");
     var urlKp = "https://services.swpc.noaa.gov/products/" +
                 "noaa-planetary-k-index.json";
     var urlPrevisao = "https://services.swpc.noaa.gov/products/" +
@@ -593,12 +582,9 @@
         : kp < 9 ? "tempestade geomagnética severa (G4)"
         : "tempestade geomagnética extrema (G5)";
       var brasil = kp >= 8
-        ? "evento raríssimo: em tempestades assim, aurora já foi " +
-          "vista de latitudes baixas — vale olhar baixo no horizonte " +
-          "sul, longe das luzes da cidade, sem garantia"
-        : "para o Brasil, chance praticamente nula: aurora aqui é " +
-          "raríssima e só aparece, talvez, em tempestades extremas " +
-          "(Kp 8–9)";
+        ? "Aurora possível em latitudes baixas — olhe o horizonte " +
+          "sul, sem garantia"
+        : "Chance de aurora no Brasil: praticamente nula";
       var previsao = "";
       var seriePrev = Array.isArray(resultados[1]) ? resultados[1] : [];
       var agora = Date.now();
@@ -612,25 +598,25 @@
         }
       });
       if (maxPrev !== null) {
-        previsao = '<div class="detail">Kp máximo previsto nas ' +
-          "próximas 24 h: " + fmt(maxPrev, 1) + ".</div>";
+        previsao = '<div class="detail">Kp máx. previsto (24 h): ' +
+          fmt(maxPrev, 1) + "</div>";
       }
       var quando = ultimo.quando
         ? new Date(texto(ultimo.quando, 40) + "Z") : null;
       corpo.innerHTML =
-        '<div class="big">Kp ' + fmt(kp, 1) + "</div>" +
+        '<div class="big">Kp ' + fmt(kp, 1) + "/9</div>" +
         '<div class="detail"><strong>' + esc(significado) +
-          "</strong> (escala de 0 a 9)" +
+          "</strong>" +
           (quando && !isNaN(quando.getTime())
             ? " · medição das " + esc(fmtHora(quando.getTime()))
             : "") + ".</div>" +
         '<div class="detail">' + esc(brasil) + ".</div>" +
         previsao +
-        credito("NOAA SWPC · índice Kp planetário, sem chave.");
+        credito("NOAA SWPC");
     }).catch(function () {
       falha(corpo, "Não consegui falar com a NOAA agora.",
         function () { carregarAurora(corpo); },
-        "NOAA SWPC · índice Kp planetário.");
+        "NOAA SWPC");
     });
   }
 
@@ -644,13 +630,12 @@
   }
 
   function carregarExoplaneta(corpo, forcar) {
-    carregando(corpo, "procurando um mundo distante…");
+    carregando(corpo, "carregando…");
     robo(forcar).then(function (dados) {
       var exo = dados ? dados.exoplaneta : null;
       if (!exo || typeof exo !== "object" || !texto(exo.nome, 80)) {
-        corpo.innerHTML = '<div class="detail">O exoplaneta do dia ' +
-          "ainda não chega pelo robô diário do Ares.</div>" +
-          credito("NASA Exoplanet Archive.");
+        corpo.innerHTML = '<div class="detail">Ainda sem dados.</div>' +
+          credito("NASA Exoplanet Archive");
         return;
       }
       var linhas = [];
@@ -678,21 +663,20 @@
               return "<li>" + esc(l) + "</li>";
             }).join("") + "</ul>"
           : "") +
-        credito("NASA Exoplanet Archive, via robô diário do Ares.");
+        credito("NASA Exoplanet Archive");
     });
   }
 
   /* ---------- 31 · Cometas da vez (robô) ---------- */
 
   function carregarCometas(corpo, forcar) {
-    carregando(corpo, "procurando cometas…");
+    carregando(corpo, "carregando…");
     robo(forcar).then(function (dados) {
       var lista = dados && Array.isArray(dados.cometas)
         ? dados.cometas : null;
       if (!lista || !lista.length) {
-        corpo.innerHTML = '<div class="detail">Os cometas ainda não ' +
-          "chegam pelo robô diário do Ares.</div>" +
-          credito("NASA/JPL · Small-Body Database.");
+        corpo.innerHTML = '<div class="detail">Ainda sem dados.</div>' +
+          credito("NASA/JPL");
         return;
       }
       var agora = Date.now();
@@ -730,20 +714,16 @@
             : "") + "</li>";
       }).join("");
       corpo.innerHTML =
-        '<div class="detail">Próximos periélios (ponto mais perto ' +
-        "do Sol) dos cometas acompanhados:</div>" +
         '<ul class="lista">' + itens + "</ul>" +
-        '<div class="detail">Periélio perto do Sol não garante ' +
-        "brilho visível — depende do cometa e do céu.</div>" +
-        credito("NASA/JPL · Small-Body Database, via robô diário " +
-                "do Ares.");
+        '<div class="detail">Brilho visível não é garantido.</div>' +
+        credito("NASA/JPL");
     });
   }
 
   /* ---------- 32 · Notícias do espaço ---------- */
 
   function carregarNoticias(corpo) {
-    carregando(corpo, "buscando manchetes…");
+    carregando(corpo, "carregando…");
     var url = "https://api.spaceflightnewsapi.net/v4/articles/" +
               "?limit=5&ordering=-published_at";
     buscarJSON(url).then(function (d) {
@@ -767,13 +747,11 @@
       if (!itens) throw new Error("sem manchetes");
       corpo.innerHTML =
         '<ul class="lista">' + itens + "</ul>" +
-        '<div class="detail">Manchetes em inglês, das fontes ' +
-        "indicadas.</div>" +
-        credito("Spaceflight News API · sem chave.");
+        credito("Spaceflight News API");
     }).catch(function () {
       falha(corpo, "Não consegui buscar as notícias do espaço agora.",
         function () { carregarNoticias(corpo); },
-        "Spaceflight News API.");
+        "Spaceflight News API");
     });
   }
 

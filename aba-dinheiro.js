@@ -114,11 +114,11 @@
 
     var cardBolsas = card("Ibovespa e bolsas do mundo", true);
     var cardAcoes = card("Ações favoritas", true);
-    var cardFocus = card("Boletim Focus · o que o mercado espera", true);
+    var cardFocus = card("Boletim Focus", true);
     var cardPoupanca = card("Poupança x CDI", true);
     var cardSalario = card("Salário mínimo no tempo", true);
     var cardCombustiveis = card("Combustíveis · preço médio nacional", true);
-    var cardFipe = card("Tabela FIPE · quanto vale o carro", true);
+    var cardFipe = card("Tabela FIPE", true);
 
     /* ============================================================
        6 · Ibovespa e bolsas do mundo (campo `bolsas` do robô)
@@ -141,9 +141,7 @@
           };
         }).filter(Boolean).slice(0, 12);
         if (!itens.length) {
-          aviso(cardBolsas, rotulo,
-            "O robô diário ainda não traz as bolsas. Assim que ele passar a " +
-            "coletar o Ibovespa e as bolsas do mundo, elas aparecem aqui.");
+          aviso(cardBolsas, rotulo, "Sem dados ainda.");
           return;
         }
         var data = itens.map(function (i) { return i.data; }).filter(Boolean).sort().pop();
@@ -170,7 +168,7 @@
               "</span>" + barra + "</li>";
           }).join("") + "</ul>" +
           '<div class="detail">Fechamento' + (data ? " de " + esc(data) : "") +
-          " · coleta do robô diário do Ares.</div>";
+          "</div>";
       } catch (e) {
         aviso(cardBolsas, rotulo, "Não consegui ler as bolsas agora.");
       }
@@ -192,8 +190,7 @@
       } catch (e) { /* sem armazenamento, começa vazia */ }
 
       cardAcoes.innerHTML = '<div class="label">' + esc(rotulo) + "</div>" +
-        '<div class="detail">Monte sua lista de ações da B3. Ela fica salva ' +
-        "só neste aparelho.</div>" +
+        '<div class="detail">Salva só neste aparelho.</div>' +
         '<div class="campos"><label>Código da ação' +
         '<input id="ex-acao-codigo" type="text" maxlength="6" ' +
         'placeholder="Ex.: PETR4" autocomplete="off" autocapitalize="characters">' +
@@ -202,8 +199,8 @@
         '<button type="button" class="secundario" id="ex-acao-atualizar">Atualizar cotações</button>' +
         '<div class="detail" id="ex-acao-aviso" aria-live="polite"></div>' +
         '<ul class="lista" id="ex-acao-lista"></ul>' +
-        '<div class="detail">Cotação atrasada (Yahoo Finance, via relay do Ares; ' +
-        "reserva brapi.dev). É só acompanhamento — não é recomendação de investimento.</div>";
+        '<div class="detail">Cotação atrasada · Yahoo Finance/brapi.dev. ' +
+        "Não é recomendação de investimento.</div>";
 
       var entrada = cardAcoes.querySelector("#ex-acao-codigo");
       var listaEl = cardAcoes.querySelector("#ex-acao-lista");
@@ -216,8 +213,7 @@
 
       function desenhar() {
         if (!favoritas.length) {
-          listaEl.innerHTML = '<li class="detail">Nenhuma ação ainda. ' +
-            "Experimente PETR4 (Petrobras), VALE3 (Vale) ou ITUB4 (Itaú).</li>";
+          listaEl.innerHTML = '<li class="detail">Nenhuma ação ainda.</li>';
           return;
         }
         listaEl.innerHTML = favoritas.map(function (ticker) {
@@ -264,8 +260,7 @@
             '" aria-label="Remover ' + esc(ticker) + '">Remover</button>';
         } catch (e) {
           linha.innerHTML = "<strong>" + esc(ticker) + "</strong> " +
-            '<span class="detail">cotação indisponível agora — confira o código ' +
-            "ou tente atualizar.</span>" +
+            '<span class="detail">cotação indisponível — confira o código.</span>' +
             '<button type="button" class="secundario" data-remover="' + esc(ticker) +
             '" aria-label="Remover ' + esc(ticker) + '">Remover</button>';
         }
@@ -324,7 +319,7 @@
        8 · Boletim Focus (Banco Central/Olinda, direto do navegador)
        ============================================================ */
     (async function focus() {
-      var rotulo = "Boletim Focus · o que o mercado espera";
+      var rotulo = "Boletim Focus";
       try {
         var anoAtual = new Date().getFullYear(), anoProximo = anoAtual + 1;
         /* Atenção: o Olinda exige espaços como %20 no $filter (com
@@ -375,11 +370,11 @@
         var coletaBR = dataBR(coleta);
         cardFocus.innerHTML = '<div class="label">' + esc(rotulo) + "</div>" +
           '<ul class="lista">' + linhas + "</ul>" +
-          '<div class="detail">Mediana das expectativas do mercado' +
+          '<div class="detail">Mediana do mercado' +
           (coletaBR ? " · coleta de " + esc(coletaBR) : "") +
           (maxRespondentes !== null ?
-            " · cerca de " + maxRespondentes + " instituições" : "") +
-          ". Fonte: Banco Central (Boletim Focus). Expectativa não é garantia.</div>";
+            " · ~" + maxRespondentes + " instituições" : "") +
+          ". Fonte: Banco Central. Expectativa não é garantia.</div>";
       } catch (e) {
         aviso(cardFocus, rotulo, "Não consegui buscar o Boletim Focus agora.");
       }
@@ -419,18 +414,17 @@
         cardPoupanca.innerHTML = '<div class="label">' + esc(rotulo) + "</div>" +
           '<div class="big" style="font-size:26px">' +
           esc(brl(1000 * fatorPoupanca)) + " x " + esc(brl(1000 * fatorCdi)) + "</div>" +
+          '<div class="detail">R$ 1.000 em 12 meses · poupança × CDI</div>' +
           '<ul class="lista">' +
-          "<li><strong>Poupança</strong> — R$ 1.000 viraram " +
-          esc(brl(1000 * fatorPoupanca)) + " (" + esc(pct((fatorPoupanca - 1) * 100)) +
-          " em 12 meses)</li>" +
-          "<li><strong>CDI</strong> — R$ 1.000 viraram " +
-          esc(brl(1000 * fatorCdi)) + " (" + esc(pct((fatorCdi - 1) * 100)) +
-          " em 12 meses)</li></ul>" +
+          "<li><strong>Poupança</strong> — " +
+          esc(pct((fatorPoupanca - 1) * 100)) + " em 12 meses</li>" +
+          "<li><strong>CDI</strong> — " +
+          esc(pct((fatorCdi - 1) * 100)) + " em 12 meses</li></ul>" +
           '<div class="detail">Diferença de ' + esc(brl(Math.abs(diferenca))) +
           " a favor " + (diferenca >= 0 ? "do CDI" : "da poupança") +
-          " no período de " + esc(periodo) +
-          ". CDI antes de imposto de renda e taxas; poupança é isenta para pessoa física. " +
-          "Fonte: Banco Central (séries 196 e 4391). Passado não garante futuro.</div>";
+          " · " + esc(periodo) +
+          ". CDI antes de IR/taxas; poupança isenta (PF). " +
+          "Fonte: Banco Central. Passado não garante futuro.</div>";
       } catch (e) {
         aviso(cardPoupanca, rotulo, "Não consegui comparar poupança e CDI agora.");
       }
@@ -482,7 +476,7 @@
           var real = (atual.valor / valorCorrigido - 1) * 100;
           return "<li>Há " + anos + (anos === 1 ? " ano" : " anos") + " (" +
             esc(mesAno(antigo.data)) + "): <strong>" + esc(brl(antigo.valor)) +
-            "</strong> — corrigido pela inflação, seriam " +
+            "</strong> — corrigido: " +
             esc(brl(valorCorrigido)) + " hoje (" +
             (real >= 0 ? "ganho real de " : "perda real de ") +
             esc(pct(Math.abs(real), 1)) + ")</li>";
@@ -490,12 +484,10 @@
         if (!linhas) throw new Error("sem histórico");
         cardSalario.innerHTML = '<div class="label">' + esc(rotulo) + "</div>" +
           '<div class="big" style="font-size:26px">' + esc(brl(atual.valor)) + "</div>" +
-          '<div class="detail">salário mínimo vigente em ' +
+          '<div class="detail">vigente em ' +
           esc(mesAno(atual.data)) + "</div>" +
           '<ul class="lista">' + linhas + "</ul>" +
-          '<div class="detail">Correção pelo IPCA acumulado no período: mostra se o ' +
-          "salário ganhou ou perdeu poder de compra. Fonte: Banco Central " +
-          "(séries 1619 e 433).</div>";
+          '<div class="detail">Correção pelo IPCA · Fonte: Banco Central.</div>';
       } catch (e) {
         aviso(cardSalario, rotulo, "Não consegui buscar o histórico do salário mínimo agora.");
       }
@@ -518,9 +510,7 @@
         var gasolina = preco("gasolina"), etanol = preco("etanol"),
           diesel = preco("diesel");
         if (gasolina === null && etanol === null && diesel === null) {
-          aviso(cardCombustiveis, rotulo,
-            "O robô diário ainda não traz os preços dos combustíveis. Assim que " +
-            "ele coletar a média nacional da ANP, ela aparece aqui.");
+          aviso(cardCombustiveis, rotulo, "Sem dados ainda.");
           return;
         }
         var maiorPreco = Math.max(gasolina || 0, etanol || 0, diesel || 0, 0.01);
@@ -532,8 +522,8 @@
             (valor / maiorPreco * 100).toFixed(1) + '%"></i></div></li>';
         }
         var relacao = gasolina !== null && etanol !== null
-          ? " O etanol está a " + pct(etanol / gasolina * 100, 0) +
-            " do preço da gasolina (abaixo de 70%, costuma compensar para carro flex)."
+          ? " Etanol a " + pct(etanol / gasolina * 100, 0) +
+            " da gasolina (<70% costuma compensar no flex)."
           : "";
         var data = dataBR(c.data);
         var fonte = String(c.fonte || "ANP").slice(0, 60);
@@ -551,11 +541,9 @@
        12 · Tabela FIPE (parallelum.com.br; só busca ao interagir)
        ============================================================ */
     (function fipe() {
-      var rotulo = "Tabela FIPE · quanto vale o carro";
+      var rotulo = "Tabela FIPE";
       var BASE = "https://parallelum.com.br/fipe/api/v1/carros";
       cardFipe.innerHTML = '<div class="label">' + esc(rotulo) + "</div>" +
-        '<div class="detail">Escolha marca, modelo e ano para ver o preço médio ' +
-        "de referência. Nada é buscado até você tocar no botão.</div>" +
         '<button type="button" class="secundario" id="ex-fipe-carregar">Carregar marcas</button>' +
         '<div class="campos">' +
         '<label>Marca<select id="ex-fipe-marca" disabled>' +
@@ -566,8 +554,7 @@
         '<option value="">—</option></select></label></div>' +
         '<div class="big" id="ex-fipe-preco" style="font-size:26px"></div>' +
         '<div class="detail" id="ex-fipe-detalhe" aria-live="polite"></div>' +
-        '<div class="detail">Fonte: Tabela FIPE, via Parallelum. É preço médio de ' +
-        "referência, não o valor de uma venda específica.</div>";
+        '<div class="detail">Fonte: FIPE/Parallelum · preço médio de referência.</div>';
 
       var botao = cardFipe.querySelector("#ex-fipe-carregar");
       var selMarca = cardFipe.querySelector("#ex-fipe-marca");

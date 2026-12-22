@@ -104,9 +104,8 @@
             'aria-label="CNPJ para consultar">' +
           '<button id="ex-cnpj-btn" type="button">Consultar</button>' +
         '</div>' +
-        '<div class="detail" id="ex-cnpj-resultado">Razão social, situação ' +
-          'e atividade de qualquer empresa, direto do cadastro oficial.</div>' +
-        credito("Fonte: BrasilAPI, a partir dos dados abertos da Receita Federal.") +
+        '<div class="detail" id="ex-cnpj-resultado"></div>' +
+        credito("Fonte: BrasilAPI · Receita Federal.") +
       '</section>' +
 
       /* 14a · DDD */
@@ -118,8 +117,7 @@
             'aria-label="DDD para consultar">' +
           '<button id="ex-ddd-btn" type="button">Buscar</button>' +
         '</div>' +
-        '<div class="detail" id="ex-ddd-resultado">Estado e cidades de ' +
-          'cada código de área do Brasil.</div>' +
+        '<div class="detail" id="ex-ddd-resultado"></div>' +
         credito("Fonte: BrasilAPI.") +
       '</section>' +
 
@@ -128,7 +126,7 @@
         '<div class="label">Dias úteis restantes</div>' +
         '<div class="big" id="ex-uteis-mes">—</div>' +
         '<div class="detail" id="ex-uteis-detalhe">contando…</div>' +
-        credito("Cálculo local: fins de semana e feriados nacionais (BrasilAPI).") +
+        credito("Feriados nacionais · BrasilAPI.") +
       '</section>' +
 
       /* 14b · bancos / Pix */
@@ -140,10 +138,8 @@
             'aria-label="Buscar banco por nome ou código">' +
         '</label></div>' +
         '<ul class="lista" id="ex-banco-lista">' +
-          '<li class="detail">Digite para buscar entre as instituições ' +
-          'do país: código do banco (COMPE) e ISPB, o identificador da ' +
-          'instituição no Pix.</li></ul>' +
-        credito("Fonte: BrasilAPI, a partir da lista de instituições do Banco Central.") +
+          '<li class="detail">Código COMPE e ISPB (Pix).</li></ul>' +
+        credito("Fonte: BrasilAPI · Banco Central.") +
       '</section>' +
     '</div>' +
 
@@ -161,24 +157,23 @@
       '<section class="card wide">' +
         '<div class="label">Câmara dos Deputados — proposições recentes</div>' +
         '<ul class="lista" id="ex-camara-lista">' +
-          '<li class="detail">buscando as proposições mais recentes…</li></ul>' +
-        credito("Fonte: Dados Abertos da Câmara dos Deputados.") +
+          '<li class="detail">buscando…</li></ul>' +
+        credito("Fonte: Câmara dos Deputados.") +
       '</section>' +
       '<section class="card wide">' +
         '<div class="label">Senado — matérias recentes</div>' +
         '<ul class="lista" id="ex-senado-lista">' +
-          '<li class="detail">buscando as matérias mais recentes…</li></ul>' +
-        credito("Fonte: Dados Abertos do Senado Federal.") +
+          '<li class="detail">buscando…</li></ul>' +
+        credito("Fonte: Senado Federal.") +
       '</section>' +
       '<section class="card wide">' +
         '<div class="label">Sua cidade em números</div>' +
         '<div class="big" id="ex-cidade-nome" style="font-size:26px">—</div>' +
-        '<div class="detail" id="ex-cidade-detalhe">Com a sua localização, ' +
-          'mostro o município e a população estimada pelo IBGE. A posição ' +
-          'fica só no seu aparelho.</div>' +
+        '<div class="detail" id="ex-cidade-detalhe">Município e população ' +
+          '(IBGE) pela sua localização.</div>' +
         '<button id="ex-cidade-btn" type="button" class="secundario" ' +
           'style="margin-left:0">Usar minha localização</button>' +
-        credito("Fontes: IBGE (população estimada) e OpenStreetMap/Nominatim (município).") +
+        credito("Fontes: IBGE · OpenStreetMap.") +
       '</section>' +
     '</div>';
     ctx.secao.insertAdjacentHTML("beforeend", html);
@@ -190,8 +185,8 @@
       '<div id="ex-lot-' + chave + '-dezenas" style="display:flex;gap:6px;' +
         'flex-wrap:wrap;margin-top:12px"></div>' +
       '<div class="detail" id="ex-lot-' + chave + '-detalhe">' +
-        'buscando o último resultado…</div>' +
-      credito("Fonte: Caixa, via robô diário do Ares.") +
+        'buscando…</div>' +
+      credito("Fonte: Caixa.") +
     '</section>';
   }
 
@@ -243,8 +238,7 @@
       }
       saida.innerHTML = linhas.join("<br>");
     } catch (e) {
-      saida.textContent = "Não consegui consultar esse CNPJ agora. " +
-        "Confira os números e tente de novo em instantes.";
+      saida.textContent = "Não consegui consultar esse CNPJ. Confira os números.";
     }
   }
 
@@ -270,8 +264,7 @@
         (cidades.length > primeiras.length
           ? " e mais " + (cidades.length - primeiras.length) + "." : ".");
     } catch (e) {
-      saida.textContent = "Não achei esse DDD agora — confira o código " +
-        "e tente de novo em instantes.";
+      saida.textContent = "Não achei esse DDD. Confira o código.";
     }
   }
 
@@ -293,12 +286,11 @@
         'ou o código do banco.</li>';
       return;
     }
-    lista.innerHTML = '<li class="detail">buscando instituições…</li>';
+    lista.innerHTML = '<li class="detail">buscando…</li>';
     var bancos = await carregarBancos();
     if (semAcento($("ex-banco-input").value) !== termo) return; // já mudou
     if (!bancos) {
-      lista.innerHTML = '<li class="detail">Não consegui baixar a lista ' +
-        'de instituições agora. Tente de novo em instantes.</li>';
+      lista.innerHTML = '<li class="detail">Não consegui baixar a lista agora.</li>';
       return;
     }
     var apelidos = { nubank: "nu pagamentos", nu: "nu pagamentos" };
@@ -344,8 +336,7 @@
       var detalheEl = $("ex-lot-" + chave + "-detalhe");
       if (!detalheEl || !dezenasEl) return; /* card fora no enxugamento */
       if (!d || !Array.isArray(d.dezenas) || !d.dezenas.length) {
-        detalheEl.textContent = "Resultado ainda não chegou pelo robô " +
-          "diário — volta na próxima atualização.";
+        detalheEl.textContent = "Sem resultado ainda.";
         return;
       }
       dezenasEl.innerHTML = d.dezenas.map(bolinha).join("");
@@ -393,8 +384,7 @@
           "</li>";
       }).join("");
     } catch (e) {
-      lista.innerHTML = '<li class="detail">Não consegui buscar as ' +
-        'proposições agora. Veja direto nos ' +
+      lista.innerHTML = '<li class="detail">Não consegui buscar agora. Veja nos ' +
         linkOficial("https://dadosabertos.camara.leg.br",
           "Dados Abertos da Câmara") + ".</li>";
     }
@@ -459,8 +449,7 @@
           "</li>";
       }).join("");
     } catch (e) {
-      lista.innerHTML = '<li class="detail">Não consegui buscar as ' +
-        'matérias agora. Veja direto nos ' +
+      lista.innerHTML = '<li class="detail">Não consegui buscar agora. Veja nos ' +
         linkOficial("https://legis.senado.leg.br/dadosabertos",
           "Dados Abertos do Senado") + ".</li>";
     }
@@ -540,14 +529,13 @@
       cidadeCache[chave] = dadosCidade(pos.latitude, pos.longitude)
         .catch(function (e) { delete cidadeCache[chave]; throw e; });
     }
-    detalheEl.textContent = "descobrindo seu município…";
+    detalheEl.textContent = "buscando…";
     try {
       var d = await cidadeCache[chave];
       if (d.fora) {
         nomeEl.textContent = "Fora do Brasil";
-        detalheEl.textContent = "Sua posição parece estar em " +
-          (d.pais || "outro país") + " — este cartão usa dados do IBGE, " +
-          "só para municípios brasileiros.";
+        detalheEl.textContent = "Posição em " +
+          (d.pais || "outro país") + " — só municípios brasileiros.";
         return;
       }
       nomeEl.textContent = d.nome + (d.uf ? " · " + d.uf : "");
@@ -566,8 +554,7 @@
       if (d.codigo) partes.push("código IBGE " + d.codigo);
       detalheEl.textContent = partes.join(" · ") + ".";
     } catch (e) {
-      detalheEl.textContent = "Não consegui identificar seu município " +
-        "agora. Tente de novo em instantes.";
+      detalheEl.textContent = "Não consegui identificar seu município agora.";
     }
   }
 
@@ -636,8 +623,7 @@
           { weekday: "long", day: "numeric", month: "long" }) + ".");
     }
     if (!comFeriados) {
-      partes.push("Sem a lista de feriados agora: contagem só com " +
-        "fins de semana.");
+      partes.push("Sem feriados agora: só fins de semana.");
     }
     detalheEl.textContent = partes.join(" ");
   }

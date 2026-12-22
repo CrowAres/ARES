@@ -158,13 +158,13 @@
       var detalhe = el("ex-util-desc-detalhe");
       if (isNaN(preco) || isNaN(pctDesc) || preco < 0) {
         saida.textContent = "—";
-        detalhe.textContent = "Informe o preço e o desconto para ver o valor final.";
+        detalhe.textContent = "";
         return;
       }
       var economia = preco * pctDesc / 100;
       saida.textContent = brl(preco - economia);
-      detalhe.textContent = "Você economiza " + brl(economia) +
-        " (" + fmtNum(pctDesc) + "% de " + brl(preco) + ").";
+      detalhe.textContent = "Economiza " + brl(economia) +
+        " (" + fmtNum(pctDesc) + "% de " + brl(preco) + ")";
     }
     function gorjeta() {
       var conta = numero(el("ex-util-gorj-conta").value);
@@ -174,14 +174,13 @@
       var detalhe = el("ex-util-gorj-detalhe");
       if (isNaN(conta) || isNaN(pctGorj) || conta < 0 || !(pessoas >= 1)) {
         saida.textContent = "—";
-        detalhe.textContent = "Informe a conta, a gorjeta e quantas pessoas dividem.";
+        detalhe.textContent = "";
         return;
       }
       var total = conta * (1 + pctGorj / 100);
       saida.textContent = brl(total / pessoas) + " por pessoa";
-      detalhe.textContent = "Total com gorjeta: " + brl(total) +
-        " (gorjeta de " + brl(total - conta) + ") ÷ " + pessoas +
-        (pessoas === 1 ? " pessoa." : " pessoas.");
+      detalhe.textContent = "Total: " + brl(total) +
+        " (gorjeta " + brl(total - conta) + ") ÷ " + pessoas;
     }
     ["ex-util-desc-preco", "ex-util-desc-pct"].forEach(function (id) {
       el(id).addEventListener("input", desconto);
@@ -203,15 +202,14 @@
     var partes = String(entrada.value || "").split("-").map(Number);
     if (partes.length !== 3 || partes.some(isNaN)) {
       saida.textContent = "—";
-      detalhe.textContent =
-        "Informe a data de nascimento. Ela fica salva só neste aparelho.";
+      detalhe.textContent = "Salva só neste aparelho.";
       return;
     }
     var nasc = new Date(partes[0], partes[1] - 1, partes[2]);
     var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
     if (nasc > hoje) {
       saida.textContent = "—";
-      detalhe.textContent = "Essa data ainda não chegou — confira o ano.";
+      detalhe.textContent = "Data no futuro — confira o ano.";
       return;
     }
     try { localStorage.setItem(CHAVE_NASCIMENTO, entrada.value); }
@@ -239,13 +237,13 @@
       meses + (meses === 1 ? " mês e " : " meses e ") +
       dias + (dias === 1 ? " dia" : " dias");
     detalhe.textContent =
-      "Total: " + totalDias.toLocaleString("pt-BR") + " dias de vida. " +
+      totalDias.toLocaleString("pt-BR") + " dias de vida · " +
       (faltam === 0
-        ? "O aniversário é hoje — parabéns!"
-        : "Próximo aniversário em " +
+        ? "aniversário hoje"
+        : "aniversário em " +
           proximo.toLocaleDateString("pt-BR",
             { day: "numeric", month: "short", year: "numeric" }) +
-          " (daqui a " + faltam + (faltam === 1 ? " dia)." : " dias)."));
+          " (daqui a " + faltam + (faltam === 1 ? " dia)" : " dias)"));
   }
 
   function montarIdade() {
@@ -305,33 +303,33 @@
     var entrada = el("ex-util-doc-valor");
     var saida = el("ex-util-doc-resultado");
     var detalhe = el("ex-util-doc-detalhe");
-    var aviso = "Conferido só no seu aparelho — nada é enviado para lugar nenhum.";
+    var aviso = "Só no aparelho.";
     function conferir() {
       var limpo = String(entrada.value || "").toUpperCase()
         .replace(/[^0-9A-Z]/g, "");
       if (!limpo) {
         saida.textContent = "—";
-        detalhe.textContent = "Digite um CPF (11 dígitos) ou CNPJ (14). " + aviso;
+        detalhe.textContent = "CPF (11 dígitos) ou CNPJ (14). " + aviso;
         return;
       }
       if (/^\d{11}$/.test(limpo)) {
         var okCpf = validarCpf(limpo);
         saida.textContent = okCpf ? "CPF válido" : "CPF inválido";
         detalhe.textContent = formatarCpf(limpo) + " · " +
-          (okCpf ? "dígitos verificadores conferem."
-                 : "dígitos verificadores não conferem.") + " " + aviso;
+          (okCpf ? "dígitos conferem." : "dígitos não conferem.") +
+          " " + aviso;
       } else if (/^[0-9A-Z]{12}\d{2}$/.test(limpo)) {
         var okCnpj = validarCnpj(limpo);
         saida.textContent = okCnpj ? "CNPJ válido" : "CNPJ inválido";
         detalhe.textContent = formatarCnpj(limpo) + " · " +
-          (okCnpj ? "dígitos verificadores conferem."
-                  : "dígitos verificadores não conferem.") + " " + aviso;
+          (okCnpj ? "dígitos conferem." : "dígitos não conferem.") +
+          " " + aviso;
       } else {
         saida.textContent = "—";
         detalhe.textContent = limpo.length < 11
-          ? "Continue digitando: CPF tem 11 dígitos, CNPJ tem 14. " + aviso
-          : "Não reconheci o formato: CPF tem 11 dígitos e CNPJ tem 14 " +
-            "(os dois últimos sempre números). " + aviso;
+          ? "CPF: 11 dígitos · CNPJ: 14. " + aviso
+          : "Formato não reconhecido (CPF: 11 · CNPJ: 14, " +
+            "últimos 2 números). " + aviso;
       }
     }
     entrada.addEventListener("input", conferir);
@@ -372,8 +370,8 @@
         saida.textContent = traduzido;
       }).catch(function () {
         saida.textContent =
-          "Não consegui traduzir agora — o limite gratuito de hoje pode " +
-          "ter acabado, ou o serviço está fora do ar. Tente mais tarde.";
+          "Não consegui traduzir agora (limite diário ou serviço fora " +
+          "do ar). Tente mais tarde.";
       }).then(function () {
         botao.disabled = false;
         botao.textContent = "Traduzir";
@@ -408,7 +406,7 @@
         t.replace(/\s/g, "").length.toLocaleString("pt-BR") + " sem espaços) · " +
         frases + (frases === 1 ? " frase" : " frases") + " · " +
         paragrafos + (paragrafos === 1 ? " parágrafo" : " parágrafos") +
-        " · tempo de leitura estimado: " + leitura + ".";
+        " · leitura: " + leitura;
     }
     texto.addEventListener("input", contar);
     contar();
@@ -457,8 +455,7 @@
           '<select id="ex-util-conv-para" aria-label="Converter para"></select>' +
         "</div>" +
         '<div class="big" id="ex-util-conv-resultado" style="font-size:26px">—</div>' +
-        '<div class="detail">Conversão instantânea, calculada no seu aparelho. ' +
-          "Em dados digitais, 1 KB = 1024 bytes.</div>" +
+        '<div class="detail">1 KB = 1024 bytes.</div>' +
       "</section>" +
 
       /* 46 · desconto */
@@ -534,8 +531,8 @@
         '<button type="button" id="ex-util-trad-botao">Traduzir</button>' +
         '<div class="detail" id="ex-util-trad-resultado" ' +
           'style="font-size:17px;color:#ffffff"></div>' +
-        '<div class="detail">Tradução do MyMemory (grátis, com limite diário). ' +
-          "O texto digitado é enviado ao MyMemory para traduzir.</div>" +
+        '<div class="detail">Texto enviado ao MyMemory. ' +
+          "Limite diário grátis.</div>" +
       "</section>" +
 
       /* 50 · contador de texto */

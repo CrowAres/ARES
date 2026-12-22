@@ -236,9 +236,7 @@
       carregar(p);
       return;
     }
-    corpo.innerHTML = '<div class="detail">Este card usa a sua ' +
-      "localização (arredondada a ~1 km). Nada é pedido sem o " +
-      "seu toque.</div>";
+    corpo.innerHTML = '<div class="detail">Usa sua localização (~1 km).</div>';
     var b = elemento("button", "secundario", "usar minha localização");
     b.type = "button";
     b.addEventListener("click", function () {
@@ -259,7 +257,7 @@
   /* ---------- 20 · Mar e ondas ---------- */
 
   function carregarMar(corpo, p) {
-    carregando(corpo, "consultando o mar…");
+    carregando(corpo, "buscando…");
     var url = "https://marine-api.open-meteo.com/v1/marine" +
       "?latitude=" + p.latitude + "&longitude=" + p.longitude +
       "&current=wave_height,wave_direction,wave_period," +
@@ -269,9 +267,8 @@
       var altura = num(c.wave_height);
       if (altura === null) {
         corpo.innerHTML = '<div class="detail">Sem dados de mar ' +
-          "para este ponto — o modelo só cobre o oceano e a costa; " +
-          "provavelmente você está longe do mar.</div>" +
-          credito("Open-Meteo Marine · modelo de ondas.");
+          "neste ponto (só oceano/costa).</div>" +
+          credito("Fonte: Open-Meteo Marine.");
         return;
       }
       var veredito = altura < 0.5 ? "mar calmo" :
@@ -295,21 +292,19 @@
         '<div class="big">' + fmt(altura, 2) + " m</div>" +
         '<div class="detail"><strong>' + esc(veredito) + "</strong>" +
         (partes.length ? " · " + esc(partes.join(" · ")) : "") + "</div>" +
-        '<div class="detail">Altura significativa das ondas no ' +
-        "ponto de mar mais próximo da grade do modelo — não é " +
-        "medição na praia.</div>" +
-        credito("Open-Meteo Marine · previsão de ondas, sem chave.");
+        '<div class="detail">Modelo, não medição na praia.</div>' +
+        credito("Fonte: Open-Meteo Marine.");
     }).catch(function () {
       falha(corpo, "Não consegui consultar o mar agora.",
         function () { carregarMar(corpo, posicaoAtual() || p); },
-        "Open-Meteo Marine.");
+        "Fonte: Open-Meteo Marine.");
     });
   }
 
   /* ---------- 21 · Rios e cheia ---------- */
 
   function carregarRios(corpo, p) {
-    carregando(corpo, "consultando os rios…");
+    carregando(corpo, "buscando…");
     var url = "https://flood-api.open-meteo.com/v1/flood" +
       "?latitude=" + p.latitude + "&longitude=" + p.longitude +
       "&daily=river_discharge,river_discharge_max,river_discharge_min" +
@@ -332,9 +327,8 @@
       var hojeVazao = dias.length ? dias[0].vazao : null;
       if (hojeVazao === null &&
           !dias.some(function (x) { return x.vazao !== null; })) {
-        corpo.innerHTML = '<div class="detail">Sem dados de rio ' +
-          "para este ponto no modelo de vazão.</div>" +
-          credito("Open-Meteo Flood · modelo GloFAS (Copernicus).");
+        corpo.innerHTML = '<div class="detail">Sem dados de rio neste ponto.</div>' +
+          credito("Fonte: Open-Meteo Flood/GloFAS.");
         return;
       }
       var ultimo = null;
@@ -346,7 +340,7 @@
           hojeVazao > 0) {
         var variacao = (ultimo.vazao / hojeVazao - 1) * 100;
         tendencia = Math.abs(variacao) < 10
-          ? "tendência estável nos próximos dias"
+          ? "tendência estável"
           : (variacao > 0 ? "tendência de subida" : "tendência de queda") +
             " (" + (variacao > 0 ? "+" : "") + fmt(variacao, 0) +
             "% até " + fmtData(ultimo.data).slice(0, 5) + ")";
@@ -354,7 +348,7 @@
       var maxHoje = num((diario.river_discharge_max || [])[i0]);
       var minHoje = num((diario.river_discharge_min || [])[i0]);
       var faixa = (minHoje !== null && maxHoje !== null)
-        ? "faixa do conjunto de modelos hoje: " + fmt(minHoje, 1) +
+        ? "modelos hoje: " + fmt(minHoje, 1) +
           "–" + fmt(maxHoje, 1) + " m³/s"
         : "";
       var itens = dias.map(function (x) {
@@ -372,18 +366,17 @@
         '<div class="big">' +
           (hojeVazao === null ? "—" : fmt(hojeVazao, 1) + " m³/s") +
         "</div>" +
-        '<div class="detail">Vazão modelada do trecho de rio da ' +
-        "grade (~5 km) mais próximo de você" +
+        '<div class="detail">Vazão modelada (~5 km)' +
         (tendencia ? " · <strong>" + esc(tendencia) + "</strong>" : "") +
         (faixa ? "<br>" + esc(faixa) : "") + "</div>" +
         '<ul class="lista">' + itens + "</ul>" +
-        '<div class="detail">É simulação hidrológica, não medição ' +
-        "local nem alerta de cheia. Em risco, siga a Defesa Civil.</div>" +
-        credito("Open-Meteo Flood · GloFAS (Copernicus), sem chave.");
+        '<div class="detail">Simulação, não alerta de cheia. ' +
+        "Em risco, siga a Defesa Civil.</div>" +
+        credito("Fonte: Open-Meteo Flood/GloFAS.");
     }).catch(function () {
       falha(corpo, "Não consegui consultar os rios agora.",
         function () { carregarRios(corpo, posicaoAtual() || p); },
-        "Open-Meteo Flood · GloFAS (Copernicus).");
+        "Fonte: Open-Meteo Flood/GloFAS.");
     });
   }
 
@@ -399,22 +392,21 @@
   }
 
   function carregarInmet(corpo, forcar) {
-    carregando(corpo, "consultando os alertas…");
+    carregando(corpo, "buscando…");
     robo(forcar).then(function (dados) {
       var alertas = dados ? dados.alertas_inmet : null;
       if (!Array.isArray(alertas)) {
-        corpo.innerHTML = '<div class="detail">Os alertas do INMET ' +
-          "ainda não chegam pelo robô diário do Ares. Por enquanto, " +
-          "veja direto na fonte oficial:</div>" + linkInmet() +
-          credito("INMET · Instituto Nacional de Meteorologia.");
+        corpo.innerHTML = '<div class="detail">Sem dados do robô ainda. ' +
+          "Veja a fonte oficial:</div>" + linkInmet() +
+          credito("Fonte: INMET.");
         return;
       }
       if (!alertas.length) {
         corpo.innerHTML = '<div class="big">nenhum</div>' +
-          '<div class="detail">Nenhum alerta ativo no recorte que ' +
-          "o robô trouxe. Confira sempre a fonte oficial:</div>" +
+          '<div class="detail">Nenhum alerta ativo no recorte do robô. ' +
+          "Confira a fonte oficial:</div>" +
           linkInmet() +
-          credito("INMET, via robô diário do Ares.");
+          credito("Fonte: INMET.");
         return;
       }
       var itens = alertas.slice(0, 8).map(function (a) {
@@ -451,21 +443,19 @@
             " no site oficial.</div>"
           : "") +
         linkInmet() +
-        credito("INMET, via robô diário do Ares · pode estar " +
-                "desatualizado entre uma rodada e outra.");
+        credito("Fonte: INMET · via robô, pode estar desatualizado.");
     });
   }
 
   /* ---------- 23 · Queimadas (robô) ---------- */
 
   function carregarQueimadas(corpo, forcar) {
-    carregando(corpo, "consultando os focos…");
+    carregando(corpo, "buscando…");
     robo(forcar).then(function (dados) {
       var q = dados ? dados.queimadas : null;
       if (!q || typeof q !== "object" || num(q.focos) === null) {
-        corpo.innerHTML = '<div class="detail">Os focos de queimada ' +
-          "ainda não chegam pelo robô diário do Ares.</div>" +
-          credito("INPE · Programa Queimadas.");
+        corpo.innerHTML = '<div class="detail">Sem dados do robô ainda.</div>' +
+          credito("Fonte: INPE.");
         return;
       }
       var total = num(q.focos);
@@ -485,11 +475,11 @@
       }).join("");
       corpo.innerHTML =
         '<div class="big">' + fmt(total, 0) + " focos</div>" +
-        '<div class="detail">Focos de calor detectados por satélite' +
+        '<div class="detail">Focos de calor por satélite' +
         (q.data ? " em " + esc(fmtData(q.data)) : "") +
         " — foco de calor não é, sozinho, incêndio confirmado.</div>" +
         (itens ? '<ul class="lista">' + itens + "</ul>" : "") +
-        credito("INPE · Programa Queimadas, via robô diário do Ares.");
+        credito("Fonte: INPE · via robô.");
     });
   }
 
@@ -512,7 +502,7 @@
   }
 
   function carregarNesteDia(corpo, p) {
-    carregando(corpo, "folheando o arquivo do clima…");
+    carregando(corpo, "buscando…");
     var pedidos = [1, 5, 10].map(function (anos) {
       var data = dataAnosAtras(anos);
       var iso = isoLocal(data);
@@ -549,17 +539,15 @@
       });
       var algum = resultados.some(function (r) { return r.d; });
       if (!algum) {
-        falha(corpo, "Não consegui abrir o arquivo do clima agora.",
+        falha(corpo, "Não consegui buscar o clima passado agora.",
           function () { carregarNesteDia(corpo, posicaoAtual() || p); },
-          "Open-Meteo · arquivo ERA5.");
+          "Fonte: Open-Meteo/ERA5.");
         return;
       }
       corpo.innerHTML =
         '<ul class="lista">' + linhas.join("") + "</ul>" +
-        '<div class="detail">Mesmo dia do calendário, na sua ' +
-        "posição, segundo a reanálise ERA5 (grade de ~25 km): é " +
-        "reconstrução do clima passado, não termômetro da esquina.</div>" +
-        credito("Open-Meteo · arquivo ERA5 (Copernicus), sem chave.");
+        '<div class="detail">Reanálise ERA5 (~25 km), não medição local.</div>' +
+        credito("Fonte: Open-Meteo/ERA5.");
     });
   }
 
@@ -607,7 +595,7 @@
   }
 
   function carregarConforto(corpo, p, forcar) {
-    carregando(corpo, "medindo o conforto…");
+    carregando(corpo, "buscando…");
     climaAtual(p, forcar).then(function (d) {
       var c = d.current || {};
       var temp = num(c.temperature_2m);
@@ -641,8 +629,8 @@
         '<div class="detail">sensação térmica · ' +
           esc(partes.join(" · ")) + "</div>" +
         (calor !== null
-          ? '<div class="detail">índice de calor (temperatura + ' +
-            "umidade): " + fmt(calor, 1) + " °C</div>"
+          ? '<div class="detail">índice de calor: ' +
+            fmt(calor, 1) + " °C</div>"
           : "") +
         (orvalho !== null
           ? '<div class="detail">ponto de orvalho ' + fmt(orvalho, 1) +
@@ -652,13 +640,12 @@
           : "") +
         '<div class="detail"><strong>Dá pra correr?</strong> ' +
           esc(veredito) + ".</div>" +
-        '<div class="detail">Estimativa por faixas simples a partir ' +
-        "do modelo — não é orientação médica; ouça o seu corpo.</div>" +
-        credito("Open-Meteo · clima atual; contas feitas no aparelho.");
+        '<div class="detail">Estimativa do modelo — não é orientação médica.</div>' +
+        credito("Fonte: Open-Meteo.");
     }).catch(function () {
       falha(corpo, "Não consegui buscar o clima atual agora.",
         function () { carregarConforto(corpo, posicaoAtual() || p, true); },
-        "Open-Meteo.");
+        "Fonte: Open-Meteo.");
     });
   }
 
@@ -670,7 +657,7 @@
   }
 
   function carregarArcoIris(corpo, p, forcar) {
-    carregando(corpo, "olhando o céu…");
+    carregando(corpo, "buscando…");
     climaAtual(p, forcar).then(function (d) {
       var c = d.current || {};
       var horario = d.hourly || {};
@@ -700,13 +687,12 @@
       var pct, explicacao;
       if (sol.altitude <= 0) {
         pct = 0;
-        explicacao = "o Sol está abaixo do horizonte (" +
-          fmt(sol.altitude, 0) + "°) — sem sol, sem arco-íris";
+        explicacao = "Sol abaixo do horizonte (" +
+          fmt(sol.altitude, 0) + "°)";
       } else if (sol.altitude > 42) {
         pct = 2;
-        explicacao = "o Sol está alto demais (" +
-          fmt(sol.altitude, 0) + "°; arco-íris pede Sol abaixo " +
-          "de ~42°, de manhã cedo ou no fim da tarde)";
+        explicacao = "Sol alto demais (" +
+          fmt(sol.altitude, 0) + "°; precisa < ~42°)";
       } else {
         var fatorSol = sol.altitude < 5 ? 0.55
           : sol.altitude <= 25 ? 1
@@ -736,17 +722,13 @@
         '<div class="big">' + fmt(pct, 0) + "%</div>" +
         '<div class="detail"><strong>chance estimada agora</strong> · ' +
           esc(explicacao) + ".</div>" +
-        '<div class="detail">Arco-íris aparece com o Sol baixo ' +
-        "atrás de você e chuva à frente: olhe para " +
-        esc(olharPara) + " (lado oposto ao Sol). Estimativa " +
-        "grosseira — o modelo não sabe se a chuva está justamente " +
-        "na direção certa.</div>" +
-        credito("Open-Meteo · chuva e nuvens; altura do Sol " +
-                "calculada no aparelho.");
+        '<div class="detail">Olhe para ' + esc(olharPara) +
+        " (oposto ao Sol). Estimativa grosseira.</div>" +
+        credito("Fonte: Open-Meteo.");
     }).catch(function () {
-      falha(corpo, "Não consegui olhar o céu agora.",
+      falha(corpo, "Não consegui buscar o clima agora.",
         function () { carregarArcoIris(corpo, posicaoAtual() || p, true); },
-        "Open-Meteo.");
+        "Fonte: Open-Meteo.");
     });
   }
 

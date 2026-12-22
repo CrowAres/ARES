@@ -203,7 +203,7 @@ window.sentryOnLoad = function () {
   }
   svg.grafico { width: 100%; height: 130px; margin-top: 12px; display: block; }
   #frase { font-family: var(--fonte); font-weight: 500; letter-spacing: .02em; }
-  footer { color: var(--apagado); font-size: 13px; margin-top: 34px; line-height: 1.6; text-align: center; }
+  .detail:empty { display: none; }
 
   @keyframes surgir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
@@ -418,9 +418,6 @@ window.sentryOnLoad = function () {
   .hero-nome { font-family: var(--fonte); font-weight: 900;
     font-size: clamp(34px, 9vw, 54px); letter-spacing: .14em; padding-left: .14em;
     margin-top: 12px; color: var(--branco); }
-  .hero-frase { color: var(--suave); font-size: 15px; line-height: 1.6;
-    max-width: 430px; margin: 14px auto 0; }
-  .hero-frase em { font-style: italic; color: #d8d8d8; }
   /* aba Olympus limpa: só símbolo, nome e a porta do administrador.
      O conteúdo privado vive fora do Ares público, atrás do login no
      Worker privado — nada pessoal neste código, nenhum dado buscado
@@ -602,9 +599,6 @@ window.sentryOnLoad = function () {
   html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
     [data-tema="contraste"]) .dia {
     background: transparent; border-color: var(--borda); }
-  html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
-    [data-tema="contraste"]) .hero-frase em {
-    color: var(--texto); }
 
 
   /* ===== design dos itens (21/12/2026): sistema visual dos 54 cards.
@@ -840,9 +834,6 @@ window.sentryOnLoad = function () {
   <section class="categoria" data-categoria="hub" role="tabpanel" id="painel-hub" aria-labelledby="aba-hub">
     <div class="hero">
       <div class="hero-nome">HUB</div>
-      <p class="hero-frase"><em>O centro do Ares.</em><br>
-      Busca, seus cards e ajustes moram aqui. As abas ficam no botão
-      <b>Abas</b>, aqui embaixo — e o Olympus, no canto inferior esquerdo.</p>
     </div>
     <div class="hub-acoes">
       <button class="hub-acao" type="button" id="hub-busca-abrir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#i-busca"/></svg>Buscar no Ares</button>
@@ -850,7 +841,7 @@ window.sentryOnLoad = function () {
     </div>
     <section class="hub-secao" id="hub-favoritos" aria-labelledby="hub-favoritos-titulo">
       <h3 id="hub-favoritos-titulo">Meus cards</h3>
-      <p class="hub-secao-nota" id="fav-vazio">Toque na estrela ☆ de qualquer card para fixá-lo aqui, na ordem que você quiser.</p>
+      <p class="hub-secao-nota" id="fav-vazio">Toque na ☆ de um card para fixá-lo aqui.</p>
       <div class="fav-lista" id="fav-lista"></div>
     </section>
     <section class="hub-secao" id="hub-ajustes" aria-labelledby="hub-ajustes-titulo">
@@ -876,7 +867,6 @@ window.sentryOnLoad = function () {
         <label for="ajuste-alvos">Alvos maiores (botões)</label>
         <input id="ajuste-alvos" type="checkbox">
       </div>
-      <p class="hub-secao-nota">Fica salvo neste aparelho. A tela de baixar não muda.</p>
     </section>
   </section>
 
@@ -922,14 +912,14 @@ window.sentryOnLoad = function () {
   <h2>Dinheiro</h2>
   <h3 class="sub">Moedas do mundo</h3>
   <div class="grid">
-    <section class="card"><div class="label">Dólar</div><div class="big" id="usd">—</div><div class="detail">1 USD em reais</div></section>
-    <section class="card"><div class="label">Euro</div><div class="big" id="eur">—</div><div class="detail">1 EUR em reais</div></section>
+    <section class="card"><div class="label">Dólar</div><div class="big" id="usd">—</div></section>
+    <section class="card"><div class="label">Euro</div><div class="big" id="eur">—</div></section>
           </div>
   <h3 class="sub">Criptomoedas</h3>
   <div class="grid">
     <section class="card"><div class="label">Bitcoin</div><div class="big" id="btc" style="font-size:26px">—</div><div class="detail" id="btc-var">buscando…</div></section>
             <section class="card wide">
-      <div class="label">Cripto ao vivo — segundo a segundo</div>
+      <div class="label">Cripto ao vivo</div>
       <div id="cripto-vivo"><div class="detail">conectando ao fluxo ao vivo…</div></div>
     </section>
       </div>
@@ -977,7 +967,7 @@ window.sentryOnLoad = function () {
     <section class="card">
       <div class="label">Alerta de dengue</div>
       <div class="big" id="dengue" style="font-size:22px">—</div>
-      <div class="detail" id="dengue-detalhe">Aparece junto com o clima, usando sua cidade.</div>
+      <div class="detail" id="dengue-detalhe"></div>
     </section>
     <section class="card wide">
       <div class="label">Consulta de CEP</div>
@@ -985,7 +975,7 @@ window.sentryOnLoad = function () {
         <input id="cep-input" type="text" inputmode="numeric" placeholder="Digite o CEP — ex.: 01310-100" maxlength="9">
         <button id="btn-cep" type="button">Buscar</button>
       </div>
-      <div class="detail" id="cep-resultado">Descobre rua, bairro, cidade e estado de qualquer CEP do Brasil.</div>
+      <div class="detail" id="cep-resultado"></div>
     </section>
   </div>
   <h3 class="sub">Notícias</h3>
@@ -1007,26 +997,26 @@ window.sentryOnLoad = function () {
         <span class="clima-icone" id="clima-icone" aria-hidden="true"></span>
         <div class="big" id="clima">—</div>
       </div>
-      <div class="detail" id="clima-detalhe">Toque no botão e permita a localização uma vez. Ela fica só no seu aparelho.</div>
+      <div class="detail" id="clima-detalhe">Permita a localização uma vez. Ela fica só no seu aparelho.</div>
       <button id="btn-clima" type="button">Ver meu clima</button>
       <div class="dias" id="previsao"></div>
     </section>
     <section class="card">
       <div class="label">Sol hoje</div>
       <div class="big" id="sol" style="font-size:21px;white-space:nowrap">—</div>
-      <div class="detail" id="sol-detalhe">Aparece junto com o clima.</div>
+      <div class="detail" id="sol-detalhe"></div>
     </section>
     <section class="card">
       <div class="label">Índice UV</div>
       <div class="big" id="uv" style="font-size:24px">—</div>
       <div class="medidor" aria-hidden="true"><div class="medidor-preenchimento" id="uv-barra"></div></div>
-      <div class="detail" id="uv-detalhe">Aparece junto com o clima.</div>
+      <div class="detail" id="uv-detalhe"></div>
     </section>
     <section class="card">
       <div class="label">Qualidade do ar</div>
       <div class="big" id="ar" style="font-size:22px">—</div>
       <div class="medidor" aria-hidden="true"><div class="medidor-preenchimento" id="ar-barra"></div></div>
-      <div class="detail" id="ar-detalhe">Aparece junto com o clima.</div>
+      <div class="detail" id="ar-detalhe"></div>
     </section>
   </div>
   <h3 class="sub">Previsão</h3>
@@ -1034,12 +1024,12 @@ window.sentryOnLoad = function () {
     <section class="card wide">
       <div class="label">Chuva nas próximas 12 horas</div>
       <svg class="grafico" id="grafico-chuva" viewBox="0 0 600 130" preserveAspectRatio="none" aria-label="Gráfico de chance de chuva"></svg>
-      <div class="detail" id="chuva-detalhe">Aparece junto com o clima.</div>
+      <div class="detail" id="chuva-detalhe"></div>
     </section>
     <section class="card wide">
-      <div class="label">Radar de chuva — a chuva está chegando?</div>
+      <div class="label">Radar de chuva</div>
       <div class="mapa-vivo" id="mapa-radar"></div>
-      <div class="detail">Mapa escuro com o radar animado das últimas horas. Weather data by RainViewer · OpenFreeMap © OpenMapTiles, dados do OpenStreetMap.</div>
+      <div class="detail">RainViewer · OpenFreeMap © OpenMapTiles · OpenStreetMap</div>
     </section>
   </div>
   <h3 class="sub">Natureza e planeta</h3>
@@ -1057,7 +1047,7 @@ window.sentryOnLoad = function () {
   <h3 class="sub">Explore em 3D</h3>
   <div class="grid">
     <section class="card wide" id="card-espaco3d">
-      <div class="label">Espaço em 3D — posições reais, calculadas no aparelho</div>
+      <div class="label">Espaço em 3D</div>
       <div class="e3d-abas" role="tablist" aria-label="Vistas do espaço 3D">
         <button class="e3d-aba ativa" type="button" role="tab" data-vista="sistema" aria-selected="true">Sistema solar</button>
         <button class="e3d-aba" type="button" role="tab" data-vista="ceu" aria-selected="false">Céu da noite</button>
@@ -1080,8 +1070,7 @@ window.sentryOnLoad = function () {
         <span class="e3d-data" id="e3d-data-ceu"></span>
       </div>
       <div id="e3d-ceu-aviso" hidden>
-        O céu da noite é calculado para a sua localização (arredondada,
-        só neste aparelho).
+        Calculado para a sua localização (arredondada, só neste aparelho).
         <br><button type="button" id="e3d-btn-localizacao">Usar minha localização</button>
       </div>
       <div class="e3d-controles" id="e3d-controles-lua" hidden>
@@ -1101,17 +1090,14 @@ window.sentryOnLoad = function () {
         <canvas id="e3d-fase2d" width="72" height="72" aria-label="Fase da lua vista da Terra"></canvas>
         <div class="e3d-ficha" id="e3d-ficha-lua" style="margin-top:0"></div>
       </div>
-      <p class="e3d-rodape">Ângulos e posições são reais (Astronomy Engine,
-      cálculo local). Distâncias em escala logarítmica e tamanhos dos
-      planetas exagerados — em escala verdadeira, Mercúrio colaria no Sol
-      e Netuno sairia da tela. Estrelas do catálogo XHIP (via d3-celestial).</p>
+      <p class="e3d-rodape">Posições reais. Distâncias e tamanhos fora de escala. Estrelas: XHIP (d3-celestial).</p>
     </section>
   </div>
   <h3 class="sub">Esta noite</h3>
   <div class="grid">
     <section class="card wide">
       <div class="label">Planetas visíveis esta noite</div>
-      <ul class="lista" id="planetas"><li class="detail">Aparece junto com o clima — calculado para a sua localização.</li></ul>
+      <ul class="lista" id="planetas"><li class="detail"></li></ul>
     </section>
       </div>
   <h3 class="sub">Calendário do céu</h3>
@@ -1124,7 +1110,7 @@ window.sentryOnLoad = function () {
   <h3 class="sub">Ao vivo e missões</h3>
   <div class="grid">
     <section class="card wide">
-      <div class="label">Estação Espacial Internacional — onde ela está agora</div>
+      <div class="label">Estação Espacial Internacional</div>
       <div id="mapa-iss"><div id="ponto-iss"></div></div>
       <div class="detail" id="iss-detalhe">localizando a estação…</div>
     </section>
@@ -1142,7 +1128,7 @@ window.sentryOnLoad = function () {
       <ul class="lista" id="foguetes"><li class="detail">buscando lançamentos…</li></ul>
     </section>
     <section class="card wide">
-      <div class="label">Terra vista de longe — foto mais recente do planeta inteiro</div>
+      <div class="label">Terra — foto mais recente</div>
       <div id="terra-epic"><div class="detail">buscando a foto mais recente da Terra…</div></div>
     </section>
     <section class="card wide">
@@ -1192,7 +1178,7 @@ window.sentryOnLoad = function () {
       <div class="label">Aviões sobre você — ao vivo</div>
       <div class="mapa-vivo" id="mapa-avioes"></div>
       <ul class="lista" id="avioes-lista"><li class="detail">procurando aviões perto de você…</li></ul>
-      <div class="detail">Usa sua localização salva (arredondada). Sem localização, o mapa abre no Brasil — toque em “Ver meu clima” na aba Céu e clima para centrar em você.</div>
+      <div class="detail">Sem localização salva, o mapa abre no Brasil. Ative em Céu e clima › Ver meu clima.</div>
     </section>
   </div>
   <h3 class="sub">Mundo agora</h3>
@@ -1235,14 +1221,14 @@ window.sentryOnLoad = function () {
       </div>
       <button id="btn-qr" type="button">Gerar QR Code</button>
       <div id="qr-box" style="margin-top:14px"></div>
-      <div class="detail" id="qr-detalhe">Gerado no seu aparelho, nada sai daqui.</div>
+      <div class="detail" id="qr-detalhe"></div>
     </section>
     <section class="card">
       <div class="label">Senha forte</div>
       <div class="big" id="senha-resultado" style="font-size:18px;word-break:break-all">—</div>
       <button id="btn-senha" type="button">Gerar senha</button>
       <button id="btn-copiar-senha" type="button" class="secundario">Copiar</button>
-      <div class="detail" id="senha-detalhe">16 caracteres, gerada no seu aparelho.</div>
+      <div class="detail" id="senha-detalhe"></div>
     </section>
   </div>
   <h3 class="sub">Aplicativo</h3>
@@ -1250,7 +1236,6 @@ window.sentryOnLoad = function () {
       </div>
   </section>
 
-  <footer id="rodape">Cotações buscadas ao vivo toda vez que você abre o painel.</footer>
 </div>
 
 <script>
@@ -1588,10 +1573,6 @@ function buscarRobo() {
       try {
         const robo = await (await fetch("dados.json", { cache: "no-store" })).json();
         if (robo.noticias && robo.noticias.length) noticiasDoRobo = robo.noticias;
-        if (robo.atualizado_em) {
-          $("rodape").textContent = "Última atualização automática do robô do GitHub: " +
-            new Date(robo.atualizado_em).toLocaleString("pt-BR") + ".";
-        }
         return robo;
       } catch (e) { return null; /* segue ao vivo */ }
     })();
@@ -1745,7 +1726,7 @@ async function iss() {
     ponto.style.top = ((90 - d.latitude) / 180 * 100) + "%";
     $("iss-detalhe").textContent = "Agora sobre latitude " + d.latitude.toFixed(1) + "°, longitude " +
       d.longitude.toFixed(1) + "° · " + Math.round(d.altitude) + " km de altura · voando a " +
-      Math.round(d.velocity).toLocaleString("pt-BR") + " km/h. Atualiza a cada 10 segundos.";
+      Math.round(d.velocity).toLocaleString("pt-BR") + " km/h.";
     issFalhas = 0;
     agendarIss(10000);
   } catch (e) {
@@ -1778,7 +1759,7 @@ registrar("curiosidades", async () => {
         { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
       return '<li><a href="' + esc(urlSegura(p.url)) + '" target="_blank" rel="noopener">Magnitude ' +
         Number(p.mag).toFixed(1).replace(".", ",") + " — " + esc(p.place) + '</a> <span class="fonte">· ' + quando + "</span></li>";
-    }).join("") : '<li class="detail">Nenhum terremoto forte nas últimas 24h. Que bom.</li>';
+    }).join("") : '<li class="detail">Nenhum terremoto forte nas últimas 24h.</li>';
   } catch (e) { $("terremotos").innerHTML = '<li class="detail">Não consegui buscar os registros agora.</li>'; }
 });
 
@@ -1795,8 +1776,7 @@ registrar("espaco", async () => {
     const d = await (await fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY")).json();
     if (!d.url || d.media_type !== "image") throw new Error("sem foto");
     mostrarFoto(d.title, d.url,
-      (d.copyright ? "© " + d.copyright.replace(/\n/g, " ") + " · " : "") +
-      "Foto astronômica do dia, direto da NASA.");
+      (d.copyright ? "© " + d.copyright.replace(/\n/g, " ") + " · NASA" : "NASA"));
     return;
   } catch (e) { /* cai para o acervo da NASA */ }
   try {
@@ -1808,7 +1788,7 @@ registrar("espaco", async () => {
     if (!itens.length) throw new Error("acervo vazio");
     const item = itens[diaDoAno % itens.length];
     mostrarFoto(item.data[0].title, item.links[0].href,
-      "Do acervo de imagens da NASA — uma foto diferente a cada dia.");
+      "NASA");
   } catch (e) { $("nasa-titulo").textContent = "A foto de hoje não carregou — tente mais tarde."; }
 });
 
@@ -2021,8 +2001,7 @@ registrar("brasil", async () => {
     } catch (e) { /* liga fora do ar não derruba as outras */ }
   }));
   if (!jogos.length) {
-    $("futebol").innerHTML = '<li class="detail">Nenhum jogo hoje nas ligas acompanhadas ' +
-      "(Brasileirão, Premier League, La Liga e Champions) — ou a fonte está fora do ar.</li>";
+    $("futebol").innerHTML = '<li class="detail">Nenhum jogo hoje nas ligas acompanhadas.</li>';
     return;
   }
   jogos.sort((a, b) => a.quando - b.quando);
@@ -2202,7 +2181,7 @@ $("btn-qr").addEventListener("click", () => {
   try {
     new QRCode($("qr-box"), { text: texto, width: 180, height: 180,
       colorDark: "#050505", colorLight: "#ffffff" });
-    $("qr-detalhe").textContent = "Pronto — aponte a câmera de outro celular para testar.";
+    $("qr-detalhe").textContent = "Pronto.";
   } catch (e) { $("qr-detalhe").textContent = "Texto longo demais para um QR Code."; }
 });
 $("btn-senha").addEventListener("click", () => {
@@ -2211,13 +2190,13 @@ $("btn-senha").addEventListener("click", () => {
   crypto.getRandomValues(bytes);
   $("senha-resultado").textContent =
     Array.from(bytes, b => alfabeto[b % alfabeto.length]).join("");
-  $("senha-detalhe").textContent = "16 caracteres, gerada no seu aparelho. Não fica salva em lugar nenhum.";
+  $("senha-detalhe").textContent = "Não fica salva.";
 });
 $("btn-copiar-senha").addEventListener("click", async () => {
   const senha = $("senha-resultado").textContent;
   if (!senha || senha === "—") { $("senha-detalhe").textContent = "Gere uma senha primeiro."; return; }
   try { await navigator.clipboard.writeText(senha);
-        $("senha-detalhe").textContent = "Senha copiada. Cole onde precisar e guarde num lugar seguro."; }
+        $("senha-detalhe").textContent = "Senha copiada. Guarde-a bem."; }
   catch (e) { $("senha-detalhe").textContent = "Não consegui copiar — selecione a senha e copie na mão."; }
 });
 });
@@ -2271,7 +2250,7 @@ async function carregarUvChuva(lat, lon) {
     const picoUv = Math.max(...d.hourly.uv_index.slice(0, 24));
     $("uv-detalhe").textContent = "Pico de hoje: " +
       String(Math.round(picoUv * 10) / 10).replace(".", ",") +
-      (picoUv >= 6 ? " — use protetor solar no meio do dia." : " — sol tranquilo hoje.");
+      (picoUv >= 6 ? " — use protetor solar no meio do dia." : ".");
     // chuva: próximas 12 horas a partir da hora atual
     const agora = new Date();
     let inicio = d.hourly.time.findIndex(t => new Date(t) >= new Date(agora).setMinutes(0, 0, 0));
@@ -2298,10 +2277,10 @@ async function carregarUvChuva(lat, lon) {
     const pior = Math.max(...chances);
     const horaPior = new Date(horas[chances.indexOf(pior)]);
     $("chuva-detalhe").textContent = pior < 20
-      ? "Chance de chuva baixa nas próximas 12 horas (máximo de " + pior + "%)."
-      : "Maior chance de chuva: " + pior + "% por volta das " +
+      ? "Máximo de " + pior + "% nas próximas 12 horas."
+      : "Maior chance: " + pior + "% às " +
         horaPior.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) +
-        ". Barras vermelhas = 60% ou mais.";
+        ". Vermelho = 60% ou mais.";
   } catch (e) {
     falhou("uv-detalhe", "Não consegui medir o UV agora.");
     falhou("chuva-detalhe", "Não consegui buscar a previsão de chuva agora.");
@@ -2725,7 +2704,7 @@ function processarCard(card) {
       topo.after(auto);
     }
     const texto = card.dataset.resumo ||
-      "Toque em Abrir para ver o conteúdo completo.";
+      "Toque em Abrir.";
     if (auto.textContent !== texto) auto.textContent = texto;
   } else if (auto) auto.remove();
   const recolhivel = temOculto ||
