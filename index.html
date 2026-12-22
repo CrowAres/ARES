@@ -425,7 +425,14 @@ window.sentryOnLoad = function () {
      O conteúdo privado vive fora do Ares público, atrás do login no
      Worker privado — nada pessoal neste código, nenhum dado buscado
      daqui (é um link simples, sem fetch). */
-  .olympus-hero { padding-top: 12dvh; }
+  /* conjunto no centro da tela (acima da barra inferior fixa) */
+  #painel-olympus:not([hidden]) { position: fixed; inset: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 18px 84px; }
+  .olympus-hero { padding: 0; width: 100%; }
+  @media (max-height: 560px) {
+    #painel-olympus:not([hidden]) { position: static; padding: 24px 0 0; }
+  }
   .hero.olympus-hero::after { content: none; }
   .admin-entrar { display: inline-flex; align-items: center;
     justify-content: center; gap: 9px; min-height: 50px; margin-top: 44px;
