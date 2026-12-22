@@ -421,25 +421,14 @@ window.sentryOnLoad = function () {
   .hero-frase { color: var(--suave); font-size: 15px; line-height: 1.6;
     max-width: 430px; margin: 14px auto 0; }
   .hero-frase em { font-style: italic; color: #d8d8d8; }
-  /* porta da área admin: aqui só existe a porta. Conversa, conexões,
-     memórias e configurações vivem fora do Ares público, atrás do login
-     do administrador no Worker privado — nada pessoal neste código,
-     nenhum dado buscado daqui (é um link simples, sem fetch). */
-  .admin-porta { max-width: 560px; margin: 30px auto 0; text-align: center;
-    border: 1px solid var(--borda); border-radius: 18px; padding: 26px 22px;
-    background: linear-gradient(160deg, rgba(255,255,255,.05),
-                rgba(255,255,255,.015) 55%, rgba(0,0,0,.25)); }
-  .admin-porta h3 { font-family: var(--fonte); font-weight: 700;
-    font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--branco); display: flex; align-items: center;
-    justify-content: center; gap: 10px; }
-  .admin-porta h3::before { content: ""; width: 6px; height: 6px; flex: none;
-    background: var(--vermelho); transform: rotate(45deg); }
-  .admin-porta p { color: var(--suave); font-size: 14px; line-height: 1.6;
-    margin-top: 12px; }
-  .admin-porta p b { color: #d8d8d8; font-weight: 600; }
+  /* aba Olympus limpa: só símbolo, nome e a porta do administrador.
+     O conteúdo privado vive fora do Ares público, atrás do login no
+     Worker privado — nada pessoal neste código, nenhum dado buscado
+     daqui (é um link simples, sem fetch). */
+  .olympus-hero { padding-top: 12dvh; }
+  .hero.olympus-hero::after { content: none; }
   .admin-entrar { display: inline-flex; align-items: center;
-    justify-content: center; gap: 9px; min-height: 50px; margin-top: 18px;
+    justify-content: center; gap: 9px; min-height: 50px; margin-top: 44px;
     padding: 13px 28px; border-radius: 999px; background: #c1121f;
     color: #fff; text-decoration: none;
     font-family: var(--fonte); font-weight: 700; font-size: 13px;
@@ -449,7 +438,6 @@ window.sentryOnLoad = function () {
   .admin-entrar:focus-visible { outline: 2px solid var(--branco);
     outline-offset: 3px; }
   .admin-entrar svg { width: 15px; height: 15px; flex: none; }
-  .admin-nota { color: var(--apagado); font-size: 12.5px; }
 
 
   /* ===== lote 1: previa/expansao, busca, favoritos, ajustes, temas =====
@@ -589,7 +577,7 @@ window.sentryOnLoad = function () {
   html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
     [data-tema="contraste"]) body { background: var(--fundo); }
   html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
-    [data-tema="contraste"]) :is(.card, .hub-secao, .admin-porta) {
+    [data-tema="contraste"]) :is(.card, .hub-secao) {
     background: var(--cartao); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
   html.modo-app[data-tema="contraste"] .card { border-width: 2px; }
   html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
@@ -608,7 +596,7 @@ window.sentryOnLoad = function () {
     [data-tema="contraste"]) .dia {
     background: transparent; border-color: var(--borda); }
   html.modo-app:is([data-tema="claro"],[data-tema="sepia"],
-    [data-tema="contraste"]) :is(.hero-frase em, .admin-porta p b) {
+    [data-tema="contraste"]) .hero-frase em {
     color: var(--texto); }
 
 
@@ -886,32 +874,16 @@ window.sentryOnLoad = function () {
   </section>
 
   <section class="categoria" data-categoria="olympus" role="tabpanel" id="painel-olympus" aria-labelledby="aba-olympus" hidden>
-  <h2>Olympus</h2>
-    <div class="hero">
+    <div class="hero olympus-hero">
       <div class="olympus-simbolo" aria-hidden="true">⛧</div>
       <div class="hero-nome">OLYMPUS</div>
-      <p class="hero-frase"><em>A aba do Olympus.</em><br>
-      Conversa, conexões, memórias e configurações vivem na área do
-      administrador, atrás do login — nada disso fica no Ares público.
-      Aqui mora só a porta.</p>
+      <!-- porta da área privada: só o link, numa aba nova para o Ares
+           continuar aberto atrás no app instalado. -->
+      <div id="olympus-admin">
+        <a class="admin-entrar" href="https://olympus-admin.crowares.workers.dev/"
+           target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Entrar na área do administrador</a>
+      </div>
     </div>
-    <!-- porta da área privada: só o link. O conteúdo (cofre,
-         confidencial, conexões) não mora no Ares público — fica atrás
-         do login do administrador, no endereço abaixo.
-         target="_blank" de propósito: no app instalado, sair na mesma
-         janela trocaria o Ares pela área admin sem volta fácil; numa aba
-         nova do navegador, o Ares continua aberto atrás. -->
-    <section class="admin-porta" id="olympus-admin" aria-labelledby="olympus-admin-titulo">
-      <h3 id="olympus-admin-titulo">Área do administrador</h3>
-      <p><b>Acesso do administrador.</b> O cofre de senhas e as
-      informações confidenciais vivem numa área privada, fora do Ares
-      público — a entrada é só com o login do administrador, e nada
-      pessoal é mostrado aqui.</p>
-      <a class="admin-entrar" href="https://olympus-admin.crowares.workers.dev/"
-         target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Entrar na área do administrador</a>
-      <p class="admin-nota">Abre fora do aplicativo, numa aba do
-      navegador — o Ares fica aberto atrás.</p>
-    </section>
   </section>
 
   <section class="categoria" data-categoria="agora" role="tabpanel" id="painel-agora" aria-labelledby="aba-agora" hidden>
