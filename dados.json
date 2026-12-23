@@ -1,50 +1,44 @@
 {
-  "atualizado_em": "2026-12-22T12:44:54.863489+00:00",
+  "atualizado_em": "2026-12-23T12:45:06.957254+00:00",
   "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1) + Dicionário Aberto (palavra do dia) + Yahoo Finance (bolsas) + ANP (combustíveis) + loterias (API pública) + INMET (alertas) + INPE (queimadas) + CelesTrak/AMSAT (satélites) + NASA Exoplanet Archive (exoplaneta) + NASA/JPL SBDB (cometas) + Smithsonian GVP (vulcões) + ONU WPP 2024 (população, estimativa) + FreeToGame (jogos grátis)",
   "cotacoes": {
-    "usd": 5.6755,
-    "eur": 6.0767,
-    "gbp": 7.2565
+    "usd": 5.6769,
+    "eur": 6.0686,
+    "gbp": 7.2583
   },
   "noticias": [
     {
-      "titulo": "Por que Brasil entrou na mira dos EUA por importação de chips de IA da Nvidia",
-      "link": "https://www.bbc.com/portuguese/articles/crpdw6p74zlyo?at_medium=RSS&at_campaign=rss",
+      "titulo": "Licença-paternidade aumenta pela 1ª vez em 40 anos, mas Brasil está longe de países com igualdade entre homens e mulheres",
+      "link": "https://www.bbc.com/portuguese/articles/cmrrg4gngql4o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "PF mira Flávio Bolsonaro e Willer Tomaz em operação contra lavagem de dinheiro",
-      "link": "https://www.bbc.com/portuguese/articles/crgqq830yglqo?at_medium=RSS&at_campaign=rss",
+      "titulo": "'Boas Festas': a trágica história do autor de uma das mais famosas canções natalinas do Brasil",
+      "link": "https://www.bbc.com/portuguese/articles/c6vg2zzn5231o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Invasão dos EUA em Cuba seria 'convite ao desastre', diz líder democrata à BBC",
-      "link": "https://www.bbc.com/portuguese/articles/cwvgglegvx02o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Os melhores filmes de Clint Eastwood, o 'Estranho sem Nome' que se tornou gigante do cinema americano",
+      "link": "https://www.bbc.com/portuguese/articles/ck200643g6y7o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Os rejeitados da Berghain: por que é tão difícil entrar na boate mais famosa da Alemanha?",
-      "link": "https://www.bbc.com/portuguese/articles/c69w90ryyjw7o?at_medium=RSS&at_campaign=rss",
+      "titulo": "'A onça virou instrumento de ascensão social no Pantanal', diz diretor de filme da Netflix narrado por Fernanda Torres",
+      "link": "https://www.bbc.com/portuguese/articles/cqdeenzgrk8wo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "O missionário que virou ateu ao viver com indígenas brasileiros e fez surpreendente 'descoberta' sobre história da linguagem",
-      "link": "https://www.bbc.com/portuguese/articles/cmd66qyndl83o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Flávio Bolsonaro deverá manter foro privilegiado em processos no STF mesmo após fim do mandato, dizem juristas",
+      "link": "https://www.bbc.com/portuguese/articles/ck5yyj34wl58o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "O que as recentes reformas em casas de Kim Jong-un revelam sobre o regime da Coreia do Norte",
-      "link": "https://www.bbc.com/portuguese/articles/ckq66rq6zzv2o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Morre aos 96 anos Clint Eastwood, ícone do cinema que brilhou como ator e diretor",
+      "link": "https://www.bbc.com/portuguese/articles/cm8669yzngp5o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     }
   ],
   "asteroides": [
-    {
-      "nome": "2026 XB3",
-      "quando": "2026-Dec-22 14:56",
-      "distancias_lua": 18.4,
-      "velocidade_km_s": 11.2
-    },
     {
       "nome": "2026 XW4",
       "quando": "2026-Dec-23 00:43",
@@ -86,6 +80,12 @@
       "quando": "2026-Dec-25 19:07",
       "distancias_lua": 13.6,
       "velocidade_km_s": 6.2
+    },
+    {
+      "nome": "2026 YE1",
+      "quando": "2026-Dec-26 05:35",
+      "distancias_lua": 18.7,
+      "velocidade_km_s": 4.8
     }
   ],
   "megasena": {
@@ -109,152 +109,104 @@
       "titulo": "Christmas Time Is Here",
       "artista": "Vince Guaraldi Trio",
       "capa": "https://cdn-images.dzcdn.net/images/cover/5cc3c1cd98a322e406935358894a64f8/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1797944396~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=269df472518c88b60a83115b83480432677024cb683db7979ba9ec2d1ca325c8",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1798030807~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=34bc33dcc9b65fc79e92fc3b589f682c659cdd585691d97e4f4636c19330a234",
       "link": "https://www.deezer.com/track/104271104"
     },
     {
       "titulo": "All I Want for Christmas Is You",
       "artista": "Mariah Carey",
       "capa": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1797944396~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=798579eb97a2941cc355b477b4739377346ddfd91873f9ff6b1865c0a83f4ba3",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1798030807~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=ec76a278c879ad4f2d40ddc9f93b66ada93bd7232a7630e4e1256142d690f2c7",
       "link": "https://www.deezer.com/track/62710442"
-    },
-    {
-      "titulo": "Hey Skinny Santa!",
-      "artista": "JD McPherson",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/d71ac8d253ab1f0fbd14689ea7b4af7f/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/f/3/6/0/f3624fa93f3d79cf8ab21c0cc652f37a.mp3?hdnea=exp=1797944396~acl=/api/1/1/f/3/6/0/f3624fa93f3d79cf8ab21c0cc652f37a.mp3*~data=user_id=0,application_id=42~hmac=383109c48ac96763cc9f3fb0b8a9cd8910c1db02085d93ebb5a16521953203c3",
-      "link": "https://www.deezer.com/track/555327612"
     },
     {
       "titulo": "Dracula (with JENNIE)",
       "artista": "Tame Impala",
       "capa": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1797944396~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=9a94e40b8c1bac59e85669195048c2d4e54a60e6c82736de46653415bab6d287",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1798030807~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=5dd34cac5bb68e47c9bf3c6945d633a4c37d451e51f7c506d0a22e60a15677f3",
       "link": "https://www.deezer.com/track/3818963601"
     },
     {
-      "titulo": "Please Come Home for Christmas (2013 Remaster)",
-      "artista": "Eagles",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/8865ea11feb44503b118ea4c2021b321/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/a/b/0/3ab3adf66e9a9c983bd13fc1b0f7f54d.mp3?hdnea=exp=1797944396~acl=/api/1/1/3/a/b/0/3ab3adf66e9a9c983bd13fc1b0f7f54d.mp3*~data=user_id=0,application_id=42~hmac=55816dbdafce49ead401e626ebcde5088538c69d79142503064ab816c765d885",
-      "link": "https://www.deezer.com/track/68099545"
+      "titulo": "Underneath the Tree",
+      "artista": "Kelly Clarkson",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/221bebf384710c85bfc2eb6b6255f241/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3?hdnea=exp=1798030807~acl=/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3*~data=user_id=0,application_id=42~hmac=2cbbd9a885d7771b65ac684ab3c7647dc1b82447586084b9096f1af4685a152e",
+      "link": "https://www.deezer.com/track/1119181232"
     },
     {
-      "titulo": "Feliz Navidad",
-      "artista": "José Feliciano",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/0eb398ac6e1195c3812f45f45aae178c/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/7/e/d/0/7ed906a1a2a4d03047c38a45e03cb3c2.mp3?hdnea=exp=1797944396~acl=/api/1/1/7/e/d/0/7ed906a1a2a4d03047c38a45e03cb3c2.mp3*~data=user_id=0,application_id=42~hmac=bb5566c05e3e43f19fa51f0b1add2da98b6e494ef880e4942729997438b56a0e",
-      "link": "https://www.deezer.com/track/991049"
+      "titulo": "Hey Skinny Santa!",
+      "artista": "JD McPherson",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/d71ac8d253ab1f0fbd14689ea7b4af7f/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/f/3/6/0/f3624fa93f3d79cf8ab21c0cc652f37a.mp3?hdnea=exp=1798030807~acl=/api/1/1/f/3/6/0/f3624fa93f3d79cf8ab21c0cc652f37a.mp3*~data=user_id=0,application_id=42~hmac=2b48f7b2cee94207b2039fb6d7d3daa1354a49a0bc7459bdcb0bf0eb0ca47d60",
+      "link": "https://www.deezer.com/track/555327612"
     },
     {
-      "titulo": "Mele Kalikimaka (Single Version)",
+      "titulo": "White Christmas",
       "artista": "Bing Crosby",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/8d2d75f86b64a0bc0b2a81e364a0cb3e/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/7/d/5/0/7d59eba933382be634788d088264aecb.mp3?hdnea=exp=1797944396~acl=/api/1/1/7/d/5/0/7d59eba933382be634788d088264aecb.mp3*~data=user_id=0,application_id=42~hmac=fcef1a5636da553c10664098a5bf4a4610606634fbe432e8de86974f2e4c43e9",
-      "link": "https://www.deezer.com/track/548662722"
+      "capa": "https://cdn-images.dzcdn.net/images/cover/a2e07ccc38df189b4d90857dcdb2f419/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/f/b/c/0/fbcf8a35fa5631c173af1c2503af9268.mp3?hdnea=exp=1798030807~acl=/api/1/1/f/b/c/0/fbcf8a35fa5631c173af1c2503af9268.mp3*~data=user_id=0,application_id=42~hmac=40b0d083becf9cc1e683a808a937fd65155baf55c4cda5f7338d66f95c9177de",
+      "link": "https://www.deezer.com/track/788295"
     },
     {
-      "titulo": "Little Drummer Boy",
-      "artista": "Low",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/88453519806816c324caff0b5f29f455/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3?hdnea=exp=1797944396~acl=/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3*~data=user_id=0,application_id=42~hmac=1192e7447076ffdeda89f1a83dbb2fdd3e71b65d7cc4779014bd7d50b8457114",
-      "link": "https://www.deezer.com/track/62319715"
+      "titulo": "Wonderful Christmastime (Edited Version / Remastered 2011)",
+      "artista": "Paul McCartney",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/a420a5311995b71b133cbf66d37f1efb/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/2/e/6/0/2e659fdf93960228930b242b07299c50.mp3?hdnea=exp=1798030807~acl=/api/1/1/2/e/6/0/2e659fdf93960228930b242b07299c50.mp3*~data=user_id=0,application_id=42~hmac=8868081fe59800a901970185885c23bcfe68968ff206c990a0b05582f98e1416",
+      "link": "https://www.deezer.com/track/640963102"
+    },
+    {
+      "titulo": "Blue Christmas",
+      "artista": "Elvis Presley",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/41d697e958d3c3d13b8aff7faeddae9d/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/d/5/0/1d543e532fc77d5abb9c601cc80b9889.mp3?hdnea=exp=1798030807~acl=/api/1/1/1/d/5/0/1d543e532fc77d5abb9c601cc80b9889.mp3*~data=user_id=0,application_id=42~hmac=0f601f2b0921b3d8274c2b0b4773c14af89778e0e69d093de958a8a7d4785be8",
+      "link": "https://www.deezer.com/track/69070914"
     }
   ],
   "animes": [],
   "palavra_dia": {
-    "palavra": "coicão",
-    "definicao": "Cova, em que a perdiz faz o ninho.",
+    "palavra": "almofate",
+    "definicao": "Espécie de furador ou de sovela, com que os correeiros abrem olhos na sola.",
     "fonte": "Dicionário Aberto"
   },
   "bolsas": [
     {
       "nome": "Ibovespa",
       "simbolo": "^BVSP",
-      "valor": 167388.4,
-      "variacao_pct": 1.41,
-      "data": "2026-12-21"
+      "valor": 165944.88,
+      "variacao_pct": 0.54,
+      "data": "2026-12-22"
     },
     {
       "nome": "S&P 500",
       "simbolo": "^GSPC",
-      "valor": 7349.16,
-      "variacao_pct": 0.66,
-      "data": "2026-12-21"
+      "valor": 7318.07,
+      "variacao_pct": 0.23,
+      "data": "2026-12-22"
     },
     {
       "nome": "Nasdaq",
       "simbolo": "^IXIC",
-      "valor": 25017.28,
-      "variacao_pct": 0.52,
-      "data": "2026-12-21"
+      "valor": 24745.98,
+      "variacao_pct": -0.57,
+      "data": "2026-12-22"
     },
     {
       "nome": "Dow Jones",
       "simbolo": "^DJI",
-      "valor": 49799.8,
-      "variacao_pct": 0.45,
-      "data": "2026-12-21"
+      "valor": 49781.23,
+      "variacao_pct": 0.42,
+      "data": "2026-12-22"
     },
     {
       "nome": "Euro Stoxx 50",
       "simbolo": "^STOXX50E",
-      "valor": 6171.55,
-      "variacao_pct": 0.18,
-      "data": "2026-12-22"
+      "valor": 6241.46,
+      "variacao_pct": 1.32,
+      "data": "2026-12-23"
     }
   ],
-  "combustiveis": {
-    "gasolina": {
-      "preco": 6.478
-    },
-    "etanol": {
-      "preco": 4.558
-    },
-    "diesel": {
-      "preco": 7.09
-    },
-    "data": "14/12/2026 a 18/12/2026",
-    "fonte": "ANP — Levantamento de Preços de Combustíveis (média nacional da semana; diesel S10)"
-  },
-  "alertas_inmet": [
-    {
-      "titulo": "Chuvas Intensas",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-22 00:00",
-      "fim": "2026-12-23 23:59",
-      "regioes": "Amapá"
-    },
-    {
-      "titulo": "Chuvas Intensas",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-22 00:00",
-      "fim": "2026-12-23 23:59",
-      "regioes": "Amapá"
-    },
-    {
-      "titulo": "Tempestade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-22 09:00",
-      "fim": "2026-12-22 23:59",
-      "regioes": "Acre,Mato Grosso,Pará,Rondônia,Amazonas"
-    },
-    {
-      "titulo": "Tempestade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-23 00:00",
-      "fim": "2026-12-23 23:59",
-      "regioes": "Acre,Rondônia,Amazonas,Mato Grosso,Pará"
-    },
-    {
-      "titulo": "Baixa Umidade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-23 10:00",
-      "fim": "2026-12-23 22:00",
-      "regioes": "Ceará,Bahia,Rio Grande do Norte,Piauí,Pernambuco,Maranhão,Alagoas,Paraíba,Minas Gerais,Goiás,Sergipe,Tocantins"
-    }
-  ],
+  "combustiveis": null,
+  "alertas_inmet": null,
   "populacao": {
     "base": 8300678396,
     "data_base": "2026-07-01",
@@ -275,6 +227,13 @@
       "capa": "https://www.freetogame.com/g/600/thumbnail.jpg",
       "link": "https://www.freetogame.com/open/path-of-exile-2",
       "descricao": "A free-to-play, next generation sequel to Grinding Gear Games popular action RPG."
+    },
+    {
+      "titulo": "UFL",
+      "plataforma": "PC (Windows)",
+      "capa": "https://www.freetogame.com/g/659/thumbnail.jpg",
+      "link": "https://www.freetogame.com/open/ufl",
+      "descricao": "A free-to-play football game featuring online PvP and couch co-op."
     },
     {
       "titulo": "Petit Planet",
@@ -310,13 +269,6 @@
       "capa": "https://www.freetogame.com/g/652/thumbnail.jpg",
       "link": "https://www.freetogame.com/open/aion-2",
       "descricao": "The sequel to NC's original Aion featuring vertical exploration and combat."
-    },
-    {
-      "titulo": "Aniimo",
-      "plataforma": "PC (Windows)",
-      "capa": "https://www.freetogame.com/g/651/thumbnail.jpg",
-      "link": "https://www.freetogame.com/open/aniimo",
-      "descricao": "A free-to-play open-world creature taming game."
     }
   ]
 }
