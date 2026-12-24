@@ -1,68 +1,44 @@
 {
-  "atualizado_em": "2026-12-23T12:45:06.957254+00:00",
+  "atualizado_em": "2026-12-24T12:44:56.452663+00:00",
   "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1) + Dicionário Aberto (palavra do dia) + Yahoo Finance (bolsas) + ANP (combustíveis) + loterias (API pública) + INMET (alertas) + INPE (queimadas) + CelesTrak/AMSAT (satélites) + NASA Exoplanet Archive (exoplaneta) + NASA/JPL SBDB (cometas) + Smithsonian GVP (vulcões) + ONU WPP 2024 (população, estimativa) + FreeToGame (jogos grátis)",
   "cotacoes": {
-    "usd": 5.6769,
-    "eur": 6.0686,
-    "gbp": 7.2583
+    "usd": 5.652,
+    "eur": 6.0352,
+    "gbp": 7.2131
   },
   "noticias": [
     {
-      "titulo": "Licença-paternidade aumenta pela 1ª vez em 40 anos, mas Brasil está longe de países com igualdade entre homens e mulheres",
-      "link": "https://www.bbc.com/portuguese/articles/cmrrg4gngql4o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Ajustes fiscais robustos ou gastos públicos como solução? Como se divide a nova equipe de Luiz Carlos Trabuco",
+      "link": "https://www.bbc.com/portuguese/articles/cmzee3306ryyo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "'Boas Festas': a trágica história do autor de uma das mais famosas canções natalinas do Brasil",
-      "link": "https://www.bbc.com/portuguese/articles/c6vg2zzn5231o?at_medium=RSS&at_campaign=rss",
+      "titulo": "De monstros a caixões: as tradições de Natal e Ano Novo que vão te surpreender",
+      "link": "https://www.bbc.com/portuguese/articles/cmlyy6dwxlxlo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Os melhores filmes de Clint Eastwood, o 'Estranho sem Nome' que se tornou gigante do cinema americano",
-      "link": "https://www.bbc.com/portuguese/articles/ck200643g6y7o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Última e maior superlua desde 2019 ilumina o céu ao redor do mundo",
+      "link": "https://www.bbc.com/portuguese/articles/c61mmlp1kevxo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "'A onça virou instrumento de ascensão social no Pantanal', diz diretor de filme da Netflix narrado por Fernanda Torres",
-      "link": "https://www.bbc.com/portuguese/articles/cqdeenzgrk8wo?at_medium=RSS&at_campaign=rss",
+      "titulo": "Quem são os cristãos que não comemoram o Natal?",
+      "link": "https://www.bbc.com/portuguese/articles/cqj99jkgr8ego?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Flávio Bolsonaro deverá manter foro privilegiado em processos no STF mesmo após fim do mandato, dizem juristas",
-      "link": "https://www.bbc.com/portuguese/articles/ck5yyj34wl58o?at_medium=RSS&at_campaign=rss",
+      "titulo": "O que Brasil pode aprender com técnica chinesa ancestral que substitui o ar-condicionado",
+      "link": "https://www.bbc.com/portuguese/articles/cvzeege7l6exo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Morre aos 96 anos Clint Eastwood, ícone do cinema que brilhou como ator e diretor",
-      "link": "https://www.bbc.com/portuguese/articles/cm8669yzngp5o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Como é o Natal no Japão, onde a noite de 24 de dezembro parece o Dia dos Namorados",
+      "link": "https://www.bbc.com/portuguese/articles/cr3wwpnxzn1vo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     }
   ],
   "asteroides": [
-    {
-      "nome": "2026 XW4",
-      "quando": "2026-Dec-23 00:43",
-      "distancias_lua": 16.6,
-      "velocidade_km_s": 9.9
-    },
-    {
-      "nome": "2026 XT6",
-      "quando": "2026-Dec-23 11:21",
-      "distancias_lua": 13.3,
-      "velocidade_km_s": 7.2
-    },
-    {
-      "nome": "2026 YO1",
-      "quando": "2026-Dec-23 18:44",
-      "distancias_lua": 2.5,
-      "velocidade_km_s": 6.0
-    },
-    {
-      "nome": "2026 YG",
-      "quando": "2026-Dec-23 22:39",
-      "distancias_lua": 8.1,
-      "velocidade_km_s": 7.4
-    },
     {
       "nome": "2026 XJ9",
       "quando": "2026-Dec-24 00:22",
@@ -86,6 +62,30 @@
       "quando": "2026-Dec-26 05:35",
       "distancias_lua": 18.7,
       "velocidade_km_s": 4.8
+    },
+    {
+      "nome": "2021 PF7",
+      "quando": "2026-Dec-26 19:18",
+      "distancias_lua": 15.5,
+      "velocidade_km_s": 7.7
+    },
+    {
+      "nome": "2026 YP",
+      "quando": "2026-Dec-27 10:05",
+      "distancias_lua": 1.4,
+      "velocidade_km_s": 2.3
+    },
+    {
+      "nome": "2026 YD",
+      "quando": "2026-Dec-27 13:57",
+      "distancias_lua": 13.6,
+      "velocidade_km_s": 8.2
+    },
+    {
+      "nome": "2024 XH2",
+      "quando": "2026-Dec-28 06:47",
+      "distancias_lua": 16.1,
+      "velocidade_km_s": 8.4
     }
   ],
   "megasena": {
@@ -109,104 +109,187 @@
       "titulo": "Christmas Time Is Here",
       "artista": "Vince Guaraldi Trio",
       "capa": "https://cdn-images.dzcdn.net/images/cover/5cc3c1cd98a322e406935358894a64f8/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1798030807~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=34bc33dcc9b65fc79e92fc3b589f682c659cdd585691d97e4f4636c19330a234",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1798117197~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=b737dc3b50649d59d46a12ba965a8f231c6290f98a26e78c68fd4ec7ce50f59e",
       "link": "https://www.deezer.com/track/104271104"
     },
     {
       "titulo": "All I Want for Christmas Is You",
       "artista": "Mariah Carey",
       "capa": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1798030807~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=ec76a278c879ad4f2d40ddc9f93b66ada93bd7232a7630e4e1256142d690f2c7",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1798117197~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=dba9964a69f3004c21bac4a431e9a881bcc3f46bc9d08444200e2147ade35362",
       "link": "https://www.deezer.com/track/62710442"
     },
     {
-      "titulo": "Dracula (with JENNIE)",
-      "artista": "Tame Impala",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1798030807~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=5dd34cac5bb68e47c9bf3c6945d633a4c37d451e51f7c506d0a22e60a15677f3",
-      "link": "https://www.deezer.com/track/3818963601"
+      "titulo": "Carol of the Bells (From \"Home Alone\" Soundtrack)",
+      "artista": "John Williams",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/4149242a41a6ed4390bfa9819c72949d/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3?hdnea=exp=1798117197~acl=/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3*~data=user_id=0,application_id=42~hmac=c62ce23653b75e85333db1cffaba3f56ebac44a0e3b8456575b98b4f0cc7ee70",
+      "link": "https://www.deezer.com/track/110148756"
+    },
+    {
+      "titulo": "Rockin' Around The Christmas Tree",
+      "artista": "Brenda Lee",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/521a754b5db13dc14c0e28dc3734b3a9/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/b/0/33be6ae82196c3004474e5d76e4179d5.mp3?hdnea=exp=1798117197~acl=/api/1/1/3/3/b/0/33be6ae82196c3004474e5d76e4179d5.mp3*~data=user_id=0,application_id=42~hmac=0314b53fbb72b66768d3c35c3847202f62c96f2dfa4d54784547f345be8369fe",
+      "link": "https://www.deezer.com/track/593706102"
+    },
+    {
+      "titulo": "Little Drummer Boy",
+      "artista": "Low",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/88453519806816c324caff0b5f29f455/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3?hdnea=exp=1798117197~acl=/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3*~data=user_id=0,application_id=42~hmac=b617fd41abb2279840f1dbd3796eb57e8f6d010024416ffceaded82fa775d29d",
+      "link": "https://www.deezer.com/track/62319715"
     },
     {
       "titulo": "Underneath the Tree",
       "artista": "Kelly Clarkson",
       "capa": "https://cdn-images.dzcdn.net/images/cover/221bebf384710c85bfc2eb6b6255f241/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3?hdnea=exp=1798030807~acl=/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3*~data=user_id=0,application_id=42~hmac=2cbbd9a885d7771b65ac684ab3c7647dc1b82447586084b9096f1af4685a152e",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3?hdnea=exp=1798117197~acl=/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3*~data=user_id=0,application_id=42~hmac=9fa2eb18fad53238e391a0cb084bc40a27588a79d065ad7374c71f12ff7c0c62",
       "link": "https://www.deezer.com/track/1119181232"
     },
     {
-      "titulo": "Hey Skinny Santa!",
-      "artista": "JD McPherson",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/d71ac8d253ab1f0fbd14689ea7b4af7f/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/f/3/6/0/f3624fa93f3d79cf8ab21c0cc652f37a.mp3?hdnea=exp=1798030807~acl=/api/1/1/f/3/6/0/f3624fa93f3d79cf8ab21c0cc652f37a.mp3*~data=user_id=0,application_id=42~hmac=2b48f7b2cee94207b2039fb6d7d3daa1354a49a0bc7459bdcb0bf0eb0ca47d60",
-      "link": "https://www.deezer.com/track/555327612"
+      "titulo": "take me home (4 christmas)",
+      "artista": "Olivia Rodrigo",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/3b4f7d0741014db241921ca018093b30/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/5/a/0/0/5a051a3097dd5973abb0202d1e060a33.mp3?hdnea=exp=1798117197~acl=/api/1/1/5/a/0/0/5a051a3097dd5973abb0202d1e060a33.mp3*~data=user_id=0,application_id=42~hmac=e45ba98aaddab6d0d6f8969528cf989207dc9755f4243db12677326377d9cd43",
+      "link": "https://www.deezer.com/track/4389891511"
     },
     {
-      "titulo": "White Christmas",
-      "artista": "Bing Crosby",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/a2e07ccc38df189b4d90857dcdb2f419/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/f/b/c/0/fbcf8a35fa5631c173af1c2503af9268.mp3?hdnea=exp=1798030807~acl=/api/1/1/f/b/c/0/fbcf8a35fa5631c173af1c2503af9268.mp3*~data=user_id=0,application_id=42~hmac=40b0d083becf9cc1e683a808a937fd65155baf55c4cda5f7338d66f95c9177de",
-      "link": "https://www.deezer.com/track/788295"
-    },
-    {
-      "titulo": "Wonderful Christmastime (Edited Version / Remastered 2011)",
-      "artista": "Paul McCartney",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/a420a5311995b71b133cbf66d37f1efb/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/2/e/6/0/2e659fdf93960228930b242b07299c50.mp3?hdnea=exp=1798030807~acl=/api/1/1/2/e/6/0/2e659fdf93960228930b242b07299c50.mp3*~data=user_id=0,application_id=42~hmac=8868081fe59800a901970185885c23bcfe68968ff206c990a0b05582f98e1416",
-      "link": "https://www.deezer.com/track/640963102"
-    },
-    {
-      "titulo": "Blue Christmas",
-      "artista": "Elvis Presley",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/41d697e958d3c3d13b8aff7faeddae9d/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/d/5/0/1d543e532fc77d5abb9c601cc80b9889.mp3?hdnea=exp=1798030807~acl=/api/1/1/1/d/5/0/1d543e532fc77d5abb9c601cc80b9889.mp3*~data=user_id=0,application_id=42~hmac=0f601f2b0921b3d8274c2b0b4773c14af89778e0e69d093de958a8a7d4785be8",
-      "link": "https://www.deezer.com/track/69070914"
+      "titulo": "Dracula (with JENNIE)",
+      "artista": "Tame Impala",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1798117197~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=923b54db67f2895c7cb24331ba220eb617ef250c7f1b5316ca9350e039b6b12a",
+      "link": "https://www.deezer.com/track/3818963601"
     }
   ],
   "animes": [],
   "palavra_dia": {
-    "palavra": "almofate",
-    "definicao": "Espécie de furador ou de sovela, com que os correeiros abrem olhos na sola.",
+    "palavra": "liquidável",
+    "definicao": "Que se pode liquidar.",
     "fonte": "Dicionário Aberto"
   },
   "bolsas": [
     {
       "nome": "Ibovespa",
       "simbolo": "^BVSP",
-      "valor": 165944.88,
-      "variacao_pct": 0.54,
-      "data": "2026-12-22"
+      "valor": 166987.44,
+      "variacao_pct": 0.63,
+      "data": "2026-12-23"
     },
     {
       "nome": "S&P 500",
       "simbolo": "^GSPC",
-      "valor": 7318.07,
-      "variacao_pct": 0.23,
-      "data": "2026-12-22"
+      "valor": 7378.44,
+      "variacao_pct": 0.82,
+      "data": "2026-12-23"
     },
     {
       "nome": "Nasdaq",
       "simbolo": "^IXIC",
-      "valor": 24745.98,
-      "variacao_pct": -0.57,
-      "data": "2026-12-22"
+      "valor": 25028.96,
+      "variacao_pct": 1.14,
+      "data": "2026-12-23"
     },
     {
       "nome": "Dow Jones",
       "simbolo": "^DJI",
-      "valor": 49781.23,
-      "variacao_pct": 0.42,
-      "data": "2026-12-22"
+      "valor": 50106.46,
+      "variacao_pct": 0.65,
+      "data": "2026-12-23"
     },
     {
       "nome": "Euro Stoxx 50",
       "simbolo": "^STOXX50E",
-      "valor": 6241.46,
-      "variacao_pct": 1.32,
-      "data": "2026-12-23"
+      "valor": 6241.5,
+      "variacao_pct": 0.0,
+      "data": "2026-12-24"
     }
   ],
-  "combustiveis": null,
-  "alertas_inmet": null,
+  "combustiveis": {
+    "gasolina": {
+      "preco": 6.478
+    },
+    "etanol": {
+      "preco": 4.558
+    },
+    "diesel": {
+      "preco": 7.09
+    },
+    "data": "14/12/2026 a 18/12/2026",
+    "fonte": "ANP — Levantamento de Preços de Combustíveis (média nacional da semana; diesel S10)"
+  },
+  "alertas_inmet": [
+    {
+      "titulo": "Baixa Umidade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-23 10:00",
+      "fim": "2026-12-28 22:00",
+      "regioes": "Ceará,Bahia,Rio Grande do Norte,Piauí,Pernambuco,Maranhão,Alagoas,Paraíba,Minas Gerais,Goiás,Sergipe,Tocantins"
+    },
+    {
+      "titulo": "Baixa Umidade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-23 10:00",
+      "fim": "2026-12-28 22:00",
+      "regioes": "Ceará,Bahia,Rio Grande do Norte,Piauí,Pernambuco,Maranhão,Alagoas,Paraíba,Minas Gerais,Goiás,Sergipe,Tocantins"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-24 02:10",
+      "fim": "2026-12-24 12:00",
+      "regioes": "Rio Grande do Sul,Santa Catarina"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-24 08:26",
+      "fim": "2026-12-24 23:59",
+      "regioes": "Amazonas"
+    },
+    {
+      "titulo": "Acumulado de Chuva",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-24 08:27",
+      "fim": "2026-12-24 23:59",
+      "regioes": "Amapá"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-25 00:00",
+      "fim": "2026-12-25 23:59",
+      "regioes": "Santa Catarina,Rio Grande do Sul"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-25 00:00",
+      "fim": "2026-12-25 23:59",
+      "regioes": "Pará,Tocantins,Maranhão,Piauí,Amapá,Mato Grosso"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-25 00:00",
+      "fim": "2026-12-25 23:59",
+      "regioes": "Rondônia,Amazonas,Mato Grosso"
+    },
+    {
+      "titulo": "Chuvas Intensas",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-26 00:00",
+      "fim": "2026-12-26 23:59",
+      "regioes": "Amapá"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-26 00:00",
+      "fim": "2026-12-26 23:59",
+      "regioes": "Paraná,Santa Catarina,Rio Grande do Sul,São Paulo,Mato Grosso do Sul,Rio de Janeiro,Minas Gerais"
+    }
+  ],
   "populacao": {
     "base": 8300678396,
     "data_base": "2026-07-01",
