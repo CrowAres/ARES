@@ -1,56 +1,44 @@
 {
-  "atualizado_em": "2026-12-24T12:44:56.452663+00:00",
+  "atualizado_em": "2026-12-25T12:39:57.659796+00:00",
   "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1) + Dicionário Aberto (palavra do dia) + Yahoo Finance (bolsas) + ANP (combustíveis) + loterias (API pública) + INMET (alertas) + INPE (queimadas) + CelesTrak/AMSAT (satélites) + NASA Exoplanet Archive (exoplaneta) + NASA/JPL SBDB (cometas) + Smithsonian GVP (vulcões) + ONU WPP 2024 (população, estimativa) + FreeToGame (jogos grátis)",
   "cotacoes": {
-    "usd": 5.652,
-    "eur": 6.0352,
-    "gbp": 7.2131
+    "usd": 5.6492,
+    "eur": 6.0418,
+    "gbp": 7.2168
   },
   "noticias": [
+    {
+      "titulo": "As mulheres que escolheram comprar imóveis com amigas e irmãs: 'Confiava mais nela do que no meu marido'",
+      "link": "https://www.bbc.com/portuguese/articles/cqy4j48jgy0yo?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "Por que a série de 'Harry Potter' pode superar os filmes e até os livros — mas ainda frustrar alguns fãs",
+      "link": "https://www.bbc.com/portuguese/articles/cmx22lxpyg77o?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "A 'árvore de Natal' feita de estrelas que fica a 2.500 anos-luz da Terra",
+      "link": "https://www.bbc.com/portuguese/articles/cmvggpl1yd73o?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "Por que as tensões entre EUA e Cuba estão crescendo agora?",
+      "link": "https://www.bbc.com/portuguese/articles/cwdrrjvp5j4xo?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
     {
       "titulo": "Ajustes fiscais robustos ou gastos públicos como solução? Como se divide a nova equipe de Luiz Carlos Trabuco",
       "link": "https://www.bbc.com/portuguese/articles/cmzee3306ryyo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "De monstros a caixões: as tradições de Natal e Ano Novo que vão te surpreender",
-      "link": "https://www.bbc.com/portuguese/articles/cmlyy6dwxlxlo?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "Última e maior superlua desde 2019 ilumina o céu ao redor do mundo",
-      "link": "https://www.bbc.com/portuguese/articles/c61mmlp1kevxo?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "Quem são os cristãos que não comemoram o Natal?",
-      "link": "https://www.bbc.com/portuguese/articles/cqj99jkgr8ego?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "O que Brasil pode aprender com técnica chinesa ancestral que substitui o ar-condicionado",
-      "link": "https://www.bbc.com/portuguese/articles/cvzeege7l6exo?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "Como é o Natal no Japão, onde a noite de 24 de dezembro parece o Dia dos Namorados",
-      "link": "https://www.bbc.com/portuguese/articles/cr3wwpnxzn1vo?at_medium=RSS&at_campaign=rss",
+      "titulo": "Natal sem apetite: como canetas emagrecedoras mudaram as ceias de fim de ano",
+      "link": "https://www.bbc.com/portuguese/articles/cqrkk4m4dnr2o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     }
   ],
   "asteroides": [
-    {
-      "nome": "2026 XJ9",
-      "quando": "2026-Dec-24 00:22",
-      "distancias_lua": 15.3,
-      "velocidade_km_s": 7.5
-    },
-    {
-      "nome": "2026 YO",
-      "quando": "2026-Dec-24 08:15",
-      "distancias_lua": 19.2,
-      "velocidade_km_s": 20.0
-    },
     {
       "nome": "2026 XF3",
       "quando": "2026-Dec-25 19:07",
@@ -59,7 +47,7 @@
     },
     {
       "nome": "2026 YE1",
-      "quando": "2026-Dec-26 05:35",
+      "quando": "2026-Dec-26 04:50",
       "distancias_lua": 18.7,
       "velocidade_km_s": 4.8
     },
@@ -86,6 +74,18 @@
       "quando": "2026-Dec-28 06:47",
       "distancias_lua": 16.1,
       "velocidade_km_s": 8.4
+    },
+    {
+      "nome": "2026 XD5",
+      "quando": "2026-Dec-28 08:19",
+      "distancias_lua": 14.9,
+      "velocidade_km_s": 6.6
+    },
+    {
+      "nome": "2026 YS1",
+      "quando": "2026-Dec-29 08:36",
+      "distancias_lua": 19.1,
+      "velocidade_km_s": 11.9
     }
   ],
   "megasena": {
@@ -109,63 +109,63 @@
       "titulo": "Christmas Time Is Here",
       "artista": "Vince Guaraldi Trio",
       "capa": "https://cdn-images.dzcdn.net/images/cover/5cc3c1cd98a322e406935358894a64f8/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1798117197~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=b737dc3b50649d59d46a12ba965a8f231c6290f98a26e78c68fd4ec7ce50f59e",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1798203298~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=d32b8966270971343926ba75f9024e687c292c729eca82e103f0fa4869baf830",
       "link": "https://www.deezer.com/track/104271104"
     },
     {
       "titulo": "All I Want for Christmas Is You",
       "artista": "Mariah Carey",
       "capa": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1798117197~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=dba9964a69f3004c21bac4a431e9a881bcc3f46bc9d08444200e2147ade35362",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1798203298~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=a22785c9ee679c000db7fd81bb60618ef8e199c46e4c5dd8554620696af375c0",
       "link": "https://www.deezer.com/track/62710442"
+    },
+    {
+      "titulo": "Blue Christmas",
+      "artista": "Elvis Presley",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/41d697e958d3c3d13b8aff7faeddae9d/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/d/5/0/1d543e532fc77d5abb9c601cc80b9889.mp3?hdnea=exp=1798203298~acl=/api/1/1/1/d/5/0/1d543e532fc77d5abb9c601cc80b9889.mp3*~data=user_id=0,application_id=42~hmac=82aaab7620b12f5b22ee7e05626b436797ab7cd8b67f907af4be6c577f347a36",
+      "link": "https://www.deezer.com/track/69070914"
     },
     {
       "titulo": "Carol of the Bells (From \"Home Alone\" Soundtrack)",
       "artista": "John Williams",
       "capa": "https://cdn-images.dzcdn.net/images/cover/4149242a41a6ed4390bfa9819c72949d/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3?hdnea=exp=1798117197~acl=/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3*~data=user_id=0,application_id=42~hmac=c62ce23653b75e85333db1cffaba3f56ebac44a0e3b8456575b98b4f0cc7ee70",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3?hdnea=exp=1798203298~acl=/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3*~data=user_id=0,application_id=42~hmac=e6176b95856bfb889baae1fd3d51bce1f793bda339e434aba82c3757295bdff7",
       "link": "https://www.deezer.com/track/110148756"
-    },
-    {
-      "titulo": "Rockin' Around The Christmas Tree",
-      "artista": "Brenda Lee",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/521a754b5db13dc14c0e28dc3734b3a9/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/b/0/33be6ae82196c3004474e5d76e4179d5.mp3?hdnea=exp=1798117197~acl=/api/1/1/3/3/b/0/33be6ae82196c3004474e5d76e4179d5.mp3*~data=user_id=0,application_id=42~hmac=0314b53fbb72b66768d3c35c3847202f62c96f2dfa4d54784547f345be8369fe",
-      "link": "https://www.deezer.com/track/593706102"
     },
     {
       "titulo": "Little Drummer Boy",
       "artista": "Low",
       "capa": "https://cdn-images.dzcdn.net/images/cover/88453519806816c324caff0b5f29f455/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3?hdnea=exp=1798117197~acl=/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3*~data=user_id=0,application_id=42~hmac=b617fd41abb2279840f1dbd3796eb57e8f6d010024416ffceaded82fa775d29d",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3?hdnea=exp=1798203298~acl=/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3*~data=user_id=0,application_id=42~hmac=69435dfe84ce99b80315e91ef70d4dc581af39a31de57c6466afbc3e8a381ca7",
       "link": "https://www.deezer.com/track/62319715"
+    },
+    {
+      "titulo": "Hey Skinny Santa!",
+      "artista": "JD McPherson",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/d71ac8d253ab1f0fbd14689ea7b4af7f/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/f/3/6/0/f3624fa93f3d79cf8ab21c0cc652f37a.mp3?hdnea=exp=1798203298~acl=/api/1/1/f/3/6/0/f3624fa93f3d79cf8ab21c0cc652f37a.mp3*~data=user_id=0,application_id=42~hmac=b9b8ab0edf4b3bfb9e98aae77678ca564e7294a1e542d5dfeab0ac9f0e119c8c",
+      "link": "https://www.deezer.com/track/555327612"
     },
     {
       "titulo": "Underneath the Tree",
       "artista": "Kelly Clarkson",
       "capa": "https://cdn-images.dzcdn.net/images/cover/221bebf384710c85bfc2eb6b6255f241/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3?hdnea=exp=1798117197~acl=/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3*~data=user_id=0,application_id=42~hmac=9fa2eb18fad53238e391a0cb084bc40a27588a79d065ad7374c71f12ff7c0c62",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3?hdnea=exp=1798203298~acl=/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3*~data=user_id=0,application_id=42~hmac=079f6e498a72d1144e9d88b13b37888469159ef9fa347ed809112e133082f5b6",
       "link": "https://www.deezer.com/track/1119181232"
     },
     {
-      "titulo": "take me home (4 christmas)",
-      "artista": "Olivia Rodrigo",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/3b4f7d0741014db241921ca018093b30/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/5/a/0/0/5a051a3097dd5973abb0202d1e060a33.mp3?hdnea=exp=1798117197~acl=/api/1/1/5/a/0/0/5a051a3097dd5973abb0202d1e060a33.mp3*~data=user_id=0,application_id=42~hmac=e45ba98aaddab6d0d6f8969528cf989207dc9755f4243db12677326377d9cd43",
-      "link": "https://www.deezer.com/track/4389891511"
-    },
-    {
-      "titulo": "Dracula (with JENNIE)",
-      "artista": "Tame Impala",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1798117197~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=923b54db67f2895c7cb24331ba220eb617ef250c7f1b5316ca9350e039b6b12a",
-      "link": "https://www.deezer.com/track/3818963601"
+      "titulo": "Step Into Christmas (Remastered 1995)",
+      "artista": "Elton John",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/4645b72275fc902d8f2ee5d298bcfac0/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/a/c/7/0/ac74389a360e2b25f7d00e856502b4a7.mp3?hdnea=exp=1798203298~acl=/api/1/1/a/c/7/0/ac74389a360e2b25f7d00e856502b4a7.mp3*~data=user_id=0,application_id=42~hmac=5532c12e3aa888a97b277719de5cc52b6cfe2658f1d2a11b201c866679cae1b7",
+      "link": "https://www.deezer.com/track/1124124"
     }
   ],
   "animes": [],
   "palavra_dia": {
-    "palavra": "liquidável",
-    "definicao": "Que se pode liquidar.",
+    "palavra": "emprestadio",
+    "definicao": "Que se pode emprestar. Cf. Camilo, Bibliografia, II, 75.",
     "fonte": "Dicionário Aberto"
   },
   "bolsas": [
@@ -179,29 +179,29 @@
     {
       "nome": "S&P 500",
       "simbolo": "^GSPC",
-      "valor": 7378.44,
-      "variacao_pct": 0.82,
-      "data": "2026-12-23"
+      "valor": 7430.93,
+      "variacao_pct": 0.71,
+      "data": "2026-12-24"
     },
     {
       "nome": "Nasdaq",
       "simbolo": "^IXIC",
-      "valor": 25028.96,
-      "variacao_pct": 1.14,
-      "data": "2026-12-23"
+      "valor": 25187.15,
+      "variacao_pct": 0.63,
+      "data": "2026-12-24"
     },
     {
       "nome": "Dow Jones",
       "simbolo": "^DJI",
-      "valor": 50106.46,
-      "variacao_pct": 0.65,
-      "data": "2026-12-23"
+      "valor": 50539.15,
+      "variacao_pct": 0.86,
+      "data": "2026-12-24"
     },
     {
       "nome": "Euro Stoxx 50",
       "simbolo": "^STOXX50E",
-      "valor": 6241.5,
-      "variacao_pct": 0.0,
+      "valor": 6257.19,
+      "variacao_pct": 0.25,
       "data": "2026-12-24"
     }
   ],
@@ -236,34 +236,6 @@
     {
       "titulo": "Tempestade",
       "severidade": "Perigo Potencial",
-      "inicio": "2026-12-24 02:10",
-      "fim": "2026-12-24 12:00",
-      "regioes": "Rio Grande do Sul,Santa Catarina"
-    },
-    {
-      "titulo": "Tempestade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-24 08:26",
-      "fim": "2026-12-24 23:59",
-      "regioes": "Amazonas"
-    },
-    {
-      "titulo": "Acumulado de Chuva",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-24 08:27",
-      "fim": "2026-12-24 23:59",
-      "regioes": "Amapá"
-    },
-    {
-      "titulo": "Tempestade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-25 00:00",
-      "fim": "2026-12-25 23:59",
-      "regioes": "Santa Catarina,Rio Grande do Sul"
-    },
-    {
-      "titulo": "Tempestade",
-      "severidade": "Perigo Potencial",
       "inicio": "2026-12-25 00:00",
       "fim": "2026-12-25 23:59",
       "regioes": "Pará,Tocantins,Maranhão,Piauí,Amapá,Mato Grosso"
@@ -271,9 +243,16 @@
     {
       "titulo": "Tempestade",
       "severidade": "Perigo Potencial",
-      "inicio": "2026-12-25 00:00",
+      "inicio": "2026-12-25 09:07",
       "fim": "2026-12-25 23:59",
-      "regioes": "Rondônia,Amazonas,Mato Grosso"
+      "regioes": "Santa Catarina,Rio Grande do Sul,Paraná"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-25 09:18",
+      "fim": "2026-12-25 23:59",
+      "regioes": "Acre,Roraima,Rondônia,Amazonas,Mato Grosso"
     },
     {
       "titulo": "Chuvas Intensas",
@@ -288,6 +267,27 @@
       "inicio": "2026-12-26 00:00",
       "fim": "2026-12-26 23:59",
       "regioes": "Paraná,Santa Catarina,Rio Grande do Sul,São Paulo,Mato Grosso do Sul,Rio de Janeiro,Minas Gerais"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-26 00:00",
+      "fim": "2026-12-26 23:59",
+      "regioes": "Acre,Rondônia,Amazonas,Mato Grosso"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-26 00:00",
+      "fim": "2026-12-26 23:59",
+      "regioes": "Tocantins,Maranhão,Piauí,Ceará,Goiás,Mato Grosso,Bahia,Pará"
+    },
+    {
+      "titulo": "Chuvas Intensas",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-27 00:00",
+      "fim": "2026-12-27 23:59",
+      "regioes": "Amapá"
     }
   ],
   "populacao": {
