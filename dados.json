@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-26T12:36:15.002751+00:00",
+  "atualizado_em": "2026-12-27T12:37:51.406413+00:00",
   "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1) + Dicionário Aberto (palavra do dia) + Yahoo Finance (bolsas) + ANP (combustíveis) + loterias (API pública) + INMET (alertas) + INPE (queimadas) + CelesTrak/AMSAT (satélites) + NASA Exoplanet Archive (exoplaneta) + NASA/JPL SBDB (cometas) + Smithsonian GVP (vulcões) + ONU WPP 2024 (população, estimativa) + FreeToGame (jogos grátis)",
   "cotacoes": {
     "usd": 5.6492,
@@ -8,49 +8,37 @@
   },
   "noticias": [
     {
-      "titulo": "O que acontece no cérebro quando um dependente em apostas para de jogar: 'Eu suava, passava mal'",
-      "link": "https://www.bbc.com/portuguese/articles/cm1wrnj44jx8o?at_medium=RSS&at_campaign=rss",
+      "titulo": "O que é a Câmara dos Lordes que o governo do Reino Unido quer abolir após quase 7 séculos de história",
+      "link": "https://www.bbc.com/portuguese/articles/cmdxxyg0dvdwo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Incêndio em lar de idosos em Santa Catarina: seis das 14 vítimas são identificadas",
+      "titulo": "O gênio africano que, há mais de 2 mil anos, com um graveto, provou que a Terra é redonda",
+      "link": "https://www.bbc.com/portuguese/articles/cv988yer4y40o?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "Como Cuba se preparou por décadas para uma invasão dos EUA",
+      "link": "https://www.bbc.com/portuguese/articles/cr15535wkeq1o?at_medium=RSS&at_campaign=rss",
+      "fonte": "BBC Brasil"
+    },
+    {
+      "titulo": "Incêndio em lar de idosos em Santa Catarina: o que se sabe sobre a tragédia que deixou 14 mortos",
       "link": "https://www.bbc.com/portuguese/articles/cmx22y01ke2lo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "'Mais sombrio e engraçado': O que dizem fãs e críticos de Harry Potter sobre nova série",
-      "link": "https://www.bbc.com/portuguese/articles/cw4ggl9xj130o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Lula anuncia Kassab no Ministério das Cidades e Fátima Bezerra no das Mulheres: quem são os nomes que vão compor novo mandato do presidente",
+      "link": "https://www.bbc.com/portuguese/articles/cm1dvvqzze1qo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Por que jogadores brasileiros estão abandonando a arte dos apelidos no futebol",
-      "link": "https://www.bbc.com/portuguese/articles/cr899lzj70yno?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "O alerta vindo da China sobre caos econômico global por causa de lei dos EUA sobre chips",
-      "link": "https://www.bbc.com/portuguese/articles/c6n0081ekplpo?at_medium=RSS&at_campaign=rss",
-      "fonte": "BBC Brasil"
-    },
-    {
-      "titulo": "A menina que conseguiu que um jornal dos EUA afirmasse que o Papai Noel existe",
-      "link": "https://www.bbc.com/portuguese/articles/c6vggpn481gpo?at_medium=RSS&at_campaign=rss",
+      "titulo": "O mosaico de 2.400 anos encontrado em escola onde Aristóteles ensinou Alexandre, O Grande",
+      "link": "https://www.bbc.com/portuguese/articles/cm0ee1grrlw5o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     }
   ],
   "asteroides": [
-    {
-      "nome": "2026 YE1",
-      "quando": "2026-Dec-26 04:50",
-      "distancias_lua": 18.7,
-      "velocidade_km_s": 4.8
-    },
-    {
-      "nome": "2021 PF7",
-      "quando": "2026-Dec-26 19:18",
-      "distancias_lua": 15.5,
-      "velocidade_km_s": 7.7
-    },
     {
       "nome": "2026 YP",
       "quando": "2026-Dec-27 10:05",
@@ -82,10 +70,22 @@
       "velocidade_km_s": 11.9
     },
     {
+      "nome": "2026 YP2",
+      "quando": "2026-Dec-29 12:20",
+      "distancias_lua": 1.1,
+      "velocidade_km_s": 14.6
+    },
+    {
       "nome": "2026 XO9",
       "quando": "2026-Dec-30 05:40",
       "distancias_lua": 7.5,
       "velocidade_km_s": 10.5
+    },
+    {
+      "nome": "2026 XM6",
+      "quando": "2027-Jan-02 11:18",
+      "distancias_lua": 16.4,
+      "velocidade_km_s": 10.3
     }
   ],
   "megasena": {
@@ -109,63 +109,63 @@
       "titulo": "Christmas Time Is Here",
       "artista": "Vince Guaraldi Trio",
       "capa": "https://cdn-images.dzcdn.net/images/cover/5cc3c1cd98a322e406935358894a64f8/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1798289475~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=4ab07c7ac9f89f2cc7b86ef0c1f6945ebccafe8e25f43d89432f1fcc1195879f",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1798375972~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=c22af0ff49065bd6ed761cf05cdcd3a0b8a64d07eaf1348bb7e6ba11c94ef829",
       "link": "https://www.deezer.com/track/104271104"
     },
     {
       "titulo": "All I Want for Christmas Is You",
       "artista": "Mariah Carey",
       "capa": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1798289475~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=8bc1ac5ee387dfc0168d3141ce1b458edb69f3f95235b212aa2914ecb3efb58e",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1798375972~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=6f041f8c66a52a9ed6693f8a5f16ce2ee519bb333769c4d36d56276eb475d54d",
       "link": "https://www.deezer.com/track/62710442"
     },
     {
-      "titulo": "White Christmas",
-      "artista": "Bing Crosby",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/a2e07ccc38df189b4d90857dcdb2f419/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/f/b/c/0/fbcf8a35fa5631c173af1c2503af9268.mp3?hdnea=exp=1798289475~acl=/api/1/1/f/b/c/0/fbcf8a35fa5631c173af1c2503af9268.mp3*~data=user_id=0,application_id=42~hmac=fc76b20590292279818486d53232d64048744c3a1b2915259e8306a1b8857bd4",
-      "link": "https://www.deezer.com/track/788295"
-    },
-    {
-      "titulo": "Blue Christmas",
-      "artista": "Elvis Presley",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/28d30dd072caad8dd1090972c1b9c83e/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/f/b/8/0/fb8d05561687f67e868b8f4985451824.mp3?hdnea=exp=1798289475~acl=/api/1/1/f/b/8/0/fb8d05561687f67e868b8f4985451824.mp3*~data=user_id=0,application_id=42~hmac=4f7302db1fee93484cc4bc58500c3690fd5e743be8b34a6ae8dd8564240a605a",
-      "link": "https://www.deezer.com/track/1932779537"
+      "titulo": "Dracula (with JENNIE)",
+      "artista": "Tame Impala",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1798375972~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=89296177a244230c67152eba70d84c9d1ced7d69a79d0e98bc525942c7b376fd",
+      "link": "https://www.deezer.com/track/3818963601"
     },
     {
       "titulo": "Underneath the Tree",
       "artista": "Kelly Clarkson",
       "capa": "https://cdn-images.dzcdn.net/images/cover/221bebf384710c85bfc2eb6b6255f241/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3?hdnea=exp=1798289475~acl=/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3*~data=user_id=0,application_id=42~hmac=77508c09e49c04a2426dc5bf228e879fac500ea785c8fa0b83486f1bfea92852",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3?hdnea=exp=1798375972~acl=/api/1/1/6/7/3/0/673f769858145a1f88c7822c9f970d5a.mp3*~data=user_id=0,application_id=42~hmac=3dd8e1a13591ca27c6327a86889277a0f8707423dc821a4868bb42314e09a089",
       "link": "https://www.deezer.com/track/1119181232"
     },
     {
-      "titulo": "Merry Christmas Baby",
-      "artista": "Otis Redding",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/8de4e416ba6963510e9ed21b214ce611/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/d/9/0/3d914330178106e8e90150f07ffa6284.mp3?hdnea=exp=1798289475~acl=/api/1/1/3/d/9/0/3d914330178106e8e90150f07ffa6284.mp3*~data=user_id=0,application_id=42~hmac=2c948a18af90ab3058db1eec07bfe225e0e03b6a0e49170c7aa06d879f1aaa0e",
-      "link": "https://www.deezer.com/track/74663420"
+      "titulo": "Hey Skinny Santa!",
+      "artista": "JD McPherson",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/d71ac8d253ab1f0fbd14689ea7b4af7f/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/f/3/6/0/f3624fa93f3d79cf8ab21c0cc652f37a.mp3?hdnea=exp=1798375972~acl=/api/1/1/f/3/6/0/f3624fa93f3d79cf8ab21c0cc652f37a.mp3*~data=user_id=0,application_id=42~hmac=738f8815c0d8ca1bad40325d138ac0de098cb1f8196bbf2402cf572d2eaef86f",
+      "link": "https://www.deezer.com/track/555327612"
     },
     {
-      "titulo": "My Only Wish (This Year)",
-      "artista": "Britney Spears",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/947cd0164fc3b1d6e78aaa6bd47c6bac/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/a/a/8/0/aa8a342ba482ec1c08d1ea712141ca54.mp3?hdnea=exp=1798289475~acl=/api/1/1/a/a/8/0/aa8a342ba482ec1c08d1ea712141ca54.mp3*~data=user_id=0,application_id=42~hmac=8d8cf1fab221fd1a9758994fd7c3f0cd6d8e458d1a5a6fbcc916d64b021ef391",
-      "link": "https://www.deezer.com/track/1122164292"
+      "titulo": "Feliz Navidad",
+      "artista": "José Feliciano",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/0eb398ac6e1195c3812f45f45aae178c/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/7/e/d/0/7ed906a1a2a4d03047c38a45e03cb3c2.mp3?hdnea=exp=1798375972~acl=/api/1/1/7/e/d/0/7ed906a1a2a4d03047c38a45e03cb3c2.mp3*~data=user_id=0,application_id=42~hmac=4e0fbad29f94c407176c0563d5b99e14c66f0fdc2f4567f1fed94c0268f30ecd",
+      "link": "https://www.deezer.com/track/991049"
     },
     {
-      "titulo": "Little Drummer Boy",
-      "artista": "Low",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/88453519806816c324caff0b5f29f455/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3?hdnea=exp=1798289475~acl=/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3*~data=user_id=0,application_id=42~hmac=bcdbf1f8009571ed48080eb900966f387e4a6199ac75e876986daaa47c9ac951",
-      "link": "https://www.deezer.com/track/62319715"
+      "titulo": "Step Into Christmas (Remastered 1995)",
+      "artista": "Elton John",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/4645b72275fc902d8f2ee5d298bcfac0/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/a/c/7/0/ac74389a360e2b25f7d00e856502b4a7.mp3?hdnea=exp=1798375972~acl=/api/1/1/a/c/7/0/ac74389a360e2b25f7d00e856502b4a7.mp3*~data=user_id=0,application_id=42~hmac=c318add0a98f116390e3e1b81e131cee75edb1cba2cb9ed208346f32a27d728c",
+      "link": "https://www.deezer.com/track/1124124"
+    },
+    {
+      "titulo": "Christmas Eve / Sarajevo 12/24 (Instrumental)",
+      "artista": "Trans-Siberian Orchestra",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/ba1848b8b13c11c6c4ae028dbd419428/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/9/d/0/49d10c9ab26907d8827060e7f934eda1.mp3?hdnea=exp=1798375972~acl=/api/1/1/4/9/d/0/49d10c9ab26907d8827060e7f934eda1.mp3*~data=user_id=0,application_id=42~hmac=7b1e57b0581621f405e1f140b87c11c8755801ea212264d235afa04e6f91b939",
+      "link": "https://www.deezer.com/track/14615458"
     }
   ],
   "animes": [],
   "palavra_dia": {
-    "palavra": "rematado",
-    "definicao": "Encimado, sobreposto.",
+    "palavra": "gastrite",
+    "definicao": "Inflamação da membrana do estômago.",
     "fonte": "Dicionário Aberto"
   },
   "bolsas": [
@@ -220,74 +220,74 @@
   },
   "alertas_inmet": [
     {
-      "titulo": "Baixa Umidade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-23 10:00",
-      "fim": "2026-12-28 22:00",
-      "regioes": "Ceará,Bahia,Rio Grande do Norte,Piauí,Pernambuco,Maranhão,Alagoas,Paraíba,Minas Gerais,Goiás,Sergipe,Tocantins"
-    },
-    {
-      "titulo": "Baixa Umidade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-23 10:00",
-      "fim": "2026-12-28 22:00",
-      "regioes": "Ceará,Bahia,Rio Grande do Norte,Piauí,Pernambuco,Maranhão,Alagoas,Paraíba,Minas Gerais,Goiás,Sergipe,Tocantins"
-    },
-    {
       "titulo": "Tempestade",
       "severidade": "Perigo Potencial",
-      "inicio": "2026-12-26 00:00",
-      "fim": "2026-12-26 23:59",
-      "regioes": "Tocantins,Maranhão,Piauí,Ceará,Goiás,Mato Grosso,Bahia,Pará"
+      "inicio": "2026-12-27 08:55",
+      "fim": "2026-12-27 23:59",
+      "regioes": "Paraná,Santa Catarina,Mato Grosso do Sul,Rio Grande do Sul,São Paulo,Mato Grosso"
     },
     {
-      "titulo": "Tempestade",
+      "titulo": "Baixa Umidade",
       "severidade": "Perigo Potencial",
-      "inicio": "2026-12-26 00:00",
-      "fim": "2026-12-26 23:59",
+      "inicio": "2026-12-27 09:05",
+      "fim": "2026-12-29 18:00",
+      "regioes": "Goiás,Minas Gerais,Ceará,Bahia,Rio Grande do Norte,Piauí,Pernambuco,Alagoas,Paraíba,São Paulo,Maranhão,Mato Grosso do Sul,Sergipe,Tocantins,Distrito Federal"
+    },
+    {
+      "titulo": "Baixa Umidade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-27 09:05",
+      "fim": "2026-12-29 18:00",
+      "regioes": "Goiás,Minas Gerais,Ceará,Bahia,Rio Grande do Norte,Piauí,Pernambuco,Alagoas,Paraíba,São Paulo,Maranhão,Mato Grosso do Sul,Sergipe,Tocantins,Distrito Federal"
+    },
+    {
+      "titulo": "Chuvas Intensas",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-27 09:10",
+      "fim": "2026-12-29 23:59",
       "regioes": "Acre,Rondônia,Amazonas,Mato Grosso"
     },
     {
       "titulo": "Chuvas Intensas",
       "severidade": "Perigo Potencial",
-      "inicio": "2026-12-26 00:00",
-      "fim": "2026-12-26 23:59",
-      "regioes": "Amapá"
+      "inicio": "2026-12-27 09:10",
+      "fim": "2026-12-29 23:59",
+      "regioes": "Acre,Rondônia,Amazonas,Mato Grosso"
     },
     {
       "titulo": "Tempestade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-26 08:15",
-      "fim": "2026-12-26 23:59",
-      "regioes": "Paraná,Santa Catarina,Rio Grande do Sul,São Paulo,Mato Grosso do Sul,Minas Gerais,Mato Grosso,Rio de Janeiro,Goiás"
-    },
-    {
-      "titulo": "Chuvas Intensas",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-27 00:00",
-      "fim": "2026-12-27 23:59",
-      "regioes": "Amapá"
-    },
-    {
-      "titulo": "Tempestade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-27 00:00",
-      "fim": "2026-12-27 23:59",
-      "regioes": "Acre,Amazonas,Rondônia"
-    },
-    {
-      "titulo": "Tempestade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-27 00:00",
-      "fim": "2026-12-27 23:59",
-      "regioes": "Goiás,Minas Gerais,Paraná,Santa Catarina,Pará,Tocantins,Maranhão,São Paulo,Mato Grosso,Mato Grosso do Sul,Rio Grande do Sul,Piauí,Rio de Janeiro,Bahia"
-    },
-    {
-      "titulo": "Chuvas Intensas",
       "severidade": "Perigo Potencial",
       "inicio": "2026-12-28 00:00",
-      "fim": "2026-12-28 23:59",
+      "fim": "2026-12-29 23:59",
+      "regioes": "Paraná,Santa Catarina,Rio Grande do Sul,Mato Grosso do Sul,São Paulo"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-30 00:00",
+      "fim": "2026-12-30 23:59",
+      "regioes": "Rio Grande do Sul"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-30 00:00",
+      "fim": "2026-12-30 23:59",
+      "regioes": "Acre,Amazonas,Roraima"
+    },
+    {
+      "titulo": "Chuvas Intensas",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-30 00:00",
+      "fim": "2026-12-30 23:59",
       "regioes": "Amapá"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-30 00:00",
+      "fim": "2026-12-30 23:59",
+      "regioes": "Tocantins,Pará,Mato Grosso,Maranhão,Piauí,Bahia"
     }
   ],
   "populacao": {
