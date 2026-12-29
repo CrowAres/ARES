@@ -1,61 +1,49 @@
 {
-  "atualizado_em": "2026-12-28T12:47:35.861871+00:00",
+  "atualizado_em": "2026-12-29T12:46:12.771741+00:00",
   "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1) + Dicionário Aberto (palavra do dia) + Yahoo Finance (bolsas) + ANP (combustíveis) + loterias (API pública) + INMET (alertas) + INPE (queimadas) + CelesTrak/AMSAT (satélites) + NASA Exoplanet Archive (exoplaneta) + NASA/JPL SBDB (cometas) + Smithsonian GVP (vulcões) + ONU WPP 2024 (população, estimativa) + FreeToGame (jogos grátis)",
   "cotacoes": {
-    "usd": 5.6492,
-    "eur": 6.0418,
-    "gbp": 7.2168
+    "usd": 5.6777,
+    "eur": 6.0621,
+    "gbp": 7.2567
   },
   "noticias": [
     {
-      "titulo": "Por que EUA bombardearam Cuba agora e o que já se sabe sobre objetivos de Trump",
-      "link": "https://www.bbc.com/portuguese/articles/cqvggmlk7mm4o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Como Rússia e China podem se beneficiar de ataque dos EUA a Cuba",
+      "link": "https://www.bbc.com/portuguese/articles/cjqlldq7wnqko?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Governo Lula condena ataque dos EUA a Cuba e fala em 'violação do direito internacional'; repercussão",
-      "link": "https://www.bbc.com/portuguese/articles/cqx22m7ne741o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Qual a capacidade militar de Cuba? O que especialistas dizem sobre drones cubanos",
+      "link": "https://www.bbc.com/portuguese/articles/cm700e4z1l14o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "O que pode acontecer após 'ataque de precisão' dos EUA contra Cuba",
-      "link": "https://www.bbc.com/portuguese/articles/cj3vvpyq2r0do?at_medium=RSS&at_campaign=rss",
+      "titulo": "A morte misteriosa de jovem de 19 anos que inspirou um dos 'livros do ano'",
+      "link": "https://www.bbc.com/portuguese/articles/cxvggp801lv5o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "A linha do tempo da rivalidade entre Cuba e EUA: revolução comunista, ameaça nuclear e embargo econômico",
-      "link": "https://www.bbc.com/portuguese/articles/cqm223rk5574o?at_medium=RSS&at_campaign=rss",
+      "titulo": "7 das maiores descobertas científicas de 2026 — e uma revelação exclusiva",
+      "link": "https://www.bbc.com/portuguese/articles/c67881912d9eo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Como Cuba se preparou por décadas para uma invasão dos EUA",
-      "link": "https://www.bbc.com/portuguese/articles/cr15535wkeq1o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Trump conseguirá mudar regime de Cuba com bombardeios?",
+      "link": "https://www.bbc.com/portuguese/articles/ckqxx0rjz4z7o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Jogadora de futebol de areia e outros brasileiros voltam ao Brasil em acordo que extraditou suposto espião russo",
-      "link": "https://www.bbc.com/portuguese/articles/cr622qg2371xo?at_medium=RSS&at_campaign=rss",
+      "titulo": "Governo Lula faz reunião de emergência sobre Cuba e calcula riscos na reação a ataque dos EUA",
+      "link": "https://www.bbc.com/portuguese/articles/cqj991m8p4elo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     }
   ],
   "asteroides": [
     {
-      "nome": "2024 XH2",
-      "quando": "2026-Dec-28 06:47",
-      "distancias_lua": 16.1,
-      "velocidade_km_s": 8.4
-    },
-    {
-      "nome": "2026 XD5",
-      "quando": "2026-Dec-28 08:19",
-      "distancias_lua": 14.9,
-      "velocidade_km_s": 6.6
-    },
-    {
-      "nome": "2026 YS2",
-      "quando": "2026-Dec-28 20:02",
-      "distancias_lua": 13.1,
-      "velocidade_km_s": 12.5
+      "nome": "2026 YW2",
+      "quando": "2026-Dec-29 06:31",
+      "distancias_lua": 17.3,
+      "velocidade_km_s": 14.1
     },
     {
       "nome": "2026 YS1",
@@ -65,7 +53,7 @@
     },
     {
       "nome": "2026 YP2",
-      "quando": "2026-Dec-29 12:22",
+      "quando": "2026-Dec-29 12:24",
       "distancias_lua": 1.1,
       "velocidade_km_s": 14.6
     },
@@ -86,6 +74,18 @@
       "quando": "2027-Jan-03 15:39",
       "distancias_lua": 2.2,
       "velocidade_km_s": 7.2
+    },
+    {
+      "nome": "2026 YX2",
+      "quando": "2027-Jan-03 20:58",
+      "distancias_lua": 7.5,
+      "velocidade_km_s": 7.4
+    },
+    {
+      "nome": "2026 YM",
+      "quando": "2027-Jan-04 23:33",
+      "distancias_lua": 17.6,
+      "velocidade_km_s": 6.8
     }
   ],
   "megasena": {
@@ -109,100 +109,100 @@
       "titulo": "Dracula (with JENNIE)",
       "artista": "Tame Impala",
       "capa": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1798462957~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=e2b29e5c95677b7f16f7f66ca772946f3c43d089eae632bfb3c1ffff05e84698",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1798549273~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=2fdb5a38433705a5dc0f6e56d30490b53ad2e2e414a31a08159ecd914790010f",
       "link": "https://www.deezer.com/track/3818963601"
+    },
+    {
+      "titulo": "Boston",
+      "artista": "STELLA LEFTY",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/66d6baca9df5092af22a710ce10d39cf/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/a/d/f/0/adf281db3129088dd0e88c58e64a3ca3.mp3?hdnea=exp=1798549273~acl=/api/1/1/a/d/f/0/adf281db3129088dd0e88c58e64a3ca3.mp3*~data=user_id=0,application_id=42~hmac=790cd0f380d3cf6402dbe308a991e0372b91c39cc5e58c589fa7bd0dd650c7eb",
+      "link": "https://www.deezer.com/track/3895241341"
     },
     {
       "titulo": "Christmas Time Is Here",
       "artista": "Vince Guaraldi Trio",
       "capa": "https://cdn-images.dzcdn.net/images/cover/5cc3c1cd98a322e406935358894a64f8/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1798462957~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=e571b4de753098d1482dc484b673856b6ba3529a3cf08128ee25c349666d07d2",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1798549273~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=fc64722de2f6e4b9a42a1e96f441b441bfca95aa631e65e421bd55b19c80f2e2",
       "link": "https://www.deezer.com/track/104271104"
     },
     {
       "titulo": "All I Want for Christmas Is You",
       "artista": "Mariah Carey",
       "capa": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1798462957~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=4a079a9a74fd6395a27307fa09d1b16d89ddc6d79601ece7549ad369c9d23a14",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3?hdnea=exp=1798549273~acl=/api/1/1/3/3/a/0/33a49805b18ab6839be984c716925c97.mp3*~data=user_id=0,application_id=42~hmac=441769e2276f546fde931fb47725cb258a668d23a14641107b79654ecbc43e66",
       "link": "https://www.deezer.com/track/62710442"
     },
     {
-      "titulo": "Boston",
-      "artista": "STELLA LEFTY",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/66d6baca9df5092af22a710ce10d39cf/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/a/d/f/0/adf281db3129088dd0e88c58e64a3ca3.mp3?hdnea=exp=1798462957~acl=/api/1/1/a/d/f/0/adf281db3129088dd0e88c58e64a3ca3.mp3*~data=user_id=0,application_id=42~hmac=d3cd97ad3109f92163744939212032f1859988ce1c210c8394e37676ac927010",
-      "link": "https://www.deezer.com/track/3895241341"
+      "titulo": "Please Come Home for Christmas (2013 Remaster)",
+      "artista": "Eagles",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/8865ea11feb44503b118ea4c2021b321/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/a/b/0/3ab3adf66e9a9c983bd13fc1b0f7f54d.mp3?hdnea=exp=1798549273~acl=/api/1/1/3/a/b/0/3ab3adf66e9a9c983bd13fc1b0f7f54d.mp3*~data=user_id=0,application_id=42~hmac=d23366432d0f95d6c50ca38b91a62175acefcbeb790e093cc807c6ae2eca47bd",
+      "link": "https://www.deezer.com/track/68099545"
+    },
+    {
+      "titulo": "Choosin' Texas",
+      "artista": "Ella Langley",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/749ad2ad7609ec768e342bec41078095/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/5/b/5/0/5b539e49bdb2bbf9dd4bc00361ed7ca9.mp3?hdnea=exp=1798549273~acl=/api/1/1/5/b/5/0/5b539e49bdb2bbf9dd4bc00361ed7ca9.mp3*~data=user_id=0,application_id=42~hmac=e7ab3dbce3929f99bc10510538f33403ac4899d7595e3221c6bb6a21b25ea493",
+      "link": "https://www.deezer.com/track/3602074142"
     },
     {
       "titulo": "Little Drummer Boy",
       "artista": "Low",
       "capa": "https://cdn-images.dzcdn.net/images/cover/88453519806816c324caff0b5f29f455/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3?hdnea=exp=1798462957~acl=/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3*~data=user_id=0,application_id=42~hmac=1f8e5cbdbc20b7ee06e02d13334005ac8a953ab9fed886ba9e9a511507f2cf7d",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3?hdnea=exp=1798549273~acl=/api/1/1/1/5/6/0/1569120b81341151f9b27950c265254f.mp3*~data=user_id=0,application_id=42~hmac=4be47cc7f3387ee47d9cf6d467f8bdbbdaffe26558b80e3d58b430969675b3fa",
       "link": "https://www.deezer.com/track/62319715"
-    },
-    {
-      "titulo": "Blue Christmas",
-      "artista": "Elvis Presley",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/41d697e958d3c3d13b8aff7faeddae9d/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/d/5/0/1d543e532fc77d5abb9c601cc80b9889.mp3?hdnea=exp=1798462957~acl=/api/1/1/1/d/5/0/1d543e532fc77d5abb9c601cc80b9889.mp3*~data=user_id=0,application_id=42~hmac=1f0339b418ce001199af83b2279f9c213482753af5cccefa95b57249377fa9d6",
-      "link": "https://www.deezer.com/track/69070914"
-    },
-    {
-      "titulo": "Carol of the Bells (From \"Home Alone\" Soundtrack)",
-      "artista": "John Williams",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/4149242a41a6ed4390bfa9819c72949d/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3?hdnea=exp=1798462957~acl=/api/1/1/4/2/c/0/42c3fc0c67fd8df7ba0af5761755f206.mp3*~data=user_id=0,application_id=42~hmac=8cd96d733d47308902eefe53a20f2c08c46b4948bc13e371b49387f42297a763",
-      "link": "https://www.deezer.com/track/110148756"
     },
     {
       "titulo": "Step Into Christmas (Remastered 1995)",
       "artista": "Elton John",
       "capa": "https://cdn-images.dzcdn.net/images/cover/4645b72275fc902d8f2ee5d298bcfac0/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/a/c/7/0/ac74389a360e2b25f7d00e856502b4a7.mp3?hdnea=exp=1798462957~acl=/api/1/1/a/c/7/0/ac74389a360e2b25f7d00e856502b4a7.mp3*~data=user_id=0,application_id=42~hmac=8a07be2cefc1389b84db34ce6f26cef364a1aac9e373f7ecfbc9a2edbe9efe46",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/a/c/7/0/ac74389a360e2b25f7d00e856502b4a7.mp3?hdnea=exp=1798549273~acl=/api/1/1/a/c/7/0/ac74389a360e2b25f7d00e856502b4a7.mp3*~data=user_id=0,application_id=42~hmac=06f3cab385995d93d1823cc6986fc09e3a62175f2481e048527c80d66f0dfcc0",
       "link": "https://www.deezer.com/track/1124124"
     }
   ],
   "animes": [],
   "palavra_dia": {
-    "palavra": "corágicos",
-    "definicao": "Monumentos que, entre os Gregos, se erguiam aos mestres de coro, premiados.",
+    "palavra": "tira-teimas",
+    "definicao": "Objecto, com que se castigam crianças ou teimosos.",
     "fonte": "Dicionário Aberto"
   },
   "bolsas": [
     {
       "nome": "Ibovespa",
       "simbolo": "^BVSP",
-      "valor": 166987.44,
-      "variacao_pct": 0.63,
-      "data": "2026-12-23"
+      "valor": 166996.88,
+      "variacao_pct": 0.01,
+      "data": "2026-12-28"
     },
     {
       "nome": "S&P 500",
       "simbolo": "^GSPC",
-      "valor": 7430.93,
-      "variacao_pct": 0.71,
-      "data": "2026-12-24"
+      "valor": 7418.97,
+      "variacao_pct": -0.16,
+      "data": "2026-12-28"
     },
     {
       "nome": "Nasdaq",
       "simbolo": "^IXIC",
-      "valor": 25187.15,
-      "variacao_pct": 0.63,
-      "data": "2026-12-24"
+      "valor": 25090.63,
+      "variacao_pct": -0.38,
+      "data": "2026-12-28"
     },
     {
       "nome": "Dow Jones",
       "simbolo": "^DJI",
-      "valor": 50539.15,
-      "variacao_pct": 0.86,
-      "data": "2026-12-24"
+      "valor": 50481.92,
+      "variacao_pct": -0.11,
+      "data": "2026-12-28"
     },
     {
       "nome": "Euro Stoxx 50",
       "simbolo": "^STOXX50E",
-      "valor": 6256.04,
-      "variacao_pct": 0.23,
-      "data": "2026-12-28"
+      "valor": 6296.69,
+      "variacao_pct": 0.1,
+      "data": "2026-12-29"
     }
   ],
   "combustiveis": {
@@ -219,34 +219,6 @@
     "fonte": "ANP — Levantamento de Preços de Combustíveis (média nacional da semana; diesel S10)"
   },
   "alertas_inmet": [
-    {
-      "titulo": "Tempestade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-28 00:00",
-      "fim": "2026-12-28 23:59",
-      "regioes": "Paraná,Santa Catarina,Rio Grande do Sul,Mato Grosso do Sul,São Paulo"
-    },
-    {
-      "titulo": "Chuvas Intensas",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-28 10:00",
-      "fim": "2026-12-28 23:59",
-      "regioes": "Acre,Amazonas,Mato Grosso,Rondônia,Pará"
-    },
-    {
-      "titulo": "Baixa Umidade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-28 10:00",
-      "fim": "2026-12-28 21:00",
-      "regioes": "Ceará,Bahia,Piauí,Pernambuco,Alagoas,Paraíba,Espírito Santo,Rio Grande do Norte,Minas Gerais,Maranhão,Sergipe,Tocantins"
-    },
-    {
-      "titulo": "Chuvas Intensas",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-29 00:00",
-      "fim": "2026-12-29 23:59",
-      "regioes": "Amapá"
-    },
     {
       "titulo": "Chuvas Intensas",
       "severidade": "Perigo Potencial",
@@ -269,18 +241,11 @@
       "regioes": "Santa Catarina,Rio Grande do Sul,Paraná,Mato Grosso do Sul"
     },
     {
-      "titulo": "Tempestade",
+      "titulo": "Baixa Umidade",
       "severidade": "Perigo Potencial",
-      "inicio": "2026-12-30 00:00",
-      "fim": "2026-12-30 23:59",
-      "regioes": "Acre,Amazonas,Roraima"
-    },
-    {
-      "titulo": "Chuvas Intensas",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-30 00:00",
-      "fim": "2026-12-30 23:59",
-      "regioes": "Amapá"
+      "inicio": "2026-12-29 10:00",
+      "fim": "2026-12-29 21:00",
+      "regioes": "Ceará,Bahia,Piauí,Pernambuco,Minas Gerais,Alagoas,Paraíba,Espírito Santo,Goiás,Rio Grande do Norte,Maranhão,Tocantins,Distrito Federal,Sergipe"
     },
     {
       "titulo": "Tempestade",
@@ -288,6 +253,41 @@
       "inicio": "2026-12-30 00:00",
       "fim": "2026-12-30 23:59",
       "regioes": "Santa Catarina,Rio Grande do Sul,Paraná,Mato Grosso do Sul"
+    },
+    {
+      "titulo": "Chuvas Intensas",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-30 00:00",
+      "fim": "2026-12-30 23:59",
+      "regioes": "Acre,Amazonas,Roraima"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-30 00:00",
+      "fim": "2026-12-31 23:59",
+      "regioes": "Tocantins,Pará,Mato Grosso,Goiás"
+    },
+    {
+      "titulo": "Baixa Umidade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-30 10:00",
+      "fim": "2026-12-30 21:00",
+      "regioes": "Goiás,Minas Gerais,Ceará,Bahia,Paraná,Rio Grande do Norte,Piauí,São Paulo,Pernambuco,Maranhão,Alagoas,Paraíba,Mato Grosso do Sul,Mato Grosso,Tocantins,Distrito Federal,Sergipe"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2026-12-31 00:00",
+      "fim": "2026-12-31 23:59",
+      "regioes": "Santa Catarina,Rio Grande do Sul,Paraná"
+    },
+    {
+      "titulo": "Tempestade",
+      "severidade": "Perigo",
+      "inicio": "2026-12-29 08:45",
+      "fim": "2026-12-29 23:59",
+      "regioes": "Rio Grande do Sul,Santa Catarina"
     }
   ],
   "populacao": {
