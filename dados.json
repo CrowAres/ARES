@@ -1,44 +1,56 @@
 {
-  "atualizado_em": "2026-12-31T12:44:11.394281+00:00",
+  "atualizado_em": "2027-01-01T12:43:27.287159+00:00",
   "fonte": "Frankfurter (cotações) + BBC Brasil (manchetes) + NASA/JPL (asteroides) + Open Notify (pessoas no espaço) + Mega-Sena (API pública) + NOAA (CO2) + Deezer (músicas) + Jikan (animes) + Jolpica-F1 (Fórmula 1) + Dicionário Aberto (palavra do dia) + Yahoo Finance (bolsas) + ANP (combustíveis) + loterias (API pública) + INMET (alertas) + INPE (queimadas) + CelesTrak/AMSAT (satélites) + NASA Exoplanet Archive (exoplaneta) + NASA/JPL SBDB (cometas) + Smithsonian GVP (vulcões) + ONU WPP 2024 (população, estimativa) + FreeToGame (jogos grátis)",
   "cotacoes": {
-    "usd": 5.6718,
-    "eur": 6.0104,
-    "gbp": 7.2026
+    "usd": 5.7177,
+    "eur": 6.0522,
+    "gbp": 7.2656
   },
   "noticias": [
     {
-      "titulo": "'Em Cuba, quem manda não é um homem só': partido, militares e família Castro sob pressão máxima dos EUA",
-      "link": "https://www.bbc.com/portuguese/articles/cmy44l7llv49o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Como a América Latina volta a se dividir por causa dos EUA e de Cuba",
+      "link": "https://www.bbc.com/portuguese/articles/cr1eeg8p91xjo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "'Concordar que estou cansada seria concordar que estou cansada de viver', diz Marina após ser preterida por Lula",
-      "link": "https://www.bbc.com/portuguese/articles/c64gg9km0pkxo?at_medium=RSS&at_campaign=rss",
+      "titulo": "Por que, a partir desta sexta, quem completar 18 anos nunca mais poderá comprar cigarros no Reino Unido",
+      "link": "https://www.bbc.com/portuguese/articles/cqy775d25yy6o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Como escolhas de Lula para ministérios posicionam peças para sua sucessão",
-      "link": "https://www.bbc.com/portuguese/articles/cmwy0wrgengjo?at_medium=RSS&at_campaign=rss",
+      "titulo": "Diógenes, goleiro do Santos morto em acidente de lancha, é velado por familiares",
+      "link": "https://www.bbc.com/portuguese/articles/cqpvv4ge2v9yo?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Lula completa lista de ministros de seu novo mandato; confira nomes",
-      "link": "https://www.bbc.com/portuguese/articles/cm1dvvqzze1qo?at_medium=RSS&at_campaign=rss",
+      "titulo": "Por que gostamos tanto de resoluções de Ano Novo (e como fazer as suas passarem de janeiro)",
+      "link": "https://www.bbc.com/portuguese/articles/c674431nxee3o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "Fim do mundo? Por que alguns especialistas estão preocupados — e outros não",
-      "link": "https://www.bbc.com/portuguese/articles/crgqq9xz2zpeo?at_medium=RSS&at_campaign=rss",
+      "titulo": "O que aprendi ao analisar 26 mil arrependimentos de pessoas ao redor do mundo —  e as lições para ter um 2027 melhor",
+      "link": "https://www.bbc.com/portuguese/articles/cqdrrgmjnk82o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     },
     {
-      "titulo": "A química que fornece as cores dos fogos de artifício do Ano Novo",
-      "link": "https://www.bbc.com/portuguese/articles/c68jj0zx41x0o?at_medium=RSS&at_campaign=rss",
+      "titulo": "Bebeu na festa de Ano Novo? O que comer para evitar a ressaca",
+      "link": "https://www.bbc.com/portuguese/articles/crx22y42ljx3o?at_medium=RSS&at_campaign=rss",
       "fonte": "BBC Brasil"
     }
   ],
   "asteroides": [
+    {
+      "nome": "2026 YM3",
+      "quando": "2027-Jan-02 05:10",
+      "distancias_lua": 1.6,
+      "velocidade_km_s": 7.3
+    },
+    {
+      "nome": "2026 YT3",
+      "quando": "2027-Jan-02 09:59",
+      "distancias_lua": 7.3,
+      "velocidade_km_s": 6.0
+    },
     {
       "nome": "2026 XM6",
       "quando": "2027-Jan-02 11:18",
@@ -70,22 +82,10 @@
       "velocidade_km_s": 2.7
     },
     {
-      "nome": "2026 YK3",
-      "quando": "2027-Jan-08 22:00",
-      "distancias_lua": 13.0,
-      "velocidade_km_s": 15.8
-    },
-    {
-      "nome": "2014 BP",
-      "quando": "2027-Jan-13 15:43",
-      "distancias_lua": 8.6,
-      "velocidade_km_s": 10.4
-    },
-    {
-      "nome": "2024 RR14",
-      "quando": "2027-Jan-13 19:24",
-      "distancias_lua": 8.4,
-      "velocidade_km_s": 8.0
+      "nome": "2026 YS3",
+      "quando": "2027-Jan-05 06:01",
+      "distancias_lua": 3.3,
+      "velocidade_km_s": 3.8
     }
   ],
   "megasena": {
@@ -109,63 +109,63 @@
       "titulo": "Dracula (with JENNIE)",
       "artista": "Tame Impala",
       "capa": "https://cdn-images.dzcdn.net/images/cover/b868399da682f34dcd7d98af1c0de80b/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1798721952~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=0c097ac5788e26769443e63f4fe3121c7d41645bea3e0dad1325b45bf3968af4",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3?hdnea=exp=1798808308~acl=/api/1/1/6/2/5/0/6254df268039f4200674df6d63701e33.mp3*~data=user_id=0,application_id=42~hmac=3acc4c410127ef2dee7de8c6c4fe7d8c8be032e2e89d39b53d932f59a17b2c8a",
       "link": "https://www.deezer.com/track/3818963601"
     },
     {
       "titulo": "Boston",
       "artista": "STELLA LEFTY",
       "capa": "https://cdn-images.dzcdn.net/images/cover/66d6baca9df5092af22a710ce10d39cf/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/a/d/f/0/adf281db3129088dd0e88c58e64a3ca3.mp3?hdnea=exp=1798721952~acl=/api/1/1/a/d/f/0/adf281db3129088dd0e88c58e64a3ca3.mp3*~data=user_id=0,application_id=42~hmac=0041aad7bfbe3c5ca7685a676bdd0715efa37ff87d6f53de93cb20f17a143fa8",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/a/d/f/0/adf281db3129088dd0e88c58e64a3ca3.mp3?hdnea=exp=1798808308~acl=/api/1/1/a/d/f/0/adf281db3129088dd0e88c58e64a3ca3.mp3*~data=user_id=0,application_id=42~hmac=bebd9530f63515e5744cd5dc635ddda7f60f3ac326f0b8fb5acdd049bdb633ab",
       "link": "https://www.deezer.com/track/3895241341"
     },
     {
       "titulo": "Choosin' Texas",
       "artista": "Ella Langley",
       "capa": "https://cdn-images.dzcdn.net/images/cover/749ad2ad7609ec768e342bec41078095/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/5/b/5/0/5b539e49bdb2bbf9dd4bc00361ed7ca9.mp3?hdnea=exp=1798721952~acl=/api/1/1/5/b/5/0/5b539e49bdb2bbf9dd4bc00361ed7ca9.mp3*~data=user_id=0,application_id=42~hmac=88d837f434de1ddc264cd6209c09224bf7c88e9e7afb48006b021226590b55c7",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/5/b/5/0/5b539e49bdb2bbf9dd4bc00361ed7ca9.mp3?hdnea=exp=1798808308~acl=/api/1/1/5/b/5/0/5b539e49bdb2bbf9dd4bc00361ed7ca9.mp3*~data=user_id=0,application_id=42~hmac=f0b63c2254808b2a9cb4fba2a779120873890418dce47e4fbe2f727a28083944",
       "link": "https://www.deezer.com/track/3602074142"
     },
     {
-      "titulo": "Should I Stay or Should I Go (Remastered)",
-      "artista": "The Clash",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/feca97420dd6f5679e7cae61d6d22438/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/f/c/7/0/fc7cd3b3f9be23f6c6c27ec85a90f015.mp3?hdnea=exp=1798721952~acl=/api/1/1/f/c/7/0/fc7cd3b3f9be23f6c6c27ec85a90f015.mp3*~data=user_id=0,application_id=42~hmac=7aae56d5818053abc52c4cbfb9723e154afe48e7a3dced7e4fb41b0d40e13fa7",
-      "link": "https://www.deezer.com/track/69505566"
+      "titulo": "Nicole Kidman",
+      "artista": "ADÉLA",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/68502d8730fa4ce6a41e2cb4db6d2fb7/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/8/b/0/08b2e904ad326e673ddbe32c9467a433.mp3?hdnea=exp=1798808308~acl=/api/1/1/0/8/b/0/08b2e904ad326e673ddbe32c9467a433.mp3*~data=user_id=0,application_id=42~hmac=7d93d87f010eeefdcd1c941126983d3eba6bedf4b00bf1c274a5a0c70cedb966",
+      "link": "https://www.deezer.com/track/4250696681"
     },
     {
-      "titulo": "Stargazing",
-      "artista": "Myles Smith",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/eaf89238495473e9d78eb75e7a181322/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/5/3/b/0/53b080b7cc52b2376bac4e860f748dfe.mp3?hdnea=exp=1798721952~acl=/api/1/1/5/3/b/0/53b080b7cc52b2376bac4e860f748dfe.mp3*~data=user_id=0,application_id=42~hmac=a30a23b811fe6c313d5bbc045d00e51fee9952fa700f44e27efb7ccfb3c28ed5",
-      "link": "https://www.deezer.com/track/2758844701"
+      "titulo": "Be By You",
+      "artista": "Luke Combs",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/644133900f1391ee0a7e8f84c6572e3a/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/b/5/8/0/b58580a32733aba96b46ee637030ab0a.mp3?hdnea=exp=1798808308~acl=/api/1/1/b/5/8/0/b58580a32733aba96b46ee637030ab0a.mp3*~data=user_id=0,application_id=42~hmac=ce3e4f19adfba9e17776d8c9b807021b5d7dbfcd038aae91303a72a03f131407",
+      "link": "https://www.deezer.com/track/3838327301"
     },
     {
-      "titulo": "The Vacation Song",
-      "artista": "Kacey Musgraves",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/38e66150f5fd45c959d5395f7dad509c/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/3/c/7/0/3c7bed631ed11641318c65a926648463.mp3?hdnea=exp=1798721952~acl=/api/1/1/3/c/7/0/3c7bed631ed11641318c65a926648463.mp3*~data=user_id=0,application_id=42~hmac=e0af14b393c6dce1a6df15dd5ffd15d0feedfd7d57358393a222c8b3f58a469b",
-      "link": "https://www.deezer.com/track/4351246982"
-    },
-    {
-      "titulo": "Christmas Time Is Here",
-      "artista": "Vince Guaraldi Trio",
-      "capa": "https://cdn-images.dzcdn.net/images/cover/5cc3c1cd98a322e406935358894a64f8/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3?hdnea=exp=1798721952~acl=/api/1/1/0/f/9/0/0f99f719b6d612fd5f2739076c9371ca.mp3*~data=user_id=0,application_id=42~hmac=f8e2434c1f05e4222e63afa677e902fabbde6b728fe0400315c0e55bedbdfeb9",
-      "link": "https://www.deezer.com/track/104271104"
+      "titulo": "Stop The Wedding!",
+      "artista": "Ashe",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/556af4b24a45d8fd6912014d706ff7d4/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/f/d/4/0/fd4a7e3a7a9e9d7b98ea79a9eeb260f4.mp3?hdnea=exp=1798808308~acl=/api/1/1/f/d/4/0/fd4a7e3a7a9e9d7b98ea79a9eeb260f4.mp3*~data=user_id=0,application_id=42~hmac=0cfc193c985121529a0b544cc645d6be00b5d85f95801a2402a37402370f9d8b",
+      "link": "https://www.deezer.com/track/4209416002"
     },
     {
       "titulo": "Earrings",
       "artista": "Malcolm Todd",
       "capa": "https://cdn-images.dzcdn.net/images/cover/bee99e8730b8fb1ad941bbe2607a5a99/56x56-000000-80-0-0.jpg",
-      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/8/8/f/0/88f37ab16f11119f49255801bed00962.mp3?hdnea=exp=1798721952~acl=/api/1/1/8/8/f/0/88f37ab16f11119f49255801bed00962.mp3*~data=user_id=0,application_id=42~hmac=fc94fa1fc14a51762c022b8140ee7147f6892116888499746ff0344223e1dc15",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/8/8/f/0/88f37ab16f11119f49255801bed00962.mp3?hdnea=exp=1798808308~acl=/api/1/1/8/8/f/0/88f37ab16f11119f49255801bed00962.mp3*~data=user_id=0,application_id=42~hmac=42fca01b19966e9a521af52b493069b3502778e582bcdc7fd5a92c65c444ce72",
       "link": "https://www.deezer.com/track/2732302771"
+    },
+    {
+      "titulo": "Housewife",
+      "artista": "Tate McRae",
+      "capa": "https://cdn-images.dzcdn.net/images/cover/0717657c0f9540946fb9813d3383a500/56x56-000000-80-0-0.jpg",
+      "previa": "https://cdnt-preview.dzcdn.net/api/1/1/1/6/7/0/1672d9dbdaeeb422f702c5cf4a009242.mp3?hdnea=exp=1798808308~acl=/api/1/1/1/6/7/0/1672d9dbdaeeb422f702c5cf4a009242.mp3*~data=user_id=0,application_id=42~hmac=3b8bb969b64eec65d27cbe2ffe6f7fcaec1342ed95739365d77249179688c4fc",
+      "link": "https://www.deezer.com/track/4350411742"
     }
   ],
   "animes": [],
   "palavra_dia": {
-    "palavra": "parenquimatoso",
-    "definicao": "Relativo ao parênquima.",
+    "palavra": "meneamento",
+    "definicao": "Acto ou efeito de menear.",
     "fonte": "Dicionário Aberto"
   },
   "bolsas": [
@@ -179,29 +179,29 @@
     {
       "nome": "S&P 500",
       "simbolo": "^GSPC",
-      "valor": 7331.44,
-      "variacao_pct": -0.84,
-      "data": "2026-12-30"
+      "valor": 7265.61,
+      "variacao_pct": -0.9,
+      "data": "2026-12-31"
     },
     {
       "nome": "Nasdaq",
       "simbolo": "^IXIC",
-      "valor": 24729.82,
-      "variacao_pct": -0.83,
-      "data": "2026-12-30"
+      "valor": 24493.17,
+      "variacao_pct": -0.96,
+      "data": "2026-12-31"
     },
     {
       "nome": "Dow Jones",
       "simbolo": "^DJI",
-      "valor": 49962.51,
-      "variacao_pct": -0.98,
-      "data": "2026-12-30"
+      "valor": 49520.78,
+      "variacao_pct": -0.88,
+      "data": "2026-12-31"
     },
     {
       "nome": "Euro Stoxx 50",
       "simbolo": "^STOXX50E",
-      "valor": 6311.32,
-      "variacao_pct": 0.0,
+      "valor": 6300.81,
+      "variacao_pct": -0.17,
       "data": "2026-12-31"
     }
   ],
@@ -220,34 +220,6 @@
   },
   "alertas_inmet": [
     {
-      "titulo": "Chuvas Intensas",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-31 08:58",
-      "fim": "2027-01-01 23:59",
-      "regioes": "Pará,Tocantins,Maranhão,Acre,Piauí,Rondônia,Amazonas,Mato Grosso,Bahia,Roraima,Amapá"
-    },
-    {
-      "titulo": "Chuvas Intensas",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-31 08:58",
-      "fim": "2027-01-01 23:59",
-      "regioes": "Pará,Tocantins,Maranhão,Acre,Piauí,Rondônia,Amazonas,Mato Grosso,Bahia,Roraima,Amapá"
-    },
-    {
-      "titulo": "Tempestade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-31 09:05",
-      "fim": "2026-12-31 23:59",
-      "regioes": "Paraná,Santa Catarina,Rio Grande do Sul,Mato Grosso do Sul,São Paulo"
-    },
-    {
-      "titulo": "Baixa Umidade",
-      "severidade": "Perigo Potencial",
-      "inicio": "2026-12-31 10:00",
-      "fim": "2026-12-31 22:00",
-      "regioes": "Ceará,Bahia,Piauí,Pernambuco,Alagoas,Paraíba,Rio Grande do Norte,Minas Gerais,Sergipe"
-    },
-    {
       "titulo": "Tempestade",
       "severidade": "Perigo Potencial",
       "inicio": "2027-01-01 00:00",
@@ -255,11 +227,32 @@
       "regioes": "Paraná,Santa Catarina,Minas Gerais,Espírito Santo,Rio Grande do Sul,Bahia,Rio de Janeiro,São Paulo,Mato Grosso do Sul"
     },
     {
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2027-01-01 08:50",
+      "fim": "2027-01-01 23:59",
+      "regioes": "Pará,Tocantins,Maranhão,Mato Grosso,Goiás,Mato Grosso do Sul,Rondônia,Paraná,Amazonas,São Paulo,Minas Gerais,Acre"
+    },
+    {
+      "titulo": "Chuvas Intensas",
+      "severidade": "Perigo Potencial",
+      "inicio": "2027-01-01 08:55",
+      "fim": "2027-01-02 23:59",
+      "regioes": "Pernambuco,Paraíba,Rio Grande do Norte,Alagoas"
+    },
+    {
+      "titulo": "Chuvas Intensas",
+      "severidade": "Perigo Potencial",
+      "inicio": "2027-01-01 08:55",
+      "fim": "2027-01-02 23:59",
+      "regioes": "Pernambuco,Paraíba,Rio Grande do Norte,Alagoas"
+    },
+    {
       "titulo": "Baixa Umidade",
       "severidade": "Perigo Potencial",
       "inicio": "2027-01-01 10:00",
-      "fim": "2027-01-01 18:00",
-      "regioes": "Bahia,Tocantins,Piauí,Minas Gerais,Goiás"
+      "fim": "2027-01-01 20:00",
+      "regioes": "Minas Gerais,Ceará,Bahia,Piauí,Pernambuco,Alagoas,Paraíba,Goiás,Rio Grande do Norte,São Paulo,Maranhão,Tocantins,Sergipe"
     },
     {
       "titulo": "Tempestade",
@@ -276,18 +269,25 @@
       "regioes": "Ceará,Bahia,Pará,Maranhão,Rio Grande do Norte,Piauí,Pernambuco,Alagoas,Paraíba,Tocantins,Sergipe"
     },
     {
-      "titulo": "Onda de Calor",
-      "severidade": "Grande Perigo",
-      "inicio": "2026-12-27 08:45",
-      "fim": "2027-01-02 23:59",
-      "regioes": "Goiás,Minas Gerais,Bahia,São Paulo,Mato Grosso do Sul,Mato Grosso,Rio de Janeiro,Piauí,Distrito Federal,Paraná,Tocantins"
+      "titulo": "Baixa Umidade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2027-01-02 10:00",
+      "fim": "2027-01-02 20:00",
+      "regioes": "Piauí,Pernambuco,Goiás,Maranhão,Bahia,Minas Gerais,Tocantins"
     },
     {
-      "titulo": "Onda de Calor",
-      "severidade": "Grande Perigo",
-      "inicio": "2026-12-27 08:45",
+      "titulo": "Tempestade",
+      "severidade": "Perigo Potencial",
+      "inicio": "2027-01-03 00:00",
+      "fim": "2027-01-03 23:59",
+      "regioes": "Goiás,Minas Gerais,Paraná,Tocantins,São Paulo,Mato Grosso,Mato Grosso do Sul,Maranhão,Bahia,Rio de Janeiro,Piauí,Distrito Federal"
+    },
+    {
+      "titulo": "Acumulado de Chuva",
+      "severidade": "Perigo",
+      "inicio": "2027-01-02 00:00",
       "fim": "2027-01-02 23:59",
-      "regioes": "Goiás,Minas Gerais,Bahia,São Paulo,Mato Grosso do Sul,Mato Grosso,Rio de Janeiro,Piauí,Distrito Federal,Paraná,Tocantins"
+      "regioes": "Santa Catarina,Paraná,São Paulo"
     }
   ],
   "populacao": {
